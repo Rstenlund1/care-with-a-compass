@@ -16,7 +16,7 @@
             "level": 1
           },
           {
-            "text": "Allow verbal sign-outs while the team redesigns the form.",
+            "text": "Allow the lead to continue verbal sign-outs this week while the staff develop a faster procedure.",
             "why": "A temporary exception revives the inaccurate practice instead of maintaining reliable child-release records.",
             "level": 0
           },
@@ -97,7 +97,7 @@
             "level": 1
           },
           {
-            "text": "Interview the shift lead before arranging replacement coverage.",
+            "text": "Leave the room with current staffing while interviewing the senior lead, because the teacher has already been removed from duty.",
             "why": "Administrative investigation cannot supersede required classroom supervision.",
             "level": 0
           },
@@ -180,7 +180,7 @@
             "level": 1
           },
           {
-            "text": "Have a fresh teacher repeat the interviews.",
+            "text": "Have a different teacher start interviews again so the child can provide a fresh account.",
             "why": "Another interview can add distress and contaminate information.",
             "level": 0
           },
@@ -263,7 +263,7 @@
             "level": 1
           },
           {
-            "text": "Let openers arrive late whenever the director is on site.",
+            "text": "Promise all opening employees they can arrive late when needed because the director can usually step in.",
             "why": "An informal open-ended exemption makes ratios dependent on the director’s availability.",
             "level": 0
           },
@@ -341,17 +341,17 @@
             "level": 2
           },
           {
-            "text": "Arrange transportation with the parent and ask social work to confirm arrival, but do not clarify who may authorize discharge if the plan fails.",
+            "text": "Arrange the parent's ride. Ask social work to confirm their arrival.",
             "why": "Transport help is valuable, yet discharge authority and contingency ownership remain unresolved.",
             "level": 1
           },
           {
-            "text": "Authorize the family member to sign discharge paperwork because they are willing to drive.",
+            "text": "Let the relative who offers a ride sign for discharge.",
             "why": "Child-care staff cannot confer hospital medical authority by informal permission.",
             "level": 0
           },
           {
-            "text": "Automatically report neglect because the parent cannot reach the hospital within one hour.",
+            "text": "Report the parent's transportation delay as neglect.",
             "why": "Transportation hardship alone does not establish the statutory threshold for neglect.",
             "level": 0
           }
@@ -373,7 +373,7 @@
             "level": 1
           },
           {
-            "text": "Merge both rooms until the director returns.",
+            "text": "Tell the teachers to combine all groups temporarily, regardless of ages or room approval, until you return.",
             "why": "Unverified mixed-age consolidation can introduce a new licensing violation.",
             "level": 0
           },
@@ -451,17 +451,17 @@
             "level": 2
           },
           {
-            "text": "Require a second signature on every gate check and observe a sample at the end of the week.",
+            "text": "Add a second signature and observe a sample on Friday.",
             "why": "Adds verification but may not address the actual workflow and staffing barriers causing the lapse.",
             "level": 1
           },
           {
-            "text": "Count the signed checklists as proof that retraining succeeded despite the unsecured latch.",
+            "text": "Count the signed checklists as evidence that retraining worked.",
             "why": "Administrative completion is not evidence of safe behavior.",
             "level": 0
           },
           {
-            "text": "Remove gate checks from the training plan because staff already know the correct rule.",
+            "text": "Retire the gate checks now that the training is complete.",
             "why": "Knowledge alone does not establish applied practice.",
             "level": 0
           }
@@ -478,17 +478,17 @@
             "level": 2
           },
           {
-            "text": "Assign one staff member to check the gate and ask them to initial a new form, but postpone observing the routine.",
+            "text": "Name a gate checker and require initials at opening.",
             "why": "Ownership improves, but unobserved paperwork can repeat the same failure.",
             "level": 1
           },
           {
-            "text": "Stop documenting gate errors so the program’s safety record does not look worse.",
+            "text": "Keep further near misses out of the safety log.",
             "why": "Suppressing near misses removes essential safety information.",
             "level": 0
           },
           {
-            "text": "Wait for an actual elopement before revising the procedure because no child was injured.",
+            "text": "Revisit the procedure if a child leaves the site.",
             "why": "A near miss is valuable evidence that risk controls are failing.",
             "level": 0
           }
@@ -510,7 +510,7 @@
             "level": 1
           },
           {
-            "text": "Let a waiting parent cover while teachers inspect the latch.",
+            "text": "Have a parent volunteer supervise a group so staff can test the latch without verifying clearance or qualifications.",
             "why": "One safety repair cannot justify another supervision breach.",
             "level": 0
           },
@@ -561,7 +561,7 @@
             "why": "A defensible record preserves sources, recognizes uncertainty and gives families an accurate explanation."
           },
           {
-            "text": "Keep both accounts and give the parent a private update about the review. Leave the unsupported label in the file pending the next staff meeting.",
+            "text": "Keep both originals. Schedule a later review of the disputed label.",
             "level": 1,
             "why": "Keeping the source accounts protects the evidence. Deferring a dated clarification leaves an unsupported label in use."
           },
@@ -571,7 +571,7 @@
             "why": "The conduct and safety response still deserve accurate records; removing evidence is not equitable."
           },
           {
-            "text": "Keep the harsher description because it is the safest response to an uncertain incident.",
+            "text": "Keep the harsher description until someone disproves it.",
             "level": 0,
             "why": "A stigmatizing conclusion without supporting observations is not a justified safety safeguard."
           }
@@ -679,7 +679,7 @@
             1
           ],
           [
-            "Leave a parent supervising while you travel to hospital.",
+            "Have a waiting parent supervise the remaining children while you personally travel to the hospital.",
             "A parent cannot be improvised into qualified supervisory coverage.",
             0
           ],
@@ -701,17 +701,17 @@
             2
           ],
           [
-            "Help arrange transportation and send the hospital a new contact number, but leave backup responsibility undefined.",
+            "Arrange transport and send the hospital a working number.",
             "Transport support helps, yet a second lost call is still possible.",
             1
           ],
           [
-            "Tell the hospital whichever caregiver answers first may approve discharge for the family.",
+            "Let the first available caregiver approve discharge.",
             "Being reachable does not create medical-consent authority.",
             0
           ],
           [
-            "Wait for the parent to appear before assigning any hospital contact.",
+            "Wait for the parent to arrive before naming a contact.",
             "The hospital needs lawful coordination while the transportation problem continues.",
             0
           ]
@@ -755,17 +755,17 @@
             2
           ],
           [
-            "Ask staff to record what each personally remembers and arrange the parent’s transport, but do not yet assign someone to verify the timeline with EMS.",
+            "Collect witness recollections and help the parent arrange transport.",
             "Improves some records but leaves an important communication bridge incomplete.",
             1
           ],
           [
-            "Ask everyone to agree on the most plausible symptom onset so the hospital receives a consistent account.",
+            "Agree on the likeliest onset time before calling the ED.",
             "Consistency cannot be manufactured at the expense of reliable medical facts.",
             0
           ],
           [
-            "Withhold all timing information until a physician formally diagnoses the illness.",
+            "Withhold the timeline until clinicians identify a diagnosis.",
             "Observed times matter even without a confirmed diagnosis.",
             0
           ]
@@ -899,7 +899,7 @@
             1
           ],
           [
-            "Identify the reporter to reassure the accused employee.",
+            "Reveal the reporter’s identity to the employee to show the center did not initiate the concern.",
             "Exposing confidential reporting information may endanger people and undermine lawful process.",
             0
           ],
@@ -953,7 +953,7 @@
             1
           ],
           [
-            "Merge the interview notes into a single agreed statement.",
+            "Rewrite the notes to match a single consistent statement before giving them to investigators.",
             "Concealing inconsistent versions can compromise the investigation.",
             0
           ],
