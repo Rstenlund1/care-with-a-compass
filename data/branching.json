@@ -2,8 +2,8 @@
   "labs": {
     "1": {
       "0": {
-        "lead": "You corrected the sign-out record transparently. The next morning, the senior shift lead who promoted early sign-outs tells colleagues you undermined her in front of a parent. The parent whose child was signed out early asks to see their child's corrected departure entry.",
-        "prompt": "What do you do when the technically correct correction triggers a staff challenge and a family inquiry?",
+        "lead": "The next morning, the shift lead says you embarrassed her by correcting the sign-out time in front of a parent. That parent asks to see the corrected entry for her child.",
+        "prompt": "What do you show the parent, and what do you discuss with the shift lead?",
         "options": [
           {
             "text": "Show the parent their child's correction. Ask the lead privately about early sign-outs.",
@@ -30,7 +30,7 @@
       },
       "1": {
         "lead": "The parent signs the child out correctly, but you never correct the earlier false entry. The following afternoon, a parent asks why her portal shows departure before she entered the building.",
-        "prompt": "How do you respond when a deferred record correction becomes a credibility problem?",
+        "prompt": "The parent's portal still shows the wrong time. What do you do?",
         "options": [
           {
             "text": "Keep the original, add the verified departure time and show the parent.",
@@ -57,7 +57,7 @@
       },
       "2": {
         "lead": "You left the false sign-out untouched. A licensing analyst now compares the sheet with a timestamped camera clip showing the child still in care after the recorded departure. Staff ask whether to “standardize” other entries before the analyst reviews them.",
-        "prompt": "What must happen when the uncorrected record is challenged by objective evidence?",
+        "prompt": "The analyst asks about the discrepancy. What do you do with the sheet and the recording?",
         "options": [
           {
             "text": "Save the sheet and video. Show the analyst the discrepancy and dated correction.",
@@ -84,7 +84,7 @@
       },
       "3": {
         "lead": "You sent the new teacher home before arranging replacement coverage. Within minutes, one room is at risk of falling below qualified staffing requirements, while the senior lead continues using pre-filled times.",
-        "prompt": "What is the director’s first corrective sequence?",
+        "prompt": "Who covers the room while you look into the sign-out instructions?",
         "options": [
           {
             "text": "Assign qualified cover, stop prefilled times and hear each employee separately.",
@@ -139,8 +139,8 @@
         "takeaway": "The first protective step does not excuse delayed reporting or incomplete preservation."
       },
       "1": {
-        "lead": "You safeguarded children, preserved footage, and made the required report. Two days later, an upset parent posts an allegation online; the employee says your report was malicious and threatens to file a retaliatory licensing complaint. None of those claims has yet been substantiated.",
-        "prompt": "How should a director respond after doing the right thing produces a new conflict?",
+        "lead": "Two days after your report, a parent posts the allegation online. The employee says the report was malicious and threatens to complain to licensing. Investigators have issued no findings.",
+        "prompt": "What can you share with the family and licensing while the investigation is open?",
         "options": [
           {
             "text": "Maintain reassignment. Give licensing the records and update the affected family privately.",
@@ -250,7 +250,7 @@
       },
       "1": {
         "lead": "The room has qualified coverage and the actual arrivals are recorded. The teacher arrives visibly distressed and explains that a new bus schedule prevents timely child-care drop-off twice a week. Two other staff members now ask for similar exceptions.",
-        "prompt": "How do you respond without undermining the qualified opening plan?",
+        "prompt": "What would you offer the teacher, and who will cover opening on those two days?",
         "options": [
           {
             "text": "Name qualified openers for both days. Offer comparable staff the same scheduling review.",
@@ -276,8 +276,8 @@
         "takeaway": "An appropriate real-time coverage decision may reveal a recurring structural scheduling problem, not just an individual fault."
       },
       "2": {
-        "lead": "You moved two children without confirming receiving-room attendance. The adjacent room now has 14 preschoolers with one teacher, and its lead says a child with an individualized supervision plan is beginning a difficult transition.",
-        "prompt": "What should the director do first?",
+        "lead": "You moved two children without checking the count next door. The receiving teacher is now alone with 14 preschoolers. One of the children needs the extra transition support in their care plan.",
+        "prompt": "What do you do first?",
         "options": [
           {
             "text": "Restore qualified cover in both rooms. Check the child's plan before another transfer.",
@@ -304,7 +304,7 @@
       },
       "3": {
         "lead": "You asked a parent volunteer to cover. The parent has a public-school credential but no verified child-care clearance in the center’s file. Another teacher is preparing for a break while the parent is alone near a group of preschoolers.",
-        "prompt": "How do you regain a safe and defensible staffing arrangement?",
+        "prompt": "Who will stay with the children when the teacher takes a break?",
         "options": [
           {
             "text": "Keep the qualified teacher with the group. Call relief before the teacher leaves.",
@@ -332,8 +332,8 @@
     },
     "4": {
       "0": {
-        "lead": "You provided a verified handoff and kept supervision intact. Hospital social work then reports that the parent’s car broke down, while an extended family member offers to collect the child but is not listed as an authorized hospital decision-maker.",
-        "prompt": "How should the director coordinate safely without assuming legal custody?",
+        "lead": "Hospital staff received the care plan, and a qualified teacher stayed with the group. The parent's car has broken down. A relative offers to collect the child, but the hospital hasn't confirmed who can authorize discharge.",
+        "prompt": "What do you ask the parent and the hospital social worker?",
         "options": [
           {
             "text": "Confirm discharge authority with the parent and hospital social worker, then arrange transport.",
@@ -386,8 +386,8 @@
         "takeaway": "Accompanying one child cannot leave all other children without confirmed lawful supervision."
       },
       "2": {
-        "lead": "You proposed taking the child to your home. Hospital staff question your authority and refuse to discharge the child to you. A parent later explains that their transportation has failed, not that they have relinquished parental responsibility.",
-        "prompt": "What is the appropriate recovery plan?",
+        "lead": "The hospital declines your offer to take the child home. The parent calls back to explain that their ride fell through.",
+        "prompt": "How do you help the parent arrange a safe handoff?",
         "options": [
           {
             "text": "Withdraw the home-placement offer. Ask social work to verify pickup and arrange transport.",
@@ -443,7 +443,7 @@
     "5": {
       "0": {
         "lead": "You secured the open gate, verified every child, and implemented an improvement plan. Three weeks later, the checklists are all signed, but a surprise walk-through finds a latch still unsecured. The staff member says they checked the box from memory.",
-        "prompt": "What is the next evidence-based improvement step?",
+        "prompt": "The checklist is signed, but the latch is open. What do you change at closing?",
         "options": [
           {
             "text": "Secure the latch. Watch the closer test it before signing, then spot-check later shifts.",
@@ -497,7 +497,7 @@
       },
       "2": {
         "lead": "You prioritized additional enrollment rather than a staffing and gate-safety correction. The next morning, classrooms are full and the regular opener calls out. Staff report they cannot leave their groups to test the gate latch.",
-        "prompt": "How do you regain control of the operational risk?",
+        "prompt": "Who will supervise today's group while the opener checks the gate?",
         "options": [
           {
             "text": "Hold admissions. Cover the rooms so the opener can test the latch.",
@@ -524,7 +524,7 @@
       },
       "3": {
         "lead": "You punished the entire team for the gate lapse. Two employees now admit privately that they stopped reporting near misses because they fear collective discipline. A new staff member finds the latch sticking.",
-        "prompt": "What response rebuilds a reliable early-warning system?",
+        "prompt": "How do you get the latch fixed and make it easier for staff to speak up next time?",
         "options": [
           {
             "text": "Guard the faulty gate until repaired. End blanket discipline and invite near-miss reports.",
@@ -580,7 +580,7 @@
       },
       "1": {
         "lead": "The new template has been announced, but the parent received yesterday's unrevised report. The staff member says changing old language is unfair to employees who were doing their best.",
-        "prompt": "Which corrective approach balances accountability with learning?",
+        "prompt": "What does the family need now, and what would you ask the employee to practice?",
         "options": [
           {
             "text": "Give the family a dated addendum and observe the teacher's next factual write-up.",
@@ -607,7 +607,7 @@
       },
       "2": {
         "lead": "The employee says they feel publicly accused of racism and other staff stop raising concerns for fear of being judged. Meanwhile the child's family still has not received a correction.",
-        "prompt": "What is the next defensible leadership step?",
+        "prompt": "What would you say privately to the employee, and what needs correcting in the child's file?",
         "options": [
           {
             "text": "Correct the child's file. Hear the employee privately and arrange an independent observation.",
@@ -666,7 +666,7 @@
       "0": {
         "head": "A second crisis at the center",
         "lead": "You ordered a closure before assigning supervised pickup. A teacher calls: two parents have not arrived, and one classroom is now below qualified staffing. The hospital also needs a discharge contact.",
-        "question": "How do you repair the immediate safety breakdown while keeping hospital follow-up lawful?",
+        "question": "Who will supervise children still at the center, and who will take the hospital's call?",
         "choices": [
           [
             "Restore qualified coverage and supervised pickup. Name the hospital contact.",
@@ -693,7 +693,7 @@
       "1": {
         "head": "The missing owner",
         "lead": "EMS received medical facts and classrooms are covered, but no one was assigned to take follow-up calls. The hospital tried three numbers while the parent explained they cannot travel.",
-        "question": "How will you repair the information and discharge handoff?",
+        "question": "The hospital needs one person to call back. Who takes that call and checks discharge authority?",
         "choices": [
           [
             "Return the missed calls. Name a liaison and verify who can authorize discharge.",
@@ -720,7 +720,7 @@
       "2": {
         "head": "The unexpected barrier",
         "lead": "Your medical handoff and classroom coverage were effective. Hospital social work now learns the parent’s car broke down, a relative offers a ride, and the hospital asks who can make discharge decisions.",
-        "question": "What is the strongest next decision despite having handled the first crisis correctly?",
+        "question": "The relative offers a ride. What must you check before discharge?",
         "choices": [
           [
             "Confirm discharge authority with social work, then arrange the authorized adult's ride.",
@@ -747,7 +747,7 @@
       "3": {
         "head": "The missing medical timeline",
         "lead": "Staff followed your direction not to document uncertain symptoms. At the emergency department, clinicians ask when the child first became unresponsive; nobody can reliably answer, and the parent is still unable to travel.",
-        "question": "What is your strongest recovery action?",
+        "question": "What can you tell the emergency team about the timing of the symptoms?",
         "choices": [
           [
             "Record each witness's actual times. Name a liaison for EMS and the parent's ride.",
@@ -775,8 +775,8 @@
     "2": {
       "0": {
         "head": "The report that invites a counter-allegation",
-        "lead": "You coordinated a safe hospital plan. Later that afternoon, a family reports possible harm by a staff member without a known date. Rolling camera footage may overwrite. The family asks that you “handle it quietly.”",
-        "question": "How do you respond when your successful emergency response is followed by a separate child-protection concern?",
+        "lead": "The hospital has a contact and a discharge plan. That afternoon a different family tells you a staff member may have hurt their child. They don't know the date and ask you to “handle it quietly.” The camera system will soon erase the oldest recordings.",
+        "question": "What do you do about the allegation while the video is still available?",
         "choices": [
           [
             "Separate the caregiver, report now and assign someone to save the video.",
@@ -802,8 +802,8 @@
       },
       "1": {
         "head": "Two unresolved handoffs",
-        "lead": "The hospital calls for an update. One part of the handoff still needs an owner. At the same time, another family alleges a caregiver hurt their child on an unknown date. The oldest camera footage will soon overwrite.",
-        "question": "How will you handle both live problems without delaying mandatory child-protection action?",
+        "lead": "The hospital calls back with a handoff question. At the same time, a second family says a caregiver hurt their child. They don't know when it happened. The oldest camera recordings will be erased soon.",
+        "question": "Who takes the hospital call while you respond to the second family?",
         "choices": [
           [
             "Leave discharge with the liaison. Separate the caregiver, report now and save the footage.",
@@ -830,7 +830,7 @@
       "2": {
         "head": "Who can authorize discharge?",
         "lead": "The hospital cannot verify who may authorize discharge and asks the director to clarify the record. A different parent now alleges staff harm to a child, cannot give an exact date, and asks about camera footage. The system will soon begin overwriting older recordings.",
-        "question": "What corrective steps must happen in parallel?",
+        "question": "Which tasks need someone assigned now?",
         "choices": [
           [
             "Confirm discharge authority. Separate the caregiver, report now and save the footage.",
@@ -856,8 +856,8 @@
       },
       "3": {
         "head": "The unanswered discharge decision",
-        "lead": "The hospital cannot establish parental consent authority and asks for a supervisor. At the same time, a separate family alleges staff harm to a child and security video may overwrite. No one knows the incident date.",
-        "question": "How do you prevent an authority gap from causing a second reporting failure?",
+        "lead": "The hospital asks who can authorize discharge. At the same time, a second family says a staff member hurt their child. They can't give a date, and the camera will soon erase older recordings.",
+        "question": "What do you do while the hospital checks discharge authority?",
         "choices": [
           [
             "Have the liaison verify discharge authority. Separate the caregiver, report and preserve the footage.",
@@ -885,7 +885,7 @@
     "3": {
       "0": {
         "head": "A complaint after the right decision",
-        "lead": "You protected children, preserved video, and made the required report. Three days later, someone files a licensing complaint alleging that your center fabricated the staff allegation. The accusation is unverified. Employees fear speaking up again, and families want answers.",
+        "lead": "You protected the children, saved the video and made the required report. Three days later, licensing receives a complaint that the center invented the allegation against its employee. Staff ask whether they'll get in trouble for raising another concern.",
         "question": "How should you respond to scrutiny without retreating from your reporting duty?",
         "choices": [
           [
@@ -913,7 +913,7 @@
       "1": {
         "head": "The footage is gone",
         "lead": "You reported the concern but waited to preserve older footage. Overnight the system overwrites a potentially relevant segment. The family asks why the recording was not saved, and the agency requests the original preservation timeline.",
-        "question": "What leadership response preserves accountability after preventable evidence loss?",
+        "question": "What do you tell the agency about the missing footage, and what can you still preserve?",
         "choices": [
           [
             "Disclose when the footage expired. Save what remains and test the next export.",
@@ -940,7 +940,7 @@
       "2": {
         "head": "What was the child asked?",
         "lead": "A family tells the licensing analyst that adults asked their child to repeat an account and that the child felt pressured. The analyst asks who asked what, whether original notes exist, and when anyone contacted the reporting agency.",
-        "question": "What is the strongest corrective response?",
+        "question": "What do you do with the original notes, and what must staff stop doing?",
         "choices": [
           [
             "Stop interviews. Protect the child, verify reporting and preserve each witness's original notes.",
@@ -967,7 +967,7 @@
       "3": {
         "head": "The delayed report and lost trust",
         "lead": "The director cannot find confirmation that the concern reached the reporting agency. The family says nobody has followed up, a recording was overwritten, and a licensing analyst asks for the timeline.",
-        "question": "How should the director begin repair now?",
+        "question": "What do you do now, and what timeline do you give licensing?",
         "choices": [
           [
             "Report now, protect the child, preserve remaining evidence and give licensing the actual timeline.",

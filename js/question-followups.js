@@ -3,7 +3,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C1Q01": {
     "correctLead": "The child is safe, but the employee says you embarrassed them and threatens to quit.",
     "repairLead": "A second caregiver raises a concern about the employee's tone. The employee wants to know whether they will keep their assignment.",
-    "prompt": "How do you address the staff reaction without losing the child-safety focus?",
+    "prompt": "The employee wants an answer about their assignment. What do you do first?",
     "options": [
       {
         "text": "Arrange qualified cover. Check on the child, then hear the employee privately.",
@@ -25,7 +25,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C1Q02": {
     "correctLead": "The times have been corrected, but a parent asks why yesterday's record was changed.",
     "repairLead": "The inaccurate times remain disputed when a parent requests a copy of yesterday's record.",
-    "prompt": "What should you do about the newly challenged attendance records?",
+    "prompt": "What record would you show the parent, and what would you keep on file?",
     "options": [
       {
         "text": "Keep the original. Date the verified correction and show the parent their child's entry.",
@@ -67,7 +67,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C1Q04": {
-    "correctLead": "The assignments are reviewed, but an exhausted caregiver reports another missed break.",
+    "correctLead": "You review the assignments. At pickup, the caregiver who provided one-to-one support tells you they missed another break.",
     "repairLead": "The complaint turns into open conflict, and a caregiver says they cannot safely continue.",
     "prompt": "How do you handle the staffing strain?",
     "options": [
@@ -133,9 +133,9 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C2Q01": {
-    "correctLead": "You preserve video and make required reports, but a parent asks you to promise the accused employee is guilty.",
-    "repairLead": "The footage may overwrite while families demand instant certainty about the allegation.",
-    "prompt": "How do you communicate while the investigation is pending?",
+    "correctLead": "You saved the footage and made the required reports. At pickup a parent asks, “Did the employee do it?”",
+    "repairLead": "A parent asks whether their child is safe with this employee. The investigation is open, and the oldest footage is due to be erased tonight.",
+    "prompt": "What can you tell the parent today?",
     "options": [
       {
         "text": "Tell the parent who supervises their child now. Keep the unresolved allegation private.",
@@ -156,7 +156,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C2Q02": {
     "correctLead": "You safeguard the child and act on observed concerns; another family accuses you of targeting unhoused parents.",
-    "repairLead": "Staff have mixed poverty-related assumptions with genuine safety observations, and a family raises bias concerns.",
+    "repairLead": "A parent asks which concern staff actually witnessed and which they inferred from the family's temporary housing.",
     "prompt": "What should guide your response to the allegation of bias?",
     "options": [
       {
@@ -199,7 +199,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C2Q04": {
-    "correctLead": "A report is made, but staff members begin debating whether the accused employee should be fired.",
+    "correctLead": "You made the report. In the break room, staff are debating whether the employee should be fired.",
     "repairLead": "Staff are debating the allegation in the break room. A family asks what temporary protections are in place.",
     "prompt": "What do you do about staff speculation?",
     "options": [
@@ -333,7 +333,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C3Q03": {
     "correctLead": "You verify licensing limits, but the enrollment team has already promised families new spaces.",
     "repairLead": "The enrollment team advertised openings before verifying age-group staffing and capacity.",
-    "prompt": "How should the director correct the commitments?",
+    "prompt": "The families believe they have places. What do you tell them?",
     "options": [
       {
         "text": "Check classroom limits and qualified staffing. Call families whose promised spaces cannot open.",
@@ -398,7 +398,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C3Q06": {
     "correctLead": "You remove unsafe food, but a staff member says the disposal rules are confusing.",
-    "repairLead": "An aide asks how to distinguish a date label from an unsafe storage temperature before preparing the next snack.",
+    "repairLead": "Before snack, an aide points to two packages. One has a quality date that has passed. The other was left out of the refrigerator. The aide asks whether the same rule applies.",
     "prompt": "How do you correct the food-safety process?",
     "options": [
       {
@@ -421,7 +421,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C3Q07": {
     "correctLead": "You correct the pickup record, but yesterday's log has several nicknames without times.",
     "repairLead": "The director finds another sign-out with a nickname and no verified departure time.",
-    "prompt": "How should the recordkeeping problem be repaired?",
+    "prompt": "How would you fix yesterday's entries and today's pickup routine?",
     "options": [
       {
         "text": "Keep originals, add verified corrections and reteach the sign-out at pickup.",
@@ -529,17 +529,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C4Q03": {
-    "correctLead": "You follow the allergy emergency response, but another staff member discovers the child's plan was not accessible.",
+    "correctLead": "The child received emergency care. At the shift change, a substitute asks for the allergy plan. Nobody on duty can show them where it is.",
     "repairLead": "The child has received urgent care, and staff cannot locate the approved emergency plan.",
-    "prompt": "How do you prevent the next failure?",
+    "prompt": "What would you ask the incoming staff to demonstrate?",
     "options": [
       {
-        "text": "Use the emergency plan during distress. Have incoming staff demonstrate access afterward.",
+        "text": "Have incoming staff find the child's current plan and rehearse their assigned roles.",
         "level": 2,
         "why": "The child receives an immediate response and the director checks whether future staff can retrieve and use the authorized plan."
       },
       {
-        "text": "Make the current plan accessible to authorized staff and show incoming staff where it is kept.",
+        "text": "Show incoming staff where the plan is kept and record who attended the briefing.",
         "level": 1,
         "why": "Showing staff where to find the plan improves access. A rehearsal should verify they can retrieve it during a real transition."
       },
@@ -597,7 +597,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C4Q06": {
     "correctLead": "You secure the gate, but an agency asks what staff learned from the near miss.",
     "repairLead": "The gate is latched now, but substitutes still do not know the individual elopement plan.",
-    "prompt": "What does meaningful follow-through require?",
+    "prompt": "At the next handoff, how will you check that the substitute knows the plan?",
     "options": [
       {
         "text": "Check the latch. Watch the substitute demonstrate positioning and headcount at handoff.",
@@ -641,7 +641,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C5Q01": {
     "correctLead": "You create a qualified backup plan, but the next week the backup is also delayed.",
     "repairLead": "The attendance plan breaks down again despite earlier warnings.",
-    "prompt": "How do you know the correction is reliable?",
+    "prompt": "The first family is at the door. What do you check before accepting the child?",
     "options": [
       {
         "text": "Check who's present. Hold admissions until a qualified opener or backup arrives.",
@@ -707,7 +707,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C5Q04": {
     "correctLead": "You arrange an inclusive outing, but staff raise a genuine supervision concern about the route.",
     "repairLead": "The outing is approaching. The director has yet to confirm both accessible transport and enough qualified supervision.",
-    "prompt": "How do you make inclusion safe?",
+    "prompt": "What must be in place before this child can join the outing?",
     "options": [
       {
         "text": "Name the trip supervisor. Confirm transport and AAC access before departure.",
@@ -729,7 +729,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C5Q05": {
     "correctLead": "You retrain employees, but the next inspection finds the same missing emergency handoff step.",
     "repairLead": "Another inspection finds the same handoff omission. The inspector asks how management checked practice after the last finding.",
-    "prompt": "What evidence would demonstrate actual improvement?",
+    "prompt": "The inspector asks what changed on the floor. What could you show them?",
     "options": [
       {
         "text": "Observe an actual emergency handoff, then check the same step on another shift.",
@@ -771,9 +771,9 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C5Q07": {
-    "correctLead": "You restore the child's AAC access, but a substitute again removes the device at transition.",
-    "repairLead": "Staff agree in theory, but the communication support keeps disappearing in practice.",
-    "prompt": "What would show reliable implementation?",
+    "correctLead": "You return the child's communication device. At the next transition, a substitute puts it on a high shelf to get everyone out the door faster.",
+    "repairLead": "Staff say the device should be available, but you see the child reach for it as the group moves outside. It's still on a shelf in the classroom.",
+    "prompt": "What would you do before the next transition?",
     "options": [
       {
         "text": "Return the AAC device. Watch how the substitute keeps it accessible at handoff.",
@@ -861,7 +861,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C6Q04": {
     "correctLead": "Translated notices are available, but the family never receives the requested phone call.",
     "repairLead": "The parent misunderstood the child's meeting time and missed another conference.",
-    "prompt": "What would prove your outreach was accessible?",
+    "prompt": "How will you know the parent received and understood the meeting invitation?",
     "options": [
       {
         "text": "Call in the family's preferred language and confirm the meeting time together.",
@@ -925,14 +925,14 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C6Q10": {
-    "correctLead": "The family accepts help, but a new, specific injury concern is reported by a staff witness.",
-    "repairLead": "Another employee argues against reporting because the family is poor and has been unfairly judged before.",
-    "prompt": "What is the reporting decision?",
+    "correctLead": "The family accepted help. At pickup today, a teacher sees an adult strike the child and observes a fresh mark on the child's face.",
+    "repairLead": "A teacher saw an adult strike the child at pickup and noticed a fresh mark. A colleague worries that reporting it would repeat the earlier unfair assumptions about the family.",
+    "prompt": "What should the director do with the teacher's firsthand account?",
     "options": [
       {
-        "text": "Protect the child, record the new observation and assess the reporting threshold now.",
+        "text": "Protect the child, record what the teacher saw and make the required report now.",
         "level": 2,
-        "why": "The new facts require their own assessment. The director can address biased earlier judgments without dismissing a current concern."
+        "why": "What the teacher saw today gives the director specific grounds to act. The family's housing history was never evidence that anyone hurt the child."
       },
       {
         "text": "Wait until the director proves abuse occurred before allowing any report.",
@@ -940,9 +940,9 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Requiring proof before a report can obstruct the response to reasonable suspicion."
       },
       {
-        "text": "Respond to any immediate danger and make any report the new information requires. Leave the separate concern about biased earlier notes unexamined.",
+        "text": "Protect the child, report the strike and log the call. Ask the witness for details at the end of the shift.",
         "level": 1,
-        "why": "This protects the child and honors reporting duties, but the team still needs to examine the prior unsupported judgments."
+        "why": "The immediate protection and report are appropriate. The teacher can give a firsthand account now while the details are fresh."
       }
     ]
   },

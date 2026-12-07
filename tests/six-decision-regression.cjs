@@ -59,13 +59,35 @@ function viaUI(index){
  check('answer('+index+')');
 }
 
-for(const [id,variant] of [['fight','head'],['ill','breathing'],['ill','weak'],['nose','bleeding'],['arm','fall']]){
- for(const step of [3,7]){
-  at(id,step,variant);
-  const scene=stage();
-  assert(scene.opts.filter(o=>o.g===3).every(o=>/911/.test(o.t)),id+' rewards delaying emergency action');
-  assert(['fracture','pediatricEMS'].includes(scene.src));
+// The fracture and severe-illness stories place responders on site in Decision 4.
+// The correct next action changes from summoning help to briefing the crew.
+const urgentCases=[
+ ...variants.arm.map(([variant])=>['arm',variant,/tingl|sensation|numb/i]),
+ ['ill','breathing',/breath/i],['ill','weak',/wak|rous|responsiv/i],
+ ['fight','head',/confus/i],['nose','bleeding',/bleed|weak/i]
+];
+for(const [id,variant,sign] of urgentCases){
+ const crewArrives=id==='arm'||id==='ill';
+ at(id,3,variant);
+ const escalation=stage();
+ assert(escalation.opts.filter(o=>o.g===3).every(o=>/911|9-1-1/.test(o.t)),
+  id+' '+variant+' D3: emergency warning signs must prompt contact with dispatch');
+ assert(['fracture','pediatricEMS'].includes(escalation.src));
+ viaUI(escalation.opts.findIndex(o=>o.g===3));
+ check('advance()');
+ const staffing=stage();
+ if(crewArrives)assert.match(staffing.body,/EMS|paramedics|ambulance crew/i);
+ viaUI(staffing.opts.findIndex(o=>o.g===3));
+ check('advance()');
+ const followup=stage();
+ for(const option of followup.opts.filter(o=>o.g===3)){
+  assert.match(option.t,sign,id+' D5 must communicate the child’s current sign');
+  if(crewArrives){
+   assert.match(option.t,/EMS|paramedics|ambulance crew/i);
+   assert.doesNotMatch(option.t,/911|9-1-1|dispatch/i,id+' D5: EMS is already there');
+  }else assert.match(option.t,/911|9-1-1|dispatch/i);
  }
+ assert(['fracture','pediatricEMS'].includes(followup.src));
 }
 const staffingCases=['nose','arm','fight','ill','bruise','parent','directorPickup','hospitalHandoff','staffingGap'];
 for(const [type,kids,staff] of [['familySmall',6,1],['preschool',18,2]]){
@@ -105,6 +127,56 @@ for(const counts of [[12,2,false],[18,2,true]]){
  viaUI(4);
  assert.equal(run.staff,1);
  assert.equal(run.failed,counts[2],'hospital escort decision must evaluate actual remaining coverage');
+}
+function advanceWithPreferred(){
+ const index=stage().opts.findIndex(o=>o.g===3);
+ assert(index>=0);
+ viaUI(index);
+ check('advance()');
+}
+for(const [arrivals,expectedFailure] of [[13,false],[14,true]]){
+ const run=at('hospitalHandoff',1,null,'preschool',arrivals,2);
+ advanceWithPreferred();
+ assert.equal(run.step,3);
+ assert.equal(run.log[0].children,arrivals,'D2 log must preserve attendance at the escort decision');
+ assert.equal(run.children,arrivals-1,'the child is now at the hospital');
+ advanceWithPreferred();
+ assert.equal(run.step,5);
+ assert.equal(run.children,arrivals-1,'hospital transport must count only once');
+ viaUI(3);
+ assert.equal(run.staff,1);
+ assert.equal(run.failed,expectedFailure,'D4 departure must use the remaining classroom group');
+}
+const infantHandoff=at('hospitalHandoff',1,null,'familySmall',4,1,4);
+advanceWithPreferred();
+assert.equal(infantHandoff.children,3);
+assert.equal(infantHandoff.infants,3,'after transporting one child from an all-infant group, three infants remain');
+const mixedHandoff=at('hospitalHandoff',0,null,'familySmall',6,1,2);
+assert.match(stage().body,/age[d]? (two|2)|two or older|2 or older/i);
+advanceWithPreferred();
+advanceWithPreferred();
+assert.equal(mixedHandoff.children,5);
+assert.equal(mixedHandoff.infants,2,'the older child left the mixed-age home; both infants remain');
+for(const variant of ['disclose','staff']){
+ const reported=at('bruise',3,variant);
+ advanceWithPreferred();
+ assert.equal(reported.reportFiled,true,'making the D3 report must persist');
+ advanceWithPreferred();
+ advanceWithPreferred();
+ const nextReport=stage();
+ assert.equal(reported.step,10);
+ assert(nextReport.opts.filter(o=>o.g===3).some(o=>/written|follow.up|36 hours/i.test(o.t)),
+  'after a telephone report, D6 should ask about its written follow-up');
+ assert(!nextReport.opts.filter(o=>o.g===3).some(o=>/^Call the county child-abuse hotline now/.test(o.t)),
+  'do not teach that the same initial report remains unmade');
+ const missed=at('bruise',3,variant);
+ viaUI(stage().opts.findIndex(o=>o.g===0));
+ check('advance()');
+ advanceWithPreferred();
+ advanceWithPreferred();
+ assert.equal(missed.reportFiled,false);
+ assert(stage().opts.filter(o=>o.g===3).some(o=>/call|report.*law enforcement/i.test(o.t)),
+  'without an initial report, D6 must still offer direct reporting');
 }
 for(const choice of [3,4]){
  const run=at('staffingGap',1,null,'preschool',12,2);

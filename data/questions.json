@@ -563,7 +563,7 @@
         "Preserve unaltered footage, records and factual accounts before routine deletion can occur.",
         "Conduct repeated detailed interviews with the child to resolve discrepancies before agencies become involved.",
         "Address independent mandated-reporting duties and assess any separate licensing notice.",
-        "Secure the child’s immediate safety and review whether an employee’s access needs to change.",
+        "Keep the child with a safe adult while you decide whether the employee must be removed from child contact.",
         "Ask the reporting employee to sign a witness statement before contacting child-protection authorities."
       ],
       "answer": "A|C|D",
@@ -1702,16 +1702,16 @@
       "id": "C4Q02",
       "chapter": 4,
       "objective": 1,
-      "scenario": "A non-speaking autistic child with a documented seizure disorder becomes unresponsive and then confused. Staff disagree about what they witnessed. What should the director do?",
+      "scenario": "A nonspeaking autistic child with a seizure disorder becomes unresponsive and then confused. A colleague is calling 911 as the child’s plan directs. Staff disagree about how the episode began. What do you do at the child’s side?",
       "choices": [
         "Preserve the available video for the neurologist and limit the incident report to facts staff directly observed.",
         "Allow the child to rest in a quiet area under supervision while staff gather more descriptions of the episode.",
-        "Follow the seizure plan and document objective signs, timing and recovery.",
-        "Call the parent for permission before using the documented emergency plan if the child is no longer convulsing.",
+        "Stay beside the child. Note when they start responding and tell the dispatcher what you see.",
+        "Call the parent for permission to continue the child’s emergency plan now that the episode appears to be easing.",
         "Ask the trained first-aid lead to evaluate symptoms and initiate the plan only when another adult confirms them."
       ],
       "answer": "C",
-      "rationale": "The director coordinates an emergency response based on observed signs and written procedures; unqualified speculation is not a care plan.",
+      "rationale": "The care plan is already in motion. Keep the child safe and report what you saw, including when responsiveness changed. A colleague can give their own account without the two of you agreeing on a diagnosis.",
       "feedback": {
         "A": {
           "type": "review",
@@ -1723,7 +1723,7 @@
         },
         "C": {
           "type": "preferred",
-          "text": "The director coordinates an emergency response based on observed signs and written procedures; unqualified speculation is not a care plan."
+          "text": "The care plan is already in motion. Keep the child safe and report what you saw, including when responsiveness changed. A colleague can give their own account without the two of you agreeing on a diagnosis."
         },
         "D": {
           "type": "review",
@@ -1737,9 +1737,9 @@
       "family": "c4-o1",
       "acceptable": {},
       "refs": [
-        "aap",
+        "seizureAAP",
+        "emsAAP",
         "health",
-        "supervision",
         "observation101226"
       ]
     },
@@ -1747,16 +1747,16 @@
       "id": "C4Q03",
       "chapter": 4,
       "objective": 2,
-      "scenario": "A child with a severe allergy may have eaten an unsafe snack. A staff member says the child looks fine, but another notices wheezing and distress. What is the director’s action?",
+      "scenario": "A child with a severe food allergy starts wheezing after a possible exposure at snack. The child’s prescribed epinephrine is in the room. You and a trained, authorized caregiver are beside the child. What do you do?",
       "choices": [
         "Remove the snack, monitor symptoms continuously and call the child’s physician for medication advice.",
         "Ask another trained adult to retrieve the child’s plan while the director waits to see whether wheezing persists.",
-        "Call 911 immediately and have staff collect the allergy plan, but postpone parent notice until the child is stable.",
-        "Activate the emergency allergy plan and emergency services promptly, with trained care and clear documentation.",
+        "Give the prescribed epinephrine and call 911. Leave the family notification for the next shift.",
+        "Have the trained caregiver give the prescribed epinephrine now while you call 911.",
         "Ask the trained employee to assess breathing and give the authorized rescue medication while the director calls family."
       ],
       "answer": "D",
-      "rationale": "Breathing symptoms following possible allergen exposure can be urgent; emergency action cannot wait for a parent to arrive.",
+      "rationale": "Wheezing after a likely exposure can signal anaphylaxis. The trained caregiver can give the prescribed epinephrine under the child’s plan while the director summons emergency help. Another adult can notify the family as soon as possible.",
       "feedback": {
         "A": {
           "type": "review",
@@ -1768,11 +1768,11 @@
         },
         "C": {
           "type": "acceptable",
-          "text": "Emergency response is appropriate; the authorized representative also needs timely communication."
+          "text": "The immediate treatment and emergency call are appropriate. A responsible adult should also notify the family promptly once the urgent response is underway."
         },
         "D": {
           "type": "preferred",
-          "text": "Breathing symptoms following possible allergen exposure can be urgent; emergency action cannot wait for a parent to arrive."
+          "text": "Wheezing after a likely exposure can signal anaphylaxis. The trained caregiver can give the prescribed epinephrine under the child’s plan while the director summons emergency help. Another adult can notify the family as soon as possible."
         },
         "E": {
           "type": "review",
@@ -1781,7 +1781,7 @@
       },
       "family": "c4-o2",
       "acceptable": {
-        "C": "Emergency response is appropriate; the authorized representative also needs timely communication."
+        "C": "The immediate treatment and emergency call are appropriate. A responsible adult should also notify the family promptly once the urgent response is underway."
       },
       "refs": [
         "aap",
@@ -1885,7 +1885,7 @@
       "scenario": "A substitute is not briefed about an autistic child’s elopement plan. A gate is found unlatched, but the child remained within supervision and did not leave. What should the director do?",
       "choices": [
         "Document the near miss and submit an unusual incident report automatically because an elopement plan exists.",
-        "Latch the gate now. Have the substitute show you the child’s assigned position and gate check before the next transition.",
+        "Latch the gate. Ask the substitute to show you where they will stand and how they will check the latch.",
         "Tell the substitute to review all files before the next shift and make them responsible for locating safety plans.",
         "Ask the family whether the child can skip outdoor activities until every substitute is trained.",
         "Assign a familiar adult to the child during outdoor play and check the gate before every transition."
@@ -1973,16 +1973,16 @@
       "id": "C4Q08",
       "chapter": 4,
       "objective": 1,
-      "scenario": "A child returns after illness with no fever, but arrives lethargic and repeatedly struggles to stay awake. A parent says the temperature check proves the child may stay. What is the supervisor's response?",
+      "scenario": "A child returns after an illness. Their temperature is normal, but they are hard to wake and keep drifting out of responsiveness. The parent points to the thermometer. What do you do now?",
       "choices": [
         "Accept the child provisionally and require the parent to answer calls if symptoms worsen during the morning.",
-        "Move the child to a quiet rest area with close supervision and reassess before deciding whether attendance is safe.",
+        "Call 911 and stay with the child, but ask the parent to wait outside before giving responders the illness history.",
         "Ask the parent for a signed statement that the child is well enough to attend despite the reported fatigue.",
-        "Assess the child’s condition under health protocols, seek appropriate help, and document the response.",
+        "Call 911 and stay with the child to monitor breathing until help arrives.",
         "Provide an adapted low-activity schedule so the child can participate without being required to remain alert."
       ],
       "answer": "D",
-      "rationale": "Illness decisions require observed symptoms, current health policy, and proportionate escalation, not fever alone.",
+      "rationale": "Difficulty waking is an emergency sign even with a normal temperature. Get help immediately. Ask the parent what changed while you monitor the child and follow the dispatcher’s instructions.",
       "feedback": {
         "A": {
           "type": "review",
@@ -1990,7 +1990,7 @@
         },
         "B": {
           "type": "acceptable",
-          "text": "Temporary observation may be appropriate, but urgent symptoms require prompt evaluation and possible escalation."
+          "text": "The emergency call is warranted. The parent’s recent observations can help responders and can be gathered while help is coming."
         },
         "C": {
           "type": "review",
@@ -1998,7 +1998,7 @@
         },
         "D": {
           "type": "preferred",
-          "text": "Illness decisions require observed symptoms, current health policy, and proportionate escalation, not fever alone."
+          "text": "Difficulty waking is an emergency sign even with a normal temperature. Get help immediately. Ask the parent what changed while you monitor the child and follow the dispatcher’s instructions."
         },
         "E": {
           "type": "review",
@@ -2007,11 +2007,11 @@
       },
       "family": "c4-o1",
       "acceptable": {
-        "B": "Temporary observation may be appropriate, but urgent symptoms require prompt evaluation and possible escalation."
+        "B": "The emergency call is warranted. The parent’s recent observations can help responders and can be gathered while help is coming."
       },
       "refs": [
+        "emsAAP",
         "health",
-        "supervision",
         "observation101226"
       ]
     },
@@ -2429,7 +2429,7 @@
       "id": "C5Q06",
       "chapter": 5,
       "objective": 3,
-      "scenario": "Your final program review finds that nearly all directors passed the online quiz, but several still mishandle a role-played suspected-abuse report. What can legitimately be concluded?",
+      "scenario": "Your final program review finds that nearly all directors passed the online quiz, but several still mishandle a role-played suspected-abuse report. What would you do before deciding those directors can handle a report on their own?",
       "choices": [
         "Replace the knowledge quiz with scenarios only, then use performance on the final scenario as proof of readiness.",
         "Ask each learner to explain the correct reporting rule in writing and repeat the explanation until fluent.",
@@ -2517,7 +2517,7 @@
       "id": "C5Q08",
       "chapter": 5,
       "objective": 1,
-      "scenario": "A training session receives excellent satisfaction ratings. Two weeks later, staff still omit key steps during an unannounced practice drill. What does the director know?",
+      "scenario": "A training session receives excellent satisfaction ratings. Two weeks later, staff still omit key steps during an unannounced practice drill. What would you change before running the drill again?",
       "choices": [
         "Watch where the drill breaks down, coach that step, and repeat the drill later without prompting.",
         "Have supervisors observe one live drill and sign off once each employee can repeat the main steps.",
@@ -2752,10 +2752,10 @@
       "objective": 2,
       "scenario": "A parent discovers that another parent livestreamed her child during a classroom visit. The public recording remains online, and the family demands action. What is the strongest initial response?",
       "choices": [
-        "Stop recording, preserve evidence, seek removal and notify affected families.",
+        "Save the post’s URL and time, ask for its removal and contact the affected family.",
         "Explain that the center’s signed photo release covers other parents recording during a classroom visit.",
         "Ask the visitor to remove the post, but avoid documenting the incident until the family files a formal complaint.",
-        "Stop the recording, secure the classroom, and ask the visitor to remove the post before deciding what else is necessary.",
+        "Ask the visitor to remove the post and confirm when it is down.",
         "Call CPS immediately solely because an unauthorized recording of a child appeared online."
       ],
       "answer": "A",
@@ -2763,7 +2763,7 @@
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "A facility photo release does not transfer publishing permission to other parents. Stop further exposure without seizing property, preserve evidence, contact affected families as appropriate, and assess whether any licensing notification is required. A privacy concern is not automatically a mandated CPS report. Visitor recording restrictions and facility photo-release agreements are facility policies; Title 22 does not itself create a universal ban on all parental photography."
+          "text": "The stream has ended, but the child is still visible online. Record what was posted and take steps to limit further exposure."
         },
         "B": {
           "type": "review",
@@ -2775,7 +2775,7 @@
         },
         "D": {
           "type": "acceptable",
-          "text": "Stopping the recording and requesting removal are sound immediate steps, but the director must also document the incident and assess affected-family communication and applicable notifications."
+          "text": "A confirmed takedown limits exposure. You still need a factual record and a conversation with the affected family."
         },
         "E": {
           "type": "review",
@@ -2784,7 +2784,7 @@
       },
       "family": "c2-o2",
       "acceptable": {
-        "D": "Stopping the recording and requesting removal are sound immediate steps, but the director must also document the incident and assess affected-family communication and applicable notifications."
+        "D": "A confirmed takedown limits exposure. You still need a factual record and a conversation with the affected family."
       },
       "refs": [
         "personalrights",
@@ -2934,12 +2934,12 @@
       "id": "C3Q15",
       "chapter": 3,
       "objective": 2,
-      "scenario": "An agitated man demands pickup of a four-year-old at a locked entrance. She calls him “Daddy,” but he is absent from the printed authorized pickup roster. The mother has not notified the center. What should happen first?",
+      "scenario": "An agitated man demands pickup at the locked entrance. A four-year-old calls him “Daddy.” His name is missing from the printed pickup roster. He starts pulling on the door and threatening the teacher. What do you do first?",
       "choices": [
         "Admit him to reception to verify his identity away from the classroom.",
-        "Keep the entrance secured, move the child away from the doorway, and telephone the mother while the man waits outside.",
+        "Keep the door locked and move the child away while you call the mother to confirm who he is.",
         "Accept his identification and ask him to sign the child out while you contact the mother.",
-        "Secure the entrance, protect the child and escalate if the threat continues.",
+        "Move the child away from the locked entrance and call 911 about the threat.",
         "Send a staff member outside to explain the pickup form and request he return later."
       ],
       "answer": "D",
@@ -2951,7 +2951,7 @@
         },
         "B": {
           "type": "acceptable",
-          "text": "Securing the entrance and moving the child to safety are appropriate; prolonged negotiation with an aggressive visitor is not. Follow the threat-response plan."
+          "text": "The locked door and distance protect the child. Calling the mother first leaves the immediate threat to the teacher unanswered."
         },
         "C": {
           "type": "review",
@@ -2959,7 +2959,7 @@
         },
         "D": {
           "type": "preferred",
-          "text": "Recognition, family titles and pressure do not establish pickup authorization. Keep current written authorizations accessible to authorized staff at the entrance, protect the child, and respond to threats without prolonging an unsafe confrontation. The entrance-copy practice is a facility safeguard; §101221 requires records identifying authorized pickup persons."
+          "text": "The threat at the door needs an immediate response. Once the child and staff are safe, check identity and release authority against current records."
         },
         "E": {
           "type": "review",
@@ -2968,7 +2968,7 @@
       },
       "family": "c3-o2",
       "acceptable": {
-        "B": "Securing the entrance and moving the child to safety are appropriate; prolonged negotiation with an aggressive visitor is not. Follow the threat-response plan."
+        "B": "The locked door and distance protect the child. Calling the mother first leaves the immediate threat to the teacher unanswered."
       },
       "refs": [
         "pickuprecords",
@@ -3123,7 +3123,7 @@
       "choices": [
         "Trigger the smart-speaker routine and wait to see whether it contacts security.",
         "Open the door slightly to explain the pickup policy face to face.",
-        "Secure children and staff away from the entrance, activate the emergency plan, use the panic button, and call 911 for an active threat.",
+        "Move the child back from the door. Use the panic button and call 911 while the entrance stays locked.",
         "Keep the door secured, move the children away, and call the parent while another staff member assesses whether emergency help is needed.",
         "Send a teacher through a side door to photograph the man’s vehicle."
       ],
@@ -3220,7 +3220,7 @@
         "Remove the post quietly and avoid contacting the family unless they discover it."
       ],
       "answer": "C",
-      "rationale": "Personal rights and privacy concerns require a prompt, proportionate response. The specific conduct and applicable rules determine licensing and other reporting obligations; an unauthorized photo is not automatically suspected child abuse. Visitor recording restrictions and facility photo-release agreements are facility policies; Title 22 does not itself create a universal ban on all parental photography.",
+      "rationale": "Ask the caregiver to remove the public post and preserve a factual record of the incident. Speak with the family. Before the next post, review how staff check consent for every recognizable child in the frame.",
       "feedback": {
         "A": {
           "type": "review",
@@ -3232,7 +3232,7 @@
         },
         "C": {
           "type": "preferred",
-          "text": "Personal rights and privacy concerns require a prompt, proportionate response. The specific conduct and applicable rules determine licensing and other reporting obligations; an unauthorized photo is not automatically suspected child abuse. Visitor recording restrictions and facility photo-release agreements are facility policies; Title 22 does not itself create a universal ban on all parental photography."
+          "text": "Ask the caregiver to remove the public post and preserve a factual record of the incident. Speak with the family. Before the next post, review how staff check consent for every recognizable child in the frame."
         },
         "D": {
           "type": "review",
@@ -3303,22 +3303,22 @@
       "objective": 1,
       "scenario": "Two preschoolers grab the same toy and push each other. Only the Black child receives an incident report labeling him 'aggressive'; the White child receives a reminder. No injury is reported. What should you do?",
       "choices": [
-        "Keep both reports as written because teachers saw the exchange firsthand.",
+        "Keep the report as written because the teacher saw the exchange firsthand.",
         "Ask both families to meet together before reviewing the actual incident.",
         "Require identical disciplinary outcomes without considering each child's actions.",
-        "Review the facts, correct unsupported descriptions, and coach staff on consistent documentation.",
-        "Compare both accounts and document each child's observed actions."
+        "Review what each child did, correct the unsupported label and coach staff on when to write a report.",
+        "Ask the teacher what each child did. Record both children’s actions in observable terms."
       ],
       "answer": "E",
       "rationale": "The director needs verified observations and a consistent standard. Correcting one label alone is not enough: review both children's actions, document fairly, and address the process that produced unequal treatment.",
       "feedback": {
         "E": {
           "type": "preferred",
-          "text": "The director needs verified observations and a consistent standard. Correcting one label alone is not enough: review both children's actions, document fairly, and address the process that produced unequal treatment."
+          "text": "The teacher wrote one report. Reconstructing each child’s actions gives you a basis for comparing the two staff responses."
         },
         "A": {
           "type": "review",
-          "text": "An eyewitness perspective still requires concrete observations rather than unequal labels."
+          "text": "Seeing the exchange firsthand does not tell the reader which actions the teacher described as aggressive."
         },
         "B": {
           "type": "review",
@@ -3329,18 +3329,19 @@
           "text": "Equal standards do not require identical consequences when individual conduct or safety needs differ."
         },
         "D": {
-          "type": "acceptable",
-          "text": "A strong alternative, but the director should explicitly compare the two records and contemporaneous observations."
+          "type": "preferred",
+          "text": "This addresses both the inaccurate description and the difference in how staff treated the two children."
         }
       },
       "family": "c6-o1",
-      "acceptable": {
-        "D": "A strong alternative, but the director should explicitly compare the two records and contemporaneous observations."
-      },
+      "acceptable": {},
       "refs": [
         "crdc2122",
         "rights101223",
         "naeyc"
+      ],
+      "alsoPreferred": [
+        "D"
       ]
     },
     {
@@ -3529,18 +3530,18 @@
       "objective": 2,
       "scenario": "A teacher writes 'violent and defiant' in a daily report. The underlying log says only that a child dropped blocks after being told to move. Which report belongs in the child's file?",
       "choices": [
-        "Write what the log supports: “When asked to move, the child dropped the blocks.”",
+        "“When the teacher asked the child to move, the child dropped the blocks.”",
         "Retain the original label because the caregiver knows the child well.",
         "Ask parents whether they consider the child defiant and use their answer.",
         "Delete the incident entirely because no one was physically injured.",
         "Describe the child as 'having a difficult day' without noting the blocks."
       ],
       "answer": "A",
-      "rationale": "A fair record distinguishes observed behavior from interpretations and includes the adult response. Incident notes can influence later placement and exclusion decisions.",
+      "rationale": "Those are the two events the log supports. If someone saw what the teacher did next, record that observation separately. The words “violent” and “defiant” add a judgment the log cannot support.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "A fair record distinguishes observed behavior from interpretations and includes the adult response. Incident notes can influence later placement and exclusion decisions."
+          "text": "Those are the two events the log supports. If someone saw what the teacher did next, record that observation separately. The words “violent” and “defiant” add a judgment the log cannot support."
         },
         "B": {
           "type": "review",
@@ -3663,13 +3664,13 @@
       "id": "C6Q09",
       "chapter": 6,
       "objective": 3,
-      "scenario": "A grandmother who works two jobs regularly misses daytime parent conferences. Her grandchild's teacher calls the family 'uninvested' despite prompt answers to texts. What would you change?",
+      "scenario": "A grandmother who works two jobs regularly misses daytime parent conferences. Her grandchild's teacher calls the family 'uninvested' despite prompt answers to texts. What would you change about the meeting and the family’s participation record?",
       "choices": [
         "Keep attendance requirements unchanged and mark all missed conferences as a lack of support.",
         "Ask the child to remind the grandmother that school meetings come first.",
         "Offer one evening conference but still score the family negatively for earlier absences.",
-        "Invite the family to use a phone or video conference and ask what schedule works.",
-        "Text the grandmother to arrange a time she can meet. Record her replies as family participation."
+        "Offer a phone or video conference at a time that works for the grandmother.",
+        "Text the grandmother to find a time that works. Include her replies when you describe the family’s involvement."
       ],
       "answer": "E",
       "rationale": "Participation should be assessed through meaningful contact and two-way communication, not a single daytime meeting format. The director can maintain instructional expectations while removing unnecessary barriers.",
@@ -3692,12 +3693,12 @@
         },
         "D": {
           "type": "acceptable",
-          "text": "This is the most immediate inclusive step; confirm that records reflect the family's existing engagement."
+          "text": "This makes the meeting accessible. The participation record would still overlook the grandmother’s regular replies."
         }
       },
       "family": "c6-o3",
       "acceptable": {
-        "D": "This is the most immediate inclusive step; confirm that records reflect the family's existing engagement."
+        "D": "This makes the meeting accessible. The participation record would still overlook the grandmother’s regular replies."
       },
       "refs": [
         "naeyc",
@@ -3846,7 +3847,7 @@
     {
       "title": "Staff Culture & Supervisory Judgment",
       "subtitle": "Set expectations, assess staff fitness for duty, resolve conflict, and protect children without making snap judgments.",
-      "html": "<div class=\"photo-grid-two\"><figure><img data-photo=\"ch1a\" alt=\"Photograph from the child care program\"></figure><figure><img data-photo=\"ch1b\" alt=\"Photograph from the child care program\"></figure></div>\n<p><strong>Your role:</strong> You direct a licensed child care program. A staff member's comment is not merely gossip; it may reveal burnout, bias, poor judgment, or a genuine threat to children. Your duty is to establish facts, promptly control immediate risks, document observations and responses, and make fair personnel decisions (NAEYC, 2025; Cal. Code Regs., tit. 22, § 101229).</p><p>Separate <strong>an alarming statement</strong> from <strong>substantiated conduct</strong>. If an employee says “I hate kids,” do not ignore it or treat it as a legal formula that automatically requires firing. Arrange safe coverage when risk is uncertain, speak privately with the employee, examine behavior and complaints, and make a proportionate decision under written policy and applicable employment law. Reassess whether supervision, coaching, leave, reassignment, or separation is warranted. Children should never become the experiment that tests whether someone is safe.</p><p>Conflict resolution is also a director's responsibility: a disagreement between two skilled educators can damage handoffs and child supervision. Professional boundaries help staff distinguish legitimate concerns from personal conflict and keep the focus on children. Gather both accounts separately, specify observed behavior, agree on performance standards and follow through. The <em>NAEYC Code of Ethics</em> calls for fair, consistent personnel practices and protection against physical or emotional harm (NAEYC, 2025).</p><p><strong>Adult learning connection:</strong> Supervisors learn effectively when professional experience is taken seriously and dilemmas are analyzed rather than memorized. Adults need opportunities to examine choices, discuss competing responsibilities, and practice transfer to real situations (Knowles et al., 2015; Daffron &amp; Caffarella, 2021, chs. 8–10).</p><h3>Director’s decision cycle</h3><p>Before responding to a concerning staff comment, separate <strong>immediate safety</strong> from <strong>fact-finding</strong> and <strong>long-term accountability</strong>. First, establish safe coverage. Next, record the exact statement and observable conduct. Then hold a private, fair conversation, consider support or corrective action, and check whether the response actually worked.</p><p>Adult-learning connection: a learner who chooses automatic dismissal or complete inaction should receive targeted coaching about proportionality and interim protection, then reconsider the original situation. The objective is not memorizing the director’s preferred phrase. It is explaining how a supervisor protects children while making a defensible personnel decision.</p>"
+      "html": "<div class=\"photo-grid-two\"><figure><img data-photo=\"ch1a\" alt=\"Photograph from the child care program\"></figure><figure><img data-photo=\"ch1b\" alt=\"Photograph from the child care program\"></figure></div>\n<p><strong>Your role:</strong> You direct a licensed child care program. A staff member's comment is not merely gossip; it may reveal burnout, bias, poor judgment, or a genuine threat to children. Your duty is to establish facts, promptly control immediate risks, document observations and responses, and make fair personnel decisions (NAEYC, 2025; Cal. Code Regs., tit. 22, § 101229).</p><p>Separate <strong>an alarming statement</strong> from <strong>substantiated conduct</strong>. If an employee says “I hate kids,” do not ignore it or treat it as a legal formula that automatically requires firing. Arrange safe coverage when risk is uncertain, speak privately with the employee, examine behavior and complaints, and make a proportionate decision under written policy and applicable employment law. Reassess whether supervision, coaching, leave, reassignment, or separation is warranted. Children should never become the experiment that tests whether someone is safe.</p><p>Conflict resolution is also a director's responsibility: a disagreement between two skilled educators can damage handoffs and child supervision. Professional boundaries help staff distinguish legitimate concerns from personal conflict and keep the focus on children. Gather both accounts separately, specify observed behavior, agree on performance standards and follow through. The <em>NAEYC Code of Ethics</em> calls for fair, consistent personnel practices and protection against physical or emotional harm (NAEYC, 2025).</p><p><strong>Adult learning connection:</strong> Supervisors learn effectively when professional experience is taken seriously and dilemmas are analyzed rather than memorized. Adults need opportunities to examine choices, discuss competing responsibilities, and practice transfer to real situations (Knowles et al., 2015; Daffron &amp; Caffarella, 2021, chs. 8–10).</p><h3>Director’s decision cycle</h3><p>Before responding to a concerning staff comment, separate <strong>immediate safety</strong> from <strong>fact-finding</strong> and <strong>long-term accountability</strong>. First, establish safe coverage. Next, record the exact statement and observable conduct. Then hold a private, fair conversation, consider support or corrective action, and check whether the response actually worked.</p><p>What did you hear the employee say? What did you actually see them do? Explain who will stay with the child while you find out what happened.</p>"
     },
     {
       "title": "Reporting, Allegations & Family Equity",
@@ -3861,17 +3862,17 @@
     {
       "title": "Emergencies & Parent Accountability",
       "subtitle": "Direct crises without abandoning care, making unsupported medical decisions, or losing track of responsibility.",
-      "html": "<div class=\"photo-grid-two\"><figure><img data-photo=\"ch4a\" alt=\"Photograph from the child care program\"></figure><figure><img data-photo=\"ch4b\" alt=\"Photograph from the child care program\"></figure></div>\n<p>Medical emergencies expose weak systems: who has the child's plan, who contacts EMS, who accompanies the child when authorized, and who continues supervising everyone else? Your role as director is to activate trained procedures and maintain continuity without allowing one urgent event to create a second unsafe situation (Cal. Code Regs., tit. 22, § 101229; American Academy of Pediatrics, 2025).</p><p>Consider a child transported to an emergency department whose parent will not come. You cannot force a parent to appear, diagnose neglect from a single phone conversation, or assume hospital personnel can keep a child indefinitely. You can clearly communicate with the hospital, summon authorized caregivers, maintain facility staffing and handoffs, record contact attempts, and work with hospital social work and the appropriate authority when facts support concern about abandonment or danger.</p><p>With allergies, seizures, communication devices, or developmental disabilities, the supervisor must ensure staff have reviewed child-specific plans, received appropriate training, communicated accurately to emergency responders and recognized their professional limits (American Academy of Pediatrics, 2025; U.S. Department of Justice, 2020). A written policy only works if staff can execute it during a stressful shift.</p><p><strong>Transfer of training:</strong> The point of simulations is to expose assumptions. A correct answer on a screen does not prove readiness. Use role-play, delayed follow-up, observation, and debriefing to see whether learners can act appropriately without on-screen hints (Knowles et al., 2015; Daffron &amp; Caffarella, 2021, chs. 8–10).</p><h3>Two emergencies can happen at once</h3><p>When one child requires emergency care, the supervisor must coordinate the child’s plan, emergency responders, family contact, documentation, and the supervision of everyone remaining in care. A parent who cannot or will not come to the hospital creates a separate continuity-of-care issue; the program should coordinate with hospital personnel and appropriate authorities rather than inventing guardianship or assuming responsibility has ended.</p><p>High-stakes scenarios require <strong>demonstration and rehearsal</strong>. An online answer can reveal a learner’s reasoning, but a later drill should verify whether the director can make assignments, communicate a safe handoff, and follow the actual emergency plan under time pressure.</p>"
+      "html": "<div class=\"photo-grid-two\"><figure><img data-photo=\"ch4a\" alt=\"Photograph from the child care program\"></figure><figure><img data-photo=\"ch4b\" alt=\"Photograph from the child care program\"></figure></div>\n<p>Medical emergencies expose weak systems: who has the child's plan, who contacts EMS, who accompanies the child when authorized, and who continues supervising everyone else? Your role as director is to activate trained procedures and maintain continuity without allowing one urgent event to create a second unsafe situation (Cal. Code Regs., tit. 22, § 101229; American Academy of Pediatrics, 2025).</p><p>Consider a child transported to an emergency department whose parent will not come. You cannot force a parent to appear, diagnose neglect from a single phone conversation, or assume hospital personnel can keep a child indefinitely. You can clearly communicate with the hospital, call the adults authorized to pick up the child, maintain facility staffing and handoffs, record contact attempts, and work with hospital social work and the appropriate authority when facts support concern about abandonment or danger.</p><p>With allergies, seizures, communication devices, or developmental disabilities, the supervisor must ensure staff have reviewed child-specific plans, received appropriate training, communicated accurately to emergency responders and recognized their professional limits (American Academy of Pediatrics, 2025; U.S. Department of Justice, 2020). A written policy only works if staff can execute it during a stressful shift.</p><p><strong>Transfer of training:</strong> The point of simulations is to expose assumptions. A correct answer on a screen does not prove readiness. Use role-play, delayed follow-up, observation, and debriefing to see whether learners can act appropriately without on-screen hints (Knowles et al., 2015; Daffron &amp; Caffarella, 2021, chs. 8–10).</p><h3>Two emergencies can happen at once</h3><p>When one child requires emergency care, the supervisor must coordinate the child’s plan, emergency responders, family contact, documentation, and the supervision of everyone remaining in care. A parent who cannot or will not come to the hospital creates a separate continuity-of-care issue; the program should coordinate with hospital personnel and appropriate authorities rather than inventing guardianship or assuming responsibility has ended.</p><p>High-stakes scenarios require <strong>demonstration and rehearsal</strong>. An online answer can reveal a learner’s reasoning, but a later drill should verify whether the director can make assignments, communicate a safe handoff, and follow the actual emergency plan under time pressure.</p>"
     },
     {
       "title": "Leadership, Inclusion & Program Improvement",
       "subtitle": "Build accountability, support staff, and close the loop after difficult incidents.",
-      "html": "<div class=\"photo-grid-two\"><figure><img data-photo=\"ch5a\" alt=\"Photograph from the child care program\"></figure><figure><img data-photo=\"ch5b\" alt=\"Photograph from the child care program\"></figure></div>\n<p>A director can make an urgent decision and still fail as a leader if the same preventable issue returns next week. Use a consistent improvement cycle: <strong>observe → protect → document → communicate → correct → verify</strong>. Avoid the illusion that “everyone has been reminded” proves the system has changed.</p><p>Inclusion is not merely a supportive attitude (U.S. Department of Justice, 2020). A child who uses AAC, has an elopement risk, experiences seizures, or needs a quieter transition may require specific staffing, communication, emergency and supervision adjustments. Do not equate a disability with inevitable exclusion, and do not expect an individual teacher to invent a solution without program resources.</p><p>Adaptive leadership involves recognizing when a problem is more than a technical deficiency (Katz, 1974). Some failures are created by unrealistic staffing, conflicting incentives, and cultures where employees are afraid to report concerns. Leadership means challenging those conditions and giving employees a workable plan.</p><p><strong>EDACE 830 connection:</strong> The interactive program-planning model emphasizes needs, stakeholder participation, teaching design, evaluation, staffing and budget. Assess transfer of training through real workplace performance, not just quiz completion (Daffron &amp; Caffarella, 2021, chs. 6–12). Scaffolding can help adults learn the next step, but the assistance should fade as their judgment strengthens. Confirmative evaluation checks whether they still make sound decisions later, without a prompt on the screen. That is why this lab includes reflective follow-up rather than claiming competence from a certificate alone.</p><h3>From training completion to transfer</h3><p>A quiz can show recognition of the preferred response while missing the skills needed in a busy classroom. After an incident, ask whether the problem involved knowledge, workload, unclear authority, a missing resource, or a failed handoff. Choose a corrective action with a named owner, a deadline, and an observable verification step.</p><p>For children who use AAC, have disabilities, or require individualized supervision, inclusion should be evaluated through practical accommodations and staffing rather than automatic exclusion. The same principle applies to adult learners: provide temporary supports when needed, then fade them and test independent performance.</p>"
+      "html": "<div class=\"photo-grid-two\"><figure><img data-photo=\"ch5a\" alt=\"Photograph from the child care program\"></figure><figure><img data-photo=\"ch5b\" alt=\"Photograph from the child care program\"></figure></div>\n<p>A director can make an urgent decision and still fail as a leader if the same preventable issue returns next week. Use a consistent improvement cycle: <strong>observe → protect → document → communicate → correct → verify</strong>. Avoid the illusion that “everyone has been reminded” proves the system has changed.</p><p>Inclusion is not merely a supportive attitude (U.S. Department of Justice, 2020). A child who uses AAC, has an elopement risk, experiences seizures, or needs a quieter transition may require specific staffing, communication, emergency and supervision adjustments. Do not equate a disability with inevitable exclusion, and do not expect an individual teacher to invent a solution without program resources.</p><p>A director uses conceptual skill when she sees how two overlapping schedules caused a missed handoff (Katz, 1974). Some failures are created by unrealistic staffing, conflicting incentives, and cultures where employees are afraid to report concerns. Leadership means challenging those conditions and giving employees a workable plan.</p><p><strong>EDACE 830 connection:</strong> The interactive program-planning model emphasizes needs, stakeholder participation, teaching design, evaluation, staffing and budget. Assess transfer of training through real workplace performance, not just quiz completion (Daffron &amp; Caffarella, 2021, chs. 6–12). Scaffolding can help adults learn the next step, but the assistance should fade as their judgment strengthens. Confirmative evaluation checks whether they still make sound decisions later, without a prompt on the screen. That is why this lab includes reflective follow-up rather than claiming competence from a certificate alone.</p><h3>From training completion to transfer</h3><p>A quiz can show recognition of the preferred response while missing the skills needed in a busy classroom. After an incident, ask whether the problem involved knowledge, workload, unclear authority, a missing resource, or a failed handoff. Choose a corrective action with a named owner, a deadline, and an observable verification step.</p><p>For children who use AAC, have disabilities, or require individualized supervision, inclusion should be evaluated through practical accommodations and staffing rather than automatic exclusion. The same principle applies to adult learners: provide temporary supports when needed, then fade them and test independent performance.</p>"
     },
     {
       "title": "Fairness, Bias & Belonging",
       "subtitle": "Make equitable supervision, family communication, and inclusion visible in everyday leadership decisions.",
-      "html": "<p><strong>Fairness is an operational responsibility, not a slogan.</strong> In the U.S. Department of Education's 2021–22 Civil Rights Data Collection, Black children were 18% of public preschool enrollment but 38% of children receiving one or more out-of-school suspensions and 33% of those expelled (U.S. Department of Education, 2025). These are national public preschool figures, not a finding about any one center. The pattern calls for careful inquiry, not an assumption about any individual teacher's motive.</p>\n<p>Yale Child Study Center researchers reported that early educators asked to watch for challenging behavior tended to visually monitor Black children, particularly boys, more closely (Gilliam et al., 2016). Expectations can shape who is watched, which behaviors are recorded, which parent gets a negative report, and whose continued enrollment is questioned. Directors can reduce this risk by requiring specific observations and checking comparable cases before acting.</p>\n<h3>The behaviors nobody writes down</h3>\n<p>Bias is not limited to suspensions or harsh labels. A teacher may repeatedly stare at one child expecting disruption, move away when the child's family approaches, appear fearful without an observed safety threat, offer less encouragement, or allow peers to exclude a child. One expression is not proof of discrimination; repeated differences in attention, warmth, help, and discipline deserve observation. Ask staff to record the actual behavior and the adult response, not an assumption about the child's character. Gilliam and colleagues' (2016) eye-tracking study found that when educators expected challenging behavior, they tended to watch Black children, particularly boys, more closely. That study measured attention, not whether every glance was deliberately hostile.</p>\n<h3>When children are treated as older than they are</h3>\n<p>Adultification bias occurs when adults attribute greater maturity, independence, or responsibility to a child than is developmentally appropriate. Georgetown Law's <em>Girlhood Interrupted</em> research found adults perceived Black girls as less innocent and more adult-like than White girls of similar ages, especially ages 5–14 (Epstein et al., 2017). For a director, the practical question is whether a five-year-old is receiving the same patience, reassurance, protection, and opportunity to make mistakes that other five-year-olds receive. The research does not establish that every educator or every child is affected in the same way.</p>\n<h3>Separate what happened from what it means</h3>\n<p>“Threw two blocks after being asked to clean up” is observable. “Defiant,” “manipulative,” and “aggressive” are interpretations that require careful justification. Document who was present, the relevant context, what the child actually did, the adult response, safety risks, and supports attempted. Apply equivalent rules across children without treating every child's developmental or accommodation needs as identical.</p>\n<h3>Discipline, exclusion and child safety</h3>\n<p>Safety comes first for <em>every</em> child, including the child accused of difficult behavior. Give immediate protection to children who might be injured, then make individualized plans that support regulation, communication, and supervision. Head Start has specific limitations on suspension and prohibits unenrolling a child because of behavior under 45 CFR § 1302.17. California also has suspension and expulsion requirements for covered state-funded early education programs. These rules do not apply identically to every private or family child care license (California Department of Social Services, 2026). Directors must verify which program and legal rules govern their decisions.</p>\n<h3>Economic and cultural barriers can look like “noncompliance”</h3>\n<p>A parent working two jobs may miss conferences. A family with a night-shift schedule may have unconventional pickup arrangements. A bilingual family may prefer phone calls rather than English-only email. None of these facts, by themselves, establishes indifference or neglect (California Department of Education, 2020). Listen to families and offer workable, documented communication methods while preserving consistent safety expectations and reporting responsibilities.</p>\n<h3>Audit the decisions, not just the policy</h3>\n<p>Compare how often children are referred, described negatively, suspended or considered for disenrollment. Use group sizes, days attended, severity, staff observer, disability-related supports and context. A disparity is a reason to investigate; it is not, by itself, proof of discriminatory intent. The goal is fair, accurate, developmentally appropriate responses, not quotas or artificially equal incident counts.</p>\n<div class=\"lesson-question\"><strong>Try this comparison.</strong><p>Two children push during the same disagreement. One is called “frustrated” and offered help. The other is called “violent” and sent home with a warning. What evidence would justify the difference? If there is none, what needs to change: the children, the report, or the adults' decision-making process?</p></div>\n<p><strong>Leadership transfer:</strong> Develop a neutral incident-report template, offer accessible family contact choices, and review a small sample of decisions for consistent safety and inclusion standards. Recheck whether staff practice changed.</p>\n<p class=\"tiny muted\"><strong>Research and guidance:</strong> <a href=\"https://www.ed.gov/media/document/2021-22-crdc-first-look-report-109194.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">U.S. DOE, 2021–22 CRDC</a>; <a href=\"https://news.yale.edu/2016/09/27/implicit-bias-may-help-explain-high-preschool-expulsion-rates-black-children\" target=\"_blank\" rel=\"noopener noreferrer\">Yale Child Study Center</a>; <a href=\"https://www.law.cornell.edu/cfr/text/45/1302.17\" target=\"_blank\" rel=\"noopener noreferrer\">45 CFR § 1302.17 (Head Start)</a>; <a href=\"https://www.cdss.ca.gov/inforesources/child-care-and-development/quality-improvement-initiatives/creating-positive-early-learning-environments\" target=\"_blank\" rel=\"noopener noreferrer\">CDSS exclusion guidance</a>; <a href=\"https://www.ada.gov/topics/child-care-centers/\" target=\"_blank\" rel=\"noopener noreferrer\">DOJ disability access guidance</a>; <a href=\"https://genderjusticeandopportunity.georgetown.edu/report/girlhood-interrupted-the-erasure-of-black-girls-childhood/\" target=\"_blank\" rel=\"noopener noreferrer\">Georgetown Law, Girlhood Interrupted (2017)</a>.</p>"
+      "html": "<p><strong>Fairness is an operational responsibility, not a slogan.</strong> In the U.S. Department of Education's 2021–22 Civil Rights Data Collection, Black children were 18% of public preschool enrollment but 38% of children receiving one or more out-of-school suspensions and 33% of those expelled (U.S. Department of Education, 2025). These are national public preschool figures, not a finding about any one center. The pattern calls for careful inquiry, not an assumption about any individual teacher's motive.</p>\n<p>Yale Child Study Center researchers reported that early educators asked to watch for challenging behavior tended to visually monitor Black children, particularly boys, more closely (Gilliam et al., 2016). Expectations can shape who is watched, which behaviors are recorded, which parent gets a negative report, and whose continued enrollment is questioned. Directors can reduce this risk by requiring specific observations and checking comparable cases before acting.</p>\n<h3>The behaviors nobody writes down</h3>\n<p>Bias is not limited to suspensions or harsh labels. A teacher may repeatedly stare at one child expecting disruption, move away when the child's family approaches, appear fearful without an observed safety threat, offer less encouragement, or allow peers to exclude a child. One expression is not proof of discrimination; repeated differences in attention, warmth, help, and discipline deserve observation. Ask staff to record the actual behavior and the adult response, not an assumption about the child's character. Watch a transition. Who gets a quiet reminder, who gets a public warning, and what did each child actually do?</p>\n<h3>When children are treated as older than they are</h3>\n<p>Adultification bias occurs when adults attribute greater maturity, independence, or responsibility to a child than is developmentally appropriate. Georgetown Law's <em>Girlhood Interrupted</em> research found adults perceived Black girls as less innocent and more adult-like than White girls of similar ages, especially ages 5–14 (Epstein et al., 2017). For a director, the practical question is whether a five-year-old is receiving the same patience, reassurance, protection, and opportunity to make mistakes that other five-year-olds receive. The research does not establish that every educator or every child is affected in the same way.</p>\n<h3>Separate what happened from what it means</h3>\n<p>“Threw two blocks after being asked to clean up” is observable. “Defiant,” “manipulative,” and “aggressive” are interpretations that require careful justification. Document who was present, the relevant context, what the child actually did, the adult response, safety risks, and supports attempted. Apply equivalent rules across children without treating every child's developmental or accommodation needs as identical.</p>\n<h3>Discipline, exclusion and child safety</h3>\n<p>Safety comes first for <em>every</em> child, including the child accused of difficult behavior. Give immediate protection to children who might be injured, then make individualized plans that support regulation, communication, and supervision. Head Start has specific limitations on suspension and prohibits unenrolling a child because of behavior under 45 CFR § 1302.17. California also has suspension and expulsion requirements for covered state-funded early education programs. These rules do not apply identically to every private or family child care license (California Department of Social Services, 2026). Directors must verify which program and legal rules govern their decisions.</p>\n<h3>Economic and cultural barriers can look like “noncompliance”</h3>\n<p>A parent working two jobs may miss conferences. A family with a night-shift schedule may have unconventional pickup arrangements. A bilingual family may prefer phone calls rather than English-only email. None of these facts, by themselves, establishes indifference or neglect (California Department of Education, 2020). Listen to families and offer workable, documented communication methods while preserving consistent safety expectations and reporting responsibilities.</p>\n<h3>Audit the decisions, not just the policy</h3>\n<p>Compare how often children are referred, described negatively, suspended or considered for disenrollment. Use group sizes, days attended, severity, staff observer, disability-related supports and context. A disparity is a reason to investigate; it is not, by itself, proof of discriminatory intent. The goal is fair, accurate, developmentally appropriate responses, not quotas or artificially equal incident counts.</p>\n<div class=\"lesson-question\"><strong>Try this comparison.</strong><p>Two children push during the same disagreement. One is called “frustrated” and offered help. The other is called “violent” and sent home with a warning. What evidence would justify the difference? If there is none, what needs to change: the children, the report, or the adults' decision-making process?</p></div>\n<p><strong>Leadership transfer:</strong> Develop a neutral incident-report template, offer accessible family contact choices, and review a small sample of decisions for consistent safety and inclusion standards. Recheck whether staff practice changed.</p>\n<p class=\"tiny muted\"><strong>Research and guidance:</strong> <a href=\"https://www.ed.gov/media/document/2021-22-crdc-first-look-report-109194.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">U.S. DOE, 2021–22 CRDC</a>; <a href=\"https://news.yale.edu/2016/09/27/implicit-bias-may-help-explain-high-preschool-expulsion-rates-black-children\" target=\"_blank\" rel=\"noopener noreferrer\">Yale Child Study Center</a>; <a href=\"https://www.law.cornell.edu/cfr/text/45/1302.17\" target=\"_blank\" rel=\"noopener noreferrer\">45 CFR § 1302.17 (Head Start)</a>; <a href=\"https://www.cdss.ca.gov/inforesources/child-care-and-development/quality-improvement-initiatives/creating-positive-early-learning-environments\" target=\"_blank\" rel=\"noopener noreferrer\">CDSS exclusion guidance</a>; <a href=\"https://www.ada.gov/topics/child-care-centers/\" target=\"_blank\" rel=\"noopener noreferrer\">DOJ disability access guidance</a>; <a href=\"https://genderjusticeandopportunity.georgetown.edu/report/girlhood-interrupted-the-erasure-of-black-girls-childhood/\" target=\"_blank\" rel=\"noopener noreferrer\">Georgetown Law, Girlhood Interrupted (2017)</a>.</p>"
     }
   ],
   "glossary": {
@@ -4387,6 +4388,16 @@
       "label": "Katz, R. L. (1974). Skills of an effective administrator. Harvard Business Review.",
       "url": "https://hbr.org/1974/09/skills-of-an-effective-administrator",
       "short": "Katz (1974)"
+    },
+    "seizureAAP": {
+      "label": "American Academy of Pediatrics. Seizure first aid for children.",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/seizures/Pages/Seizure-First-Aid-for-Children.aspx",
+      "short": "AAP seizure first aid"
+    },
+    "emsAAP": {
+      "label": "American Academy of Pediatrics. When to call emergency medical services (EMS) for your child.",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/When-to-Call-Emergency-Medical-Services-EMS.aspx",
+      "short": "AAP emergency warning signs"
     }
   }
 }
