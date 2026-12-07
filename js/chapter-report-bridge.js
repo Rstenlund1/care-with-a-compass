@@ -33,7 +33,7 @@ function summary(ch){
   if(last?.correct===true)finalCorrect++;else outstandingGaps.push(tag);
   const outcome={id:q.id,objective:q.objective,question:q.scenario,
    firstAnswer:responseDescription(q,earliest?.option),
-   preferredAnswer:responseDescription(q,q.answer),
+   preferredAnswer:[q.answer,...(q.alsoPreferred||[])].map(key=>responseDescription(q,key)).join(" OR "),
    latestAnswer:responseDescription(q,last?.option),
    firstCorrect:earliest?.correct===true,finalCorrect:last?.correct===true,
    attempts:counts[q.id]||0};
@@ -42,8 +42,8 @@ function summary(ch){
    latest:last?.correct===true?"met":"needs review",attempts:counts[q.id]||0,
    firstChoice:String(earliest?.option??"none"),latestChoice:String(last?.option??"none")});
   if(earliest?.correct!==true||last?.correct!==true){
-   const selected=String(earliest?.option||"").split("|")[0];
-   outcome.feedbackForFirstAnswer=q.feedback?.[selected]?.text||q.rationale||"";
+   const selected=String(earliest?.option||"").split("|").filter(Boolean);
+   outcome.feedbackForFirstAnswer=selected.map(key=>q.acceptable?.[key]||q.feedback?.[key]?.text).filter(Boolean).join(" ")||q.rationale||"";
    outcome.whyPreferred=q.rationale||"";
    outcome.recovered=earliest?.correct!==true&&last?.correct===true;
    missedQuestions.push(outcome);

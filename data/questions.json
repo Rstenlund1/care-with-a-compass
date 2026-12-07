@@ -4,36 +4,36 @@
       "id": "C1Q01",
       "chapter": 1,
       "objective": 1,
-      "scenario": "You overhear a caregiver saying, “I hate that child. I cannot stand when she is here.” There is no known allegation of mistreatment. As director, what do you do first?",
+      "scenario": "At pickup you overhear a caregiver say, “I hate that child. I cannot stand when she is here.” The child turns toward the caregiver. A qualified floater is signing out in the office and can stay. You have no report of physical harm. What do you do before pickup continues?",
       "choices": [
-        "Arrange safe coverage while you promptly assess the statement, the employee’s conduct and the child’s experience.",
-        "Meet privately after the shift to explore possible burnout, while allowing current assignments to continue.",
-        "Reassign the caregiver permanently at the end of the day without addressing the child’s immediate safety.",
-        "Increase random classroom observations and address the comment only if an additional complaint appears.",
-        "Ask the employee to apologize to the group, then document the apology as evidence that the issue is resolved."
+        "Have the floater take over the group. Check on the child and speak privately with the caregiver.",
+        "Stay beside the child through pickup and meet with the caregiver after the last family leaves.",
+        "Move the child to the next room for pickup and arrange a meeting with the family tomorrow.",
+        "Ask the floater to observe the caregiver through pickup and write a separate account afterward.",
+        "Ask the caregiver to apologize to the child now, then check with the family at the door."
       ],
       "answer": "A",
       "rationale": "A concerning statement calls for an immediate safety assessment and fair, documented follow-up. A statement is not automatically proof of mistreatment; inability or unwillingness to provide respectful care may justify further action.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "A concerning statement calls for an immediate safety assessment and fair, documented follow-up. A statement is not automatically proof of mistreatment; inability or unwillingness to provide respectful care may justify further action."
+          "text": "The floater can take responsibility now. You can see how the child is doing and hear the caregiver’s account without leaving the two together or presuming a finding."
         },
         "B": {
           "type": "review",
-          "text": "Waiting until the shift ends leaves the child with an adult whose immediate fitness for this assignment has not been assessed."
+          "text": "Your presence offers immediate support. The caregiver still directs the group even though qualified relief is available now."
         },
         "C": {
           "type": "review",
-          "text": "A later reassignment does not address the child’s current safety or establish facts about the employee’s conduct."
+          "text": "Moving the child may relieve that moment. The adult keeps the assignment and you have yet to assess what happened."
         },
         "D": {
           "type": "review",
-          "text": "Indirect monitoring does not replace responding to a concrete statement about a child."
+          "text": "An independent account could help later. Observation leaves the same adult in charge after you have already heard a concerning statement."
         },
         "E": {
           "type": "review",
-          "text": "An apology does not establish whether current supervision is safe or whether there has been mistreatment."
+          "text": "An apology may matter to the child. It cannot tell you whether it is safe for the caregiver to continue in this role today."
         }
       },
       "family": "c1-o1",
@@ -106,7 +106,7 @@
       "choices": [
         "Temporarily move medication responsibilities to the senior worker and revisit the communication procedure next month.",
         "Tell each shift to keep separate medication logs so neither worker has to communicate directly with the other.",
-        "Secure medication information now, then establish a verified handoff and address the staff conflict privately.",
+        "Have the outgoing and incoming caregivers reconcile the missing entries against the medication record before the next dose.",
         "Assign a neutral colleague to relay medication details for a week while you schedule a mediation session.",
         "Meet with both employees at the next team meeting and require them to agree on how to exchange information."
       ],
@@ -152,7 +152,7 @@
         "Ask both employees to keep detailed task logs for two weeks before making any change to assignments.",
         "Temporarily assign the high performer to the intensive role so you can compare how each employee handles it.",
         "Give the colleague additional coaching first, then change staffing only if the complaint is confirmed.",
-        "Check workloads and the child’s plan, then arrange fair coverage and performance review.",
+        "Check who has covered one-to-one care each shift. Name a qualified person to relieve that caregiver today.",
         "Meet with the complainant first and let them recommend a permanent reallocation of the difficult assignments."
       ],
       "answer": "D",
@@ -197,7 +197,7 @@
         "Approve the departure for the semester, and ask the room team to absorb the coverage during its normal routine.",
         "Decline the request for the term, explaining that established schedules should not change during enrollment.",
         "Reassign the floater every Tuesday, and review any effect on the other rooms after the semester ends.",
-        "Pilot the schedule only after confirming qualified coverage for both classrooms.",
+        "Try Tuesday release once the roster names who covers both transition rooms while the floater substitutes.",
         "Approve a coworker swap when both employees agree, and record the revised assignment after the first week."
       ],
       "answer": "D",
@@ -243,7 +243,7 @@
       "objective": 3,
       "scenario": "An employee arrives visibly distressed after a personal crisis, says they have slept only one hour, and asks to be alone with toddlers to “stay busy.”",
       "choices": [
-        "Assess fitness for care privately, arrange coverage and consider appropriate leave or adjusted duties.",
+        "Keep the educator off solo toddler duty. Speak privately before assigning work they can safely do today.",
         "Contact the person’s emergency contact to discuss their private crisis before considering schedule changes.",
         "Offer a quiet classroom and a second caregiver nearby, then review the situation after the morning session.",
         "Ask for a signed statement that the employee feels able to work, then retain their scheduled solo assignment.",
@@ -289,7 +289,7 @@
       "scenario": "A veteran caregiver asks to post a classroom video showing several children in a private staff group. One child's family has not authorized sharing. What should the supervisor do?",
       "choices": [
         "Share the clip only with verified staff through their private group because the educational purpose is legitimate.",
-        "Pause the upload, check each child’s release and program privacy rules, then use an authorized alternative.",
+        "Keep the video out of the staff group. Use a written example that identifies none of the children.",
         "Crop the child without a release and post the rest after confirming no identifiers remain visible.",
         "Request the missing family’s permission today and hold the video until an approved response is documented.",
         "Move the recording to an encrypted account accessible only to leadership, then allow staff to link to it later."
@@ -333,7 +333,7 @@
       "objective": 1,
       "scenario": "A respected senior teacher says, “Come on, don’t go corporate on me,” when you ask her to document repeated late handoffs. Other staff are watching. What is your first response?",
       "choices": [
-        "Explain why records matter, hear concerns privately and establish expectations for the entire team.",
+        "Ask her to log today’s handoff, as everyone does. Offer to hear her concern after the handoff.",
         "Let it pass publicly but quietly begin documenting every minor mistake she makes.",
         "Let the senior teacher use verbal handoffs this week, then review whether staff actually need written records.",
         "Suspend the teacher immediately for questioning the supervisor in front of others.",
@@ -379,7 +379,7 @@
         "Keep the substitute in the office temporarily while a qualified employee covers the classroom.",
         "Have the substitute assist alongside a cleared teacher while the director calls licensing about the pending record.",
         "Let the substitute handle activities without being counted in ratio until the personnel file is checked.",
-        "Verify clearance and qualifications for the intended duties before counting the substitute in coverage.",
+        "Keep the substitute out of the staffing count until you confirm clearance and qualifications for this assignment.",
         "Ask the agency for written assurance that screening is complete and schedule a records audit later."
       ],
       "answer": "D",
@@ -424,7 +424,7 @@
         "Adopt a uniform consequence for every child whose behavior interrupts activities, then track compliance.",
         "Have the most experienced educator write neutral notes while newer staff observe for a few weeks.",
         "Schedule a family meeting to discuss behavior at home before reviewing what happened at the program.",
-        "Review observed triggers, supports and the child’s individualized plan with staff."
+        "Reconstruct one episode with the teacher: what happened before the distress, how the child communicated, and what staff tried."
       ],
       "answer": "E",
       "rationale": "Coach staff to separate the child from the behavior, record observable facts, and use those facts to improve supports.",
@@ -516,7 +516,7 @@
       "scenario": "A parent speaks harshly to a caregiver during pickup. The caregiver demands that the director ban the family immediately. The parent has not threatened anyone, but the behavior is recurring. What is a sound next step?",
       "choices": [
         "Ask the caregiver to explain the conflict to the family and seek a personal apology without management present.",
-        "Document the pattern, hear both perspectives, set boundaries and apply the program’s contract fairly.",
+        "Hear the two accounts separately. Tell the parent what conduct you expect at the next pickup.",
         "Schedule a mediated pickup conversation with the family and employee before reviewing written expectations.",
         "Issue a written family warning based on the caregiver’s account, then offer an appeal to the director.",
         "Reassign the caregiver to a different schedule temporarily to reduce conflict while you review documentation."
@@ -664,7 +664,7 @@
         "Provide the investigator with the complaint timeline while asking for review by a different analyst due to suspected bias.",
         "Invite an independent sanitation review before responding to the licensing complaint.",
         "Provide copies of the latest internal safety checklist and postpone staff interviews until counsel is available.",
-        "Cooperate with the inspection, preserve original evidence and correct verified deficiencies without retaliation."
+        "Give the inspector the original records and show what you found when you checked each reported condition."
       ],
       "answer": "E",
       "rationale": "The complaint must be evaluated on evidence. The director protects confidentiality and cooperates with the appropriate licensing process.",
@@ -749,7 +749,7 @@
       "scenario": "A mother says, “I don’t trust men with young children. I refuse to leave my daughters with that male caregiver.” Your employee has no adverse history and meets all qualifications.",
       "choices": [
         "Arrange an additional classroom observation and report back on supervision procedures without discussing the employee.",
-        "Listen privately, review concrete safety concerns and qualified staffing, and protect the employee from bias.",
+        "Ask privately what she has seen. Keep the qualified caregiver assigned while you examine any specific concern.",
         "Ask the family to submit its concern in writing before deciding whether any staffing review is necessary.",
         "Offer a different available caregiver for this family whenever staffing permits, without discussing the stated bias.",
         "Explain that the worker passed required screening and close the conversation unless the family provides proof."
@@ -795,7 +795,7 @@
       "scenario": "After an allegation of possible staff abuse, the director has removed the employee from child contact, made the required reports and assigned qualified coverage. Other parents notice the staffing change and ask what happened. What is the most appropriate communication?",
       "choices": [
         "Send all enrolled families a summary of the allegation, noting that no findings have yet been made by investigators.",
-        "Give necessary safety and staffing information, communicate appropriately with affected families, and follow required notices without speculation.",
+        "Tell families who is supervising today. Speak separately with any affected family about its own child’s safety.",
         "Confirm that a staffing change occurred but withhold all details, including relevant safety information from an affected parent.",
         "Share a redacted copy of the complaint to maintain transparency while removing the employee’s and child’s names.",
         "Wait for the final investigative result before describing any operational changes or required licensing communications."
@@ -891,7 +891,7 @@
         "Provide a written account of what happened, including only child-relevant details, and seek a documented consultation.",
         "Share a short clip that blurs the child’s face through the employee’s private professional account.",
         "Ask the family to approve the clip by text, then send it to the specialist through whichever platform is easiest.",
-        "Use a nonidentifying summary through approved channels and review permissions before sharing any recording."
+        "Hold the recording. Ask the consultant the practice question through the approved channel without identifying any child."
       ],
       "answer": "E",
       "rationale": "Keep identifiable child records and recordings out of unauthorized external recipients; use de-identified scenarios and approved channels.",
@@ -976,7 +976,7 @@
       "scenario": "An unhoused parent repeatedly misses a standard uniform requirement and asks for a different drop-off time to reach a job interview. What should guide a director's decision?",
       "choices": [
         "Maintain the published drop-off schedule but offer referral contacts and information on nearby employment services.",
-        "Review the child’s needs and safe staffing, apply policies flexibly where possible and offer support privately.",
+        "Ask what arrival time would work. Check who can receive the child then and discuss the uniform privately.",
         "Ask the family to meet with the attendance coordinator so any exception is applied consistently and documented.",
         "Make a one-day exception based on the interview time but tell staff not to discuss it to avoid complaints of favoritism.",
         "Allow the new drop-off time for one week and ask the family to locate permanent housing before renewal."
@@ -1119,7 +1119,7 @@
         "Count the late caregiver as an employee on the posted roster, but maintain a mobile phone check-in.",
         "Combine the children into a nearby classroom and ask the other teacher to accept temporary responsibility.",
         "Ask a previously screened assistant to remain with the group while you attend the scheduled off-site meeting.",
-        "Keep qualified coverage in place, adjust intake or the meeting, and activate the staffing contingency."
+        "Postpone your meeting. Stay with the seven children until a qualified replacement takes the group."
       ],
       "answer": "E",
       "rationale": "Real, physically present qualified supervision governs; a schedule does not create staffing.",
@@ -1206,7 +1206,7 @@
       "scenario": "A director is considering opening a second mixed-age classroom. A supervisor says the maximum number of children is all that matters, regardless of ages and staff qualifications. What is the best response?",
       "choices": [
         "Use the posted license capacity and add a credentialed teacher if enrollment reaches the maximum number.",
-        "Verify the age mix, license conditions, staff credentials, ratios and physical supervision before opening.",
+        "Put each child’s age beside the proposed room roster and name the qualified staff who would supervise that mix.",
         "Consult the facility’s prior inspection report to confirm that an adjacent area was previously used for children.",
         "Assign the most experienced staff member to lead the room and set the age mix after the first week.",
         "Ask families for preferred schedules so the two rooms never have their highest attendance at the same time."
@@ -1251,7 +1251,7 @@
       "choices": [
         "Continue normal operations with bottled drinking water and postpone bathroom use.",
         "Move children to a playground while waiting for the utility to call back.",
-        "Activate the water-outage plan and arrange safe care or pickup as indicated.",
+        "Stop using the affected rooms. Arrange supervised pickup unless an approved site with working sanitation can take the group.",
         "Keep care operating with hand sanitizer and packaged snacks until families arrive at regular pickup.",
         "Keep only the older children because they can wait longer to use the restroom."
       ],
@@ -1427,13 +1427,13 @@
       "id": "C3Q08",
       "chapter": 3,
       "objective": 1,
-      "scenario": "A center classroom is within its usual teacher-child ratio, but attendance would exceed the site's licensed capacity if two additional children arrive. What is the correct supervisory conclusion?",
+      "scenario": "The site has one licensed place available. Two families arrive together for preschool care. Both rooms have enough qualified teachers. The families can stagger their attendance. What can the director authorize today?",
       "choices": [
         "Offer to add a qualified teacher immediately, then treat the extra staff member as increasing licensed capacity.",
-        "Check licensed capacity and room staffing, then redirect enrollment until a fully compliant space is available for the group.",
+        "Admit one child and offer the other the next available place after a verified departure.",
         "Admit the two children because teacher-to-child ratios are satisfied and report the temporary overage afterward.",
-        "Use a multipurpose room as overflow care only after confirming that its use and staffing are approved.",
-        "Ask families to stagger arrival times and admit everyone so long as no more than the licensed total is present."
+        "Open the approved multipurpose room with a qualified teacher so both children can stay at once.",
+        "Agree on staggered arrivals and confirm the first child has signed out before admitting the second."
       ],
       "answer": "B",
       "rationale": "Compliant ratios and licensed capacity are distinct requirements, and both must be satisfied.",
@@ -1444,29 +1444,29 @@
         },
         "B": {
           "type": "preferred",
-          "text": "Compliant ratios and licensed capacity are distinct requirements, and both must be satisfied."
+          "text": "The staff can serve either child now. Waiting for an actual departure keeps the site within its licensed total."
         },
         "C": {
           "type": "review",
           "text": "Ratios and licensed capacity are distinct requirements; a subsequent report is not a capacity waiver."
         },
         "D": {
-          "type": "acceptable",
-          "text": "This can be compliant if approved in advance; a director should not assume a spare room is licensed space."
+          "type": "review",
+          "text": "An approved room and qualified teacher address room use and staffing. The site still has only one licensed place available."
         },
         "E": {
-          "type": "acceptable",
-          "text": "Staggering can work if all actual attendance, location and ratio conditions are met; do not exceed them."
+          "type": "preferred",
+          "text": "Verified nonoverlapping attendance uses the same available place at different times."
         }
       },
       "family": "c3-o1",
-      "acceptable": {
-        "D": "This can be compliant if approved in advance; a director should not assume a spare room is licensed space.",
-        "E": "Staggering can work if all actual attendance, location and ratio conditions are met; do not exceed them."
-      },
+      "acceptable": {},
       "refs": [
         "ratio",
         "buildings"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -1613,7 +1613,7 @@
       "objective": 3,
       "scenario": "An enrollment coordinator claims a new staff member can count in the teacher-child ratio because she has completed orientation, although the director has not checked educational qualifications. What should happen next?",
       "choices": [
-        "Verify role-specific eligibility and staffing rules before counting the employee toward required supervision in that classroom.",
+        "Leave the employee out of the teacher count until you verify the qualifications for this room.",
         "Treat the new hire as a teacher during a temporary onboarding period because they completed orientation.",
         "Assign the new hire to a mixed-age group where more experienced staff are present, then reassess after a week.",
         "Ask the licensing analyst whether the new employee can qualify by experience while they begin classroom coverage.",
@@ -1659,7 +1659,7 @@
       "scenario": "A child is transported by ambulance to an emergency department. The parent repeatedly says, “I am not coming,” and your caregiver cannot remain indefinitely because the center needs qualified coverage. As director, what is best?",
       "choices": [
         "Direct a cleared staff member to remain until closing and ask the parent to sign an emergency care extension.",
-        "Coordinate a lawful handoff with the hospital and authorized contacts while preserving center supervision.",
+        "Call the receiving team and authorized contacts. Confirm who accepts the child’s care before releasing your caregiver.",
         "Notify child welfare immediately of abandonment while asking hospital staff to retain responsibility for the child.",
         "Ask hospital social work to coordinate discharge and tell the assigned caregiver to return to the center promptly.",
         "Arrange transport for the parent and tell the hospital that the pickup problem is solved once a ride is booked."
@@ -1885,7 +1885,7 @@
       "scenario": "A substitute is not briefed about an autistic child’s elopement plan. A gate is found unlatched, but the child remained within supervision and did not leave. What should the director do?",
       "choices": [
         "Document the near miss and submit an unusual incident report automatically because an elopement plan exists.",
-        "Secure the gate, rebrief staff on the elopement plan and document, review and correct the handoff failure.",
+        "Latch the gate now. Have the substitute show you the child’s assigned position and gate check before the next transition.",
         "Tell the substitute to review all files before the next shift and make them responsible for locating safety plans.",
         "Ask the family whether the child can skip outdoor activities until every substitute is trained.",
         "Assign a familiar adult to the child during outdoor play and check the gate before every transition."
@@ -2025,7 +2025,7 @@
         "Delay only the affected child’s snack until a safe item and an authorized adult are verified.",
         "Ask the substitute to follow general allergy protocols and document any incident if symptoms appear.",
         "Ask a trained veteran teacher to monitor the snack while the substitute learns the allergy plan afterward.",
-        "Verify the allergy plan, safe snack and substitute’s emergency readiness."
+        "Hold the snack. Check its ingredients against the child’s plan with the substitute and rehearse the emergency response."
       ],
       "answer": "E",
       "rationale": "Before potentially unsafe food is served, verify the individualized plan and communicate it to those providing care.",
@@ -2209,7 +2209,7 @@
         "Ask the employee’s coworkers to document each late arrival and decide whether formal action is deserved.",
         "Reduce the employee’s opening duties for a month while you observe whether the pattern improves voluntarily.",
         "Begin progressive discipline under policy while asking staff to absorb late arrivals for the rest of the month.",
-        "Review verified attendance privately, provide a clear improvement plan, and secure reliable backup coverage for future openings.",
+        "Bring the six arrival records to a private meeting. Agree on an opening time and who covers a late arrival.",
         "Offer a shift exchange if another qualified person agrees and document measurable arrival expectations."
       ],
       "answer": "D",
@@ -2342,7 +2342,7 @@
       "scenario": "A preschool child who uses AAC and needs additional supervision is repeatedly excluded from field trips because staff “do not have time for that.”",
       "choices": [
         "Shorten the child’s outing to one stop and require the family to approve the modified schedule.",
-        "Assess individualized risks, AAC access and support staffing, then plan and verify meaningful participation on the outing.",
+        "Plan the trip with the child’s AAC available and a named adult for the transitions that require extra supervision.",
         "Request a volunteer aide from the family to accompany the child as a condition of joining this trip.",
         "Offer the child an alternative activity on campus while other children attend the outing.",
         "Assign a trained caregiver and rehearse transitions with the child, then confirm full-group safety procedures."
@@ -2388,7 +2388,7 @@
       "choices": [
         "Repeat the staff memo with examples from the inspection and require a signed acknowledgement from each classroom.",
         "Ask the licensing analyst for an extension while staff complete a revised online refresher.",
-        "Assign owners and deadlines, observe the corrected process, and verify that compliance lasts beyond training.",
+        "Give each correction an owner and a date. Watch the next food check and emergency handoff yourself.",
         "Install a daily checklist with supervisor initials and compare it against actual room conditions each week.",
         "Hold employees accountable for repeat findings after confirming the prior memo was delivered to them."
       ],
@@ -2434,7 +2434,7 @@
         "Replace the knowledge quiz with scenarios only, then use performance on the final scenario as proof of readiness.",
         "Ask each learner to explain the correct reporting rule in writing and repeat the explanation until fluent.",
         "Increase the passing score for the next group, since more rigorous testing should prevent reporting mistakes.",
-        "Treat quiz success as partial learning, reteach the response and evaluate unassisted performance later.",
+        "Have the learner practice the missed reporting step, then show it later without a prompt.",
         "Keep the course unchanged but assign a qualified mentor to supervise each new director’s first report."
       ],
       "answer": "D",
@@ -2480,7 +2480,7 @@
         "Require the substitute to keep the device nearby during transitions but not offer it unless the child asks first.",
         "Have the family train the substitute privately before the next shift while the device remains stored during class.",
         "Assign another employee to carry the device and interpret the child’s cues during group movement.",
-        "Restore access to the AAC device and teach staff a transition routine that supports effective communication."
+        "Give the AAC device back now. Have the substitute practice a transition with the device in the child’s reach."
       ],
       "answer": "E",
       "rationale": "Supervision includes ensuring staff can implement an individualized communication support consistently.",
@@ -2519,7 +2519,7 @@
       "objective": 1,
       "scenario": "A training session receives excellent satisfaction ratings. Two weeks later, staff still omit key steps during an unannounced practice drill. What does the director know?",
       "choices": [
-        "Revisit the actual task, coach weak steps and check performance again after a delay.",
+        "Watch where the drill breaks down, coach that step, and repeat the drill later without prompting.",
         "Have supervisors observe one live drill and sign off once each employee can repeat the main steps.",
         "Reformat the slides into shorter lessons and let learners take the online test as many times as needed.",
         "Provide a quick-reference card for the missed steps and test staff in unannounced scenarios after practice.",
@@ -2613,7 +2613,7 @@
       "choices": [
         "Move the outing to a less crowded destination and let all children attend, provided qualified ratios remain intact.",
         "Assign a trained adult and confirm transportation needs, then tell the family a separate aide is required if behavior continues.",
-        "Make an individualized inclusion and safety plan, trying reasonable modifications before any exclusion decision.",
+        "Rehearse the outing with the child’s documented supports and address the specific risks you observe.",
         "Invite the child for the shorter first half of the outing while staff evaluate whether longer attendance is realistic.",
         "Ask staff to repeat the child’s existing classroom plan on the trip without additional assessment."
       ],
@@ -2719,8 +2719,8 @@
           "text": "Modeling is useful, but observed independent practice should precede reliance on the skill."
         },
         "B": {
-          "type": "acceptable",
-          "text": "This is an excellent focused plan when the course result is not mistaken for a professional license."
+          "type": "preferred",
+          "text": "The learner’s quiz and simulation give different evidence. Rehearsing the missed step and reassessing it unprompted directly tests the gap."
         },
         "C": {
           "type": "review",
@@ -2736,13 +2736,14 @@
         }
       },
       "family": "c5-o3",
-      "acceptable": {
-        "B": "This is an excellent focused plan when the course result is not mistaken for a professional license."
-      },
+      "acceptable": {},
       "refs": [
         "daffron",
         "knowles",
         "signout"
+      ],
+      "alsoPreferred": [
+        "B"
       ]
     },
     {
@@ -2798,7 +2799,7 @@
       "scenario": "During a lawful classroom inspection, a parent records and questions another family’s four-year-old about a neighborhood dispute. The parent refuses to stop, citing inspection rights. What should the director do?",
       "choices": [
         "Tell all parents that inspections are suspended until a new visitor policy is approved.",
-        "Stop questioning the child while preserving the visitor’s lawful inspection rights.",
+        "Interrupt the questioning and bring the child back to the group. The parent can continue observing.",
         "Have the classroom teacher take the parent to the office while the other children remain in free play.",
         "Allow the parent to finish because inspection rights include questioning anyone present.",
         "Separate the child from the visitor and move the conversation to reception, then follow up on the privacy incident."
@@ -2845,7 +2846,7 @@
       "choices": [
         "Explain that parents lose all inspection rights once their child is signed out.",
         "Permit the family to stay in the classroom if they remain near the doorway.",
-        "Distinguish waiting from inspection and offer a suitable non-classroom space.",
+        "Offer reception for the wait and let the parent inspect the classroom if requested.",
         "Require an inspection appointment the following morning before allowing observation.",
         "Offer a brief, supervised observation and then explain the separate waiting-area policy."
       ],
@@ -2890,7 +2891,7 @@
       "scenario": "Four parents arrive together asking to inspect two preschool classrooms. Each classroom is at its minimum staffing ratio, and teachers cannot leave supervision. What is the best response?",
       "choices": [
         "Have the classroom teachers escort the parents while children work independently.",
-        "Verify identities and arrange observation without taking teachers from supervision.",
+        "Check who has inspection rights and bring the parents to observe. Keep both teachers with their classrooms.",
         "Postpone all visits until the afternoon because several requests arrived together.",
         "Require a separate background-cleared escort for each parent as a condition of entry.",
         "Coordinate quiet observations in small groups while the director remains available and staff continue supervision."
@@ -2982,7 +2983,7 @@
       "scenario": "Ten minutes before closing, caller ID shows a mother’s name. The caller says an unlisted boyfriend will collect her child. The center requires written pickup changes. What should staff do?",
       "choices": [
         "Record the caller’s name and permit pickup after the boyfriend signs the attendance sheet.",
-        "Authenticate the pickup change, check identification and record the release.",
+        "Call the number in the child’s file and obtain the required written change before releasing to the identified adult.",
         "Ask the caller for the child’s birth date and compare it with the enrollment form.",
         "Decline the change unless authentication can be completed; maintain supervision until an authorized adult arrives.",
         "Ask the boyfriend to send a photograph of his license to the number shown on caller ID."
@@ -3025,12 +3026,12 @@
       "id": "C3Q17",
       "chapter": 3,
       "objective": 2,
-      "scenario": "A preschool room has 13 children and two qualified teachers. One teacher becomes ill and must leave immediately. The director is qualified and currently in the office. What should happen?",
+      "scenario": "A preschool room has 13 children and two qualified teachers. One teacher must leave immediately. You are a qualified director in the office. The approved room next door has a qualified teacher and a verified place for one more child. What can you do before the ill teacher leaves?",
       "choices": [
         "Keep the remaining teacher with 13 children until the substitute arrives in 20 minutes.",
         "Ask an enrolled parent to help supervise while the director makes calls.",
-        "Provide immediate qualified coverage yourself or through a cleared floater, then arrange replacement staffing.",
-        "Transfer one child to an approved preschool room with a verified open ratio position, updating supervision and attendance.",
+        "Step into the preschool room yourself before the ill teacher leaves.",
+        "Hand one child to the receiving teacher and update both rooms’ rosters before departure.",
         "Combine the preschoolers with a toddler group before checking the receiving room’s licensing conditions."
       ],
       "answer": "C",
@@ -3049,8 +3050,8 @@
           "text": "For a standard California child care center preschool classroom, the usual teacher-child ratio is 1:12; actual qualified coverage matters, not a roster. Confirm the applicable license/program exceptions and do not use unqualified visitors as staff."
         },
         "D": {
-          "type": "acceptable",
-          "text": "A verified, properly supervised transfer to an approved room with sufficient staffing can restore compliance; confirm receiving capacity and the child’s needs."
+          "type": "preferred",
+          "text": "The receiving room and adult have been verified and the handoff happens before departure. The sending room can then remain covered."
         },
         "E": {
           "type": "review",
@@ -3058,33 +3059,34 @@
         }
       },
       "family": "c3-o2",
-      "acceptable": {
-        "D": "A verified, properly supervised transfer to an approved room with sufficient staffing can restore compliance; confirm receiving capacity and the child’s needs."
-      },
+      "acceptable": {},
       "refs": [
         "ratio",
         "supervision",
         "clearance"
+      ],
+      "alsoPreferred": [
+        "D"
       ]
     },
     {
       "id": "C3Q18",
       "chapter": 3,
       "objective": 2,
-      "scenario": "Nine infants are awake in an infant room with only two qualified infant teachers. A cleared preschool aide offers to cover a teacher’s break. What must the director address first?",
+      "scenario": "Nine infants are awake with two qualified infant teachers. A third qualified infant teacher is on site and available now. A cleared preschool aide also offers to cover a break, but no one has checked eligibility for that assignment. What should happen now?",
       "choices": [
-        "Verify infant qualifications and arrange lawful relief before a teacher leaves.",
+        "Bring the third infant teacher into the room now. Verify any further relief before a teacher goes on break.",
         "Allow the aide to substitute because two adults are present, regardless of infant qualifications.",
         "Allow one teacher to supervise nine infants for a short break if most are in cribs.",
         "Ask the toddler teacher to observe through an open half-door while supervising toddlers.",
-        "Delay the break and arrange a third qualified infant teacher, then review whether an aide could substitute."
+        "Delay the break, bring the available infant teacher into the room immediately, then check the aide’s eligibility."
       ],
       "answer": "A",
       "rationale": "Under 22 CCR § 101416.5(b), nine awake infants require staffing that meets the 1:4 ratio, with at least three countable staff in an allowable configuration. Two infant teachers are already insufficient. First secure compliant supervision; then verify qualifications and the conditions for aide substitution before any break.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "Under 22 CCR § 101416.5(b), nine awake infants require staffing that meets the 1:4 ratio, with at least three countable staff in an allowable configuration. Two infant teachers are already insufficient. First secure compliant supervision; then verify qualifications and the conditions for aide substitution before any break."
+          "text": "The room needs coverage now. The third qualified teacher can provide it while the director checks a separate break arrangement."
         },
         "B": {
           "type": "review",
@@ -3099,17 +3101,18 @@
           "text": "A teacher supervising toddlers in another room cannot simultaneously count as direct supervision of an infant group."
         },
         "E": {
-          "type": "acceptable",
-          "text": "This also addresses the immediate staffing shortfall by obtaining qualified coverage; it does not fully assess the separate requirements for aide substitution."
+          "type": "preferred",
+          "text": "The available teacher corrects the existing staffing shortage. The aide gets an assignment only if the director verifies the applicable requirements."
         }
       },
       "family": "c3-o2",
-      "acceptable": {
-        "E": "This also addresses the immediate staffing shortfall by obtaining qualified coverage; it does not fully assess the separate requirements for aide substitution."
-      },
+      "acceptable": {},
       "refs": [
         "infantratio",
         "supervision"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -3165,7 +3168,7 @@
       "scenario": "An audit reveals a substitute released a child to an unlisted adult after an unauthenticated telephone call. The mother denies making the call. What system change most directly addresses the failure?",
       "choices": [
         "Require staff to retake an annual online course about authorized pickup.",
-        "Verify pickup changes through a trusted channel and check IDs at release.",
+        "Call back using the number on file to authenticate a change. Match the arriving adult’s ID to that authorization.",
         "Permit only biological parents to pick up children, regardless of the authorization record.",
         "Replace printed pickup lists with a cloud-only spreadsheet to prevent outdated copies.",
         "Require a director to approve each alternate pickup and check identification, while keeping the existing telephone-change practice."
@@ -3256,7 +3259,7 @@
       "scenario": "A supervisor proposes limiting parent classroom inspections to Tuesdays from 10–11 a.m. with 24 hours’ notice. What should the director do?",
       "choices": [
         "Adopt the rule if all parents sign the updated enrollment agreement.",
-        "Preserve unannounced inspection rights using conduct-based safety procedures.",
+        "Keep inspections available without appointments. Have the director greet visitors so teachers can stay with their groups.",
         "Change the rule to a short daily window just before closing.",
         "Reject the time limit and allow inspections, while developing a safety and privacy procedure later.",
         "Ask licensing for a waiver permitting a one-hour weekly inspection window."
@@ -3346,7 +3349,7 @@
       "objective": 1,
       "scenario": "A caregiver describes a White child who cries at transitions as 'sensitive' and a Latino child who cries at transitions as 'manipulative.' No objective difference appears in the written observations. What is the best first supervisory response?",
       "choices": [
-        "Ask for observed behaviors, apply consistent descriptions, and check each child's support needs.",
+        "Ask what each child did at the transition. Compare the observations before either label enters the record.",
         "Replace both terms with the same neutral word and close the review.",
         "Tell staff not to mention either child's race in any discussion.",
         "Notify both families that staff used inaccurate labels before gathering context.",
@@ -3435,7 +3438,7 @@
       "objective": 2,
       "scenario": "A teacher marks a bilingual family's communication as 'unresponsive' because they rarely answer English-only email. The family speaks Spanish at pickup and has asked for a phone call. What changes first?",
       "choices": [
-        "Ask the family's preferred language and contact method; use both.",
+        "Phone the family as requested and ask which language they want to use.",
         "Continue the email-only policy until parents provide a translator.",
         "Assign the child's older sibling to translate complex behavior reports.",
         "Ask the parent to attend a weekly English-language conference.",
@@ -3526,7 +3529,7 @@
       "objective": 2,
       "scenario": "A teacher writes 'violent and defiant' in a daily report. The underlying log says only that a child dropped blocks after being told to move. Which report belongs in the child's file?",
       "choices": [
-        "Describe the actual behavior, context, adult response and next steps.",
+        "Write what the log supports: “When asked to move, the child dropped the blocks.”",
         "Retain the original label because the caregiver knows the child well.",
         "Ask parents whether they consider the child defiant and use their answer.",
         "Delete the incident entirely because no one was physically injured.",
@@ -3614,45 +3617,46 @@
       "id": "C6Q08",
       "chapter": 6,
       "objective": 3,
-      "scenario": "A three-month audit shows that 6 of 20 Black children received incident reports, compared with 8 of 80 other children. The incidents range widely in severity. What is the responsible interpretation?",
+      "scenario": "Over three months, 6 of 20 Black children and 8 of 80 other children received incident reports. Classroom attendance and incident severity vary. Your team meets tomorrow. What review would you ask them to prepare?",
       "choices": [
-        "Investigate the difference in reports without assuming intent.",
-        "Conclude the staff intentionally discriminated because the percentages differ.",
-        "Require equal numbers of incident reports for each group next month.",
-        "Ignore the difference because the sample is too small to evaluate.",
-        "Investigate denominator, age, attendance, disability supports and severity before making changes."
+        "Compare records for similar incidents and check whether different classrooms applied the same reporting criteria.",
+        "Start with the classrooms contributing the most reports and give those teachers corrective coaching.",
+        "Set each classroom a reporting target based on its enrollment and compare the numbers next month.",
+        "Collect another quarter of totals before reviewing individual records so the sample is larger.",
+        "Recalculate rates using attendance, then compare staff decisions for similar severity, context and supports."
       ],
       "answer": "A",
       "rationale": "The observed reporting rates are 30% versus 10%, a pattern worth reviewing. Small samples and differences in exposure and circumstances affect interpretation; the difference alone cannot establish a discriminatory intent or justify quotas.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "The observed reporting rates are 30% versus 10%, a pattern worth reviewing. Small samples and differences in exposure and circumstances affect interpretation; the difference alone cannot establish a discriminatory intent or justify quotas."
+          "text": "Reviewing comparable records can uncover differences in how teachers describe and report similar conduct. The group rates identify a question to investigate."
         },
         "B": {
           "type": "review",
-          "text": "Disproportionality warrants inquiry, but aggregate counts alone do not prove motive."
+          "text": "A raw count can identify where records are available. It cannot tell you which decisions were unfair or which teachers need coaching."
         },
         "C": {
           "type": "review",
-          "text": "Numerical targets could pressure staff to omit legitimate safety documentation or invent reports."
+          "text": "An enrollment target can encourage underreporting of genuine incidents and leaves the original decisions unexplained."
         },
         "D": {
           "type": "review",
-          "text": "Small samples demand care, not automatic dismissal of possible inequity."
+          "text": "A larger sample may improve a rate estimate. It does not explain whether the records you already have describe comparable events."
         },
         "E": {
-          "type": "acceptable",
-          "text": "An appropriate analytic direction, though it should also review the reporting criteria applied by specific staff."
+          "type": "preferred",
+          "text": "Attendance measures exposure. Comparing decisions for similar incidents can then reveal whether staff used different thresholds."
         }
       },
       "family": "c6-o3",
-      "acceptable": {
-        "E": "An appropriate analytic direction, though it should also review the reporting criteria applied by specific staff."
-      },
+      "acceptable": {},
       "refs": [
         "crdc2122",
         "yaleBias"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -3665,7 +3669,7 @@
         "Ask the child to remind the grandmother that school meetings come first.",
         "Offer one evening conference but still score the family negatively for earlier absences.",
         "Invite the family to use a phone or video conference and ask what schedule works.",
-        "Offer accessible meeting options and recognize existing family communication."
+        "Text the grandmother to arrange a time she can meet. Record her replies as family participation."
       ],
       "answer": "E",
       "rationale": "Participation should be assessed through meaningful contact and two-way communication, not a single daytime meeting format. The director can maintain instructional expectations while removing unnecessary barriers.",
@@ -3750,7 +3754,7 @@
       "objective": 4,
       "scenario": "A parent asks whether a Black child is 'the one causing all the problems' after hearing playground rumors. The child's family and conduct records are confidential. How should the director respond?",
       "choices": [
-        "Protect the other child's privacy and investigate the concern.",
+        "“I can talk about your child. What happened on the playground that you want me to look into?”",
         "Show anonymized incident counts that make the child identifiable.",
         "Confirm the child's name but promise not to share details.",
         "Say there is no problem so the parent will not complain again.",
@@ -3796,7 +3800,7 @@
       "objective": 4,
       "scenario": "Two children repeatedly hit others during transitions. Their behaviors are similar, but one child has accumulated multiple exclusion recommendations while the other receives individualized supports. What is the director's strongest next move?",
       "choices": [
-        "Protect peers, compare documented conduct and supports, and apply the same decision standard to both children.",
+        "Keep peers safe during transitions. Compare which supports each child actually received before recommending an exclusion.",
         "Stop all discipline for the child facing more exclusions to correct the imbalance.",
         "Apply identical consequences immediately without checking safety plans or developmental context.",
         "Ask staff to recommend fewer exclusions so the program's statistics look balanced.",

@@ -1,4 +1,14 @@
-> **Current Consequence Lab release: v10.9.1 (November 22, 2026).** Twelve six-decision scenarios, corrected critical-failure rules, live-course iframe integration, printable substitute-readiness checklist, and six-decision completion accounting. See [SCENARIO_AUDIT_v10.9.1.md](SCENARIO_AUDIT_v10.9.1.md), [SCENARIO_ANSWER_ATLAS_v10.9.1.csv](SCENARIO_ANSWER_ATLAS_v10.9.1.csv) and `tests/six-decision-regression.cjs`. Older release notes below are archival. Release deployed to GitHub Pages.
+# Care with a Compass
+
+**Version 10.9.2 · December 7, 2026.** [Open the course](https://rstenlund1.github.io/care-with-a-compass/?v=10.9.2) or [start the six-decision Consequence Lab](https://rstenlund1.github.io/care-with-a-compass/consequence-lab.html?v=10.9.2).
+
+[Read the branching audit](docs/audit/README.md) · [Open the scenario question-and-answer matrix](docs/audit/scenario-answer-matrix.csv) · [Use the independent Gemini review prompt](docs/audit/GEMINI_PROMPT.md)
+
+The current course includes six foundation chapters, their follow-up decisions and capstones, and twelve applied cases. The audit documents the decisions available in each program configuration, the credit awarded for each response, the feedback a learner receives, and where the next decision changes.
+
+## Previous releases
+
+The dated notes and versioned links below describe earlier releases. Use the course and lab links above for the current version.
 
 # Care with a Compass — The Director's Desk · v10.7.19
 

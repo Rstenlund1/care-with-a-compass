@@ -10,8 +10,8 @@ assert len({x['id'] for x in q})==84
 for x in q:
  labels={chr(65+j) for j in range(len(x['choices']))}
  assert len(labels)==5 and set(x['feedback'])==labels,x['id']
- gold=set(x.get('answerSet',[])) if x.get('multi') else {x['answer']}
- assert gold<=labels
+ gold=set(x.get('answerSet',[])) if x.get('multi') else {x['answer'], *x.get('alsoPreferred',[])}
+ assert gold<=labels and gold.isdisjoint(x.get('acceptable',{}))
  for k in labels:
   assert (x['feedback'][k]['type']=='preferred')==(k in gold),(x['id'],k)
   assert x['feedback'][k]['text'].strip()

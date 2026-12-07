@@ -39,8 +39,92 @@ for(const fragment of ['Take in only a few more children','Admit children based 
  Object.keys(s).forEach(k=>delete s[k]);Object.assign(s,JSON.parse(saved));
 }
 const app=fs.readFileSync(__dirname+'/../js/v92-app.js','utf8');
-assert(app.includes('consequence-lab.html?v=10.9.1&embedded=1'),'course embeds old lab');
+const version=vm.runInContext('VERSION',ctx);
+const embed=new URL(app.match(/id="consequenceLabFrame" src="([^"]+)"/)[1],'https://example.org/');
+assert.equal(embed.pathname,'/consequence-lab.html');
+assert.equal(embed.searchParams.get('v'),version,'course does not embed the active lab version');
+assert.equal(embed.searchParams.get('embedded'),'1');
 assert(app.includes('r.log.length===6'),'course still checks 12 decisions');
-const csv=fs.readFileSync(__dirname+'/../SCENARIO_ANSWER_ATLAS_v10.9.1.csv','utf8');
-assert.equal(csv.trim().split(/\r?\n/).length,721,'atlas does not have 720 records');
+// The deterministic audit-matrix exporter verifies its own coverage and row identities.
+const check=(expression)=>vm.runInContext(expression,ctx);
+function at(id,step,variant,type='preschool',kids=18,staff=2,infants=0){
+ const state=begin(id,type,kids,staff,infants);
+ if(variant)[state.variant,state.reveal]=variants[id].find(pair=>pair[0]===variant);
+ state.step=step;
+ return state;
+}
+function viaUI(index){
+ // The browser shuffles these indices. Pin an order here to select a reproducible answer.
+ check('c().order=[0,1,2,3,4]');
+ check('answer('+index+')');
+}
+
+for(const [id,variant] of [['fight','head'],['ill','breathing'],['ill','weak'],['nose','bleeding'],['arm','fall']]){
+ for(const step of [3,7]){
+  at(id,step,variant);
+  const scene=stage();
+  assert(scene.opts.filter(o=>o.g===3).every(o=>/911/.test(o.t)),id+' rewards delaying emergency action');
+  assert(['fracture','pediatricEMS'].includes(scene.src));
+ }
+}
+const staffingCases=['nose','arm','fight','ill','bruise','parent','directorPickup','hospitalHandoff','staffingGap'];
+for(const [type,kids,staff] of [['familySmall',6,1],['preschool',18,2]]){
+ const partials=staffingCases.map(id=>{
+  at(id,5,null,type,kids,staff);
+  const partial=stage().opts.find(option=>option.g===2);
+  assert(partial && partial.w && !partial.e.backupChecked,id+' partial action must represent what the learner did');
+  return partial;
+ });
+ assert.equal(new Set(partials.map(o=>o.t)).size,staffingCases.length);
+ assert.equal(new Set(partials.map(o=>o.w)).size,staffingCases.length);
+}
+at('arm',0);
+assert.match(stage().opts[0].t,/911/);
+assert.equal(stage().src,'fracture');
+for(const [id,step,index] of [['monitor',5,3],['bus',5,3],['bus',1,3]]){
+ const run=at(id,step);
+ viaUI(index);
+ assert.equal(run.last.grade,0);
+ assert.equal(run.failed,true);
+ if(step===5)assert.equal(run.routeDeparted,true);
+ assert.equal(run.log.length,1);
+}
+at('bus',3,'onbus');
+assert.match(stage().opts[0].t,/condition/);
+assert.equal(stage().opts[2].g,0);
+at('bus',5,'onbus');
+assert.match(stage().body,/child found on the bus/i);
+at('bus',3,'heat');
+assert(stage().opts.filter(o=>o.g===3).every(o=>o.t.includes('911')));
+at('hospitalHandoff',7);
+assert.match(stage().body,/just told a clinician/);
+at('hospitalHandoff',3);
+assert.equal(stage().opts[1].g,3);
+for(const counts of [[12,2,false],[18,2,true]]){
+ const run=at('hospitalHandoff',1,null,'preschool',counts[0],counts[1]);
+ viaUI(4);
+ assert.equal(run.staff,1);
+ assert.equal(run.failed,counts[2],'hospital escort decision must evaluate actual remaining coverage');
+}
+for(const choice of [3,4]){
+ const run=at('staffingGap',1,null,'preschool',12,2);
+ viaUI(choice);
+ assert.equal(run.children,13);
+ assert.equal(run.failed,true);
+}
+at('staffingGap',1);
+assert.equal(stage().opts[1].g,3);
+at('staffingGap',3);
+assert.equal(stage().opts[1].g,3);
+assert.equal(check("coverage('familyLarge',8,2,2,true).need"),1);
+assert.equal(check("coverage('familyLarge',6,1,4,true).need"),2);
+assert(!check("eligibleCaseIds('preschool',1,0)").some(id=>['fight','hospitalHandoff'].includes(id)));
+at('nose',0,null,'school',12,2);
+assert(!stage().body.includes('four-year-old'));
+at('parent',7,'alternate');
+const preferred=stage().opts[0];
+viaUI(2);
+assert.equal(check('c().last.comparison.text'),preferred.t);
+check('advance()');
+assert.match(stage().body,/still supervised/);
 console.log('PASS: '+ids.length+' cases, '+full+' optimal runs, '+answers+' answer checks, scoring fix and integration wiring');
