@@ -147,12 +147,12 @@
       "id": "C1Q04",
       "chapter": 1,
       "objective": 2,
-      "scenario": "A high-performing employee complains that a colleague is always “lazy.” The colleague reports they have been assigned the most intensive one-to-one support without relief. What do you change on today’s shift?",
+      "scenario": "A lead teacher calls a colleague “lazy” after three mornings when activity tables were left unset. The colleague says they missed their breaks on all three mornings because they stayed with a child receiving one-to-one support. How do you respond to the complaint?",
       "choices": [
         "Ask both employees to keep detailed task logs for two weeks before making any change to assignments.",
-        "Temporarily assign the high performer to the intensive role so you can compare how each employee handles it.",
+        "Temporarily assign the lead teacher to one-to-one care to compare how the two employees handle it.",
         "Give the colleague additional coaching first, then change staffing only if the complaint is confirmed.",
-        "Check who has covered one-to-one care each shift. Name a qualified person to relieve that caregiver today.",
+        "Compare the assignments for those mornings and name a qualified adult to relieve the caregiver.",
         "Meet with the complainant first and let them recommend a permanent reallocation of the difficult assignments."
       ],
       "answer": "D",
@@ -160,7 +160,7 @@
       "feedback": {
         "A": {
           "type": "acceptable",
-          "text": "Documentation may help, but current fatigue and workload concerns should not remain unmanaged."
+          "text": "The logs could reveal a pattern. Waiting two weeks leaves the next one-to-one assignment without a relief plan."
         },
         "B": {
           "type": "review",
@@ -172,7 +172,7 @@
         },
         "D": {
           "type": "preferred",
-          "text": "Performance problems and structural workload problems can look alike. A director needs observations and workable staffing before deciding."
+          "text": "Find out who was actually responsible for setup and one-to-one care. Naming a relief adult gives the caregiver a workable handoff while you review the complaint."
         },
         "E": {
           "type": "review",
@@ -181,7 +181,7 @@
       },
       "family": "c1-o2",
       "acceptable": {
-        "A": "Documentation may help, but current fatigue and workload concerns should not remain unmanaged."
+        "A": "The logs could reveal a pattern. Waiting two weeks leaves the next one-to-one assignment without a relief plan."
       },
       "refs": [
         "daffron",
@@ -286,7 +286,7 @@
       "id": "C1Q07",
       "chapter": 1,
       "objective": 1,
-      "scenario": "A veteran caregiver asks to post a classroom video showing several children in a private staff group. One child's family has not authorized sharing. What should the supervisor do?",
+      "scenario": "A caregiver wants to post a video of several children in a private staff group. One family has not authorized sharing their child’s image, and the center has not approved the group for children’s videos. What should the supervisor do?",
       "choices": [
         "Share the clip only with verified staff through their private group because the educational purpose is legitimate.",
         "Keep the video out of the staff group. Use a written example that identifies none of the children.",
@@ -307,11 +307,11 @@
         },
         "C": {
           "type": "review",
-          "text": "Cropping might work, but permissions and metadata must be verified before an approved sharing method is used."
+          "text": "Cropping can leave a child identifiable by voice or context. The center has not approved this group for sharing children’s images."
         },
         "D": {
           "type": "acceptable",
-          "text": "Waiting for consent addresses one concern. Verify everyone shown has appropriate permission and that the program authorizes this platform before sharing."
+          "text": "Seeking consent addresses the family’s wishes. The center would still need to approve the channel before staff could share the video there."
         },
         "E": {
           "type": "review",
@@ -320,7 +320,7 @@
       },
       "family": "c1-o1",
       "acceptable": {
-        "D": "Waiting for consent addresses one concern. Verify everyone shown has appropriate permission and that the program authorizes this platform before sharing."
+        "D": "Seeking consent addresses the family’s wishes. The center would still need to approve the channel before staff could share the video there."
       },
       "refs": [
         "naeyc",
@@ -418,13 +418,13 @@
       "id": "C1Q10",
       "chapter": 1,
       "objective": 2,
-      "scenario": "A teacher repeatedly describes an autistic preschooler’s distress as “bad behavior,” but the notes omit triggers, communication attempts and staff responses. What coaching is strongest?",
+      "scenario": "An autistic preschooler becomes distressed during cleanup. The teacher has written “bad behavior” in the past three daily notes. During a coaching meeting, how would you help the teacher write a more useful entry?",
       "choices": [
         "Require staff to count episodes and send weekly totals to the family before changing the response plan.",
         "Adopt a uniform consequence for every child whose behavior interrupts activities, then track compliance.",
         "Have the most experienced educator write neutral notes while newer staff observe for a few weeks.",
         "Schedule a family meeting to discuss behavior at home before reviewing what happened at the program.",
-        "Ask the teacher what preceded one episode, how the child communicated and what staff tried."
+        "Reconstruct one cleanup with the teacher, describing the child’s signals and the adults’ actions in sequence."
       ],
       "answer": "E",
       "rationale": "Coach staff to separate the child from the behavior, record observable facts, and use those facts to improve supports.",
@@ -447,7 +447,7 @@
         },
         "E": {
           "type": "preferred",
-          "text": "Coach staff to separate the child from the behavior, record observable facts, and use those facts to improve supports."
+          "text": "A sequence of observations shows what was happening as the child became distressed and which adult responses helped. The teacher can use that account to plan support at the next cleanup."
         }
       },
       "family": "c1-o2",
@@ -466,7 +466,7 @@
       "choices": [
         "Support the caregiver by meeting with the first parent to set respectful expectations about staff titles and professional roles.",
         "Decline informal custody promises that staff are not authorized or qualified to undertake.",
-        "Tell willing staff they may sign a private standby-guardianship promise if the agreement is kept outside the enrollment file.",
+        "Have the family name a temporary legal guardian on the center’s emergency pickup form.",
         "Connect the second family with qualified legal-aid or family-preparedness resources and review formal emergency-pickup arrangements.",
         "Document the discussions and coach staff to maintain warm relationships with appropriate professional boundaries."
       ],
@@ -483,7 +483,7 @@
         },
         "C": {
           "type": "review",
-          "text": "A secret agreement does not create reliable legal custody authority and could expose staff and the child to serious confusion during an emergency."
+          "text": "The pickup form identifies who may collect the child. It cannot appoint a legal guardian. A qualified legal adviser can help the family prepare for a longer separation."
         },
         "D": {
           "type": "preferred",
@@ -499,7 +499,8 @@
       "refs": [
         "naeyc",
         "daffron",
-        "signout"
+        "signout",
+        "guardianshipOptions"
       ],
       "answerSet": [
         "A",
@@ -4405,6 +4406,11 @@
       "label": "American Academy of Pediatrics. When to call emergency medical services (EMS) for your child.",
       "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/When-to-Call-Emergency-Medical-Services-EMS.aspx",
       "short": "AAP emergency warning signs"
+    },
+    "guardianshipOptions": {
+      "label": "California Courts Self-Help Guide. Options other than a guardianship.",
+      "short": "California Courts · alternatives to guardianship",
+      "url": "https://selfhelp.courts.ca.gov/guardianship/other-options"
     }
   }
 }

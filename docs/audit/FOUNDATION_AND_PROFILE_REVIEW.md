@@ -57,3 +57,18 @@ The foundation exporter submitted all 628 supported learner selections. The cour
 Across 84 foundation questions, 146 course decision screens and 336 baseline applied screens, zero keyed options were three or more words longer than every alternative. Zero were the only option formatted as a quotation. The preceding release had 13 such length cues and two quotation cues. On 13 foundation screens a keyed choice is still the longest by one or two words. The full path check also executed 1,607,755 applied-case answers across 212 case, facility and named-variant combinations.
 
 For independent review, score the questions-only file before opening the separate key. The review covers 84 foundation screens, all 146 course-branch screens and the 22 selected applied screens. The applied selection is a sample. Real learners are still needed to judge whether the revised wording improves decisions in practice.
+
+## Chapter 1 independent review
+
+Gemini chose the full-credit answer on all 12 Chapter 1 screens in the [v10.9.5 baseline](https://github.com/Rstenlund1/care-with-a-compass/tree/9218b856c7f0e1d9fc53cba97719930854fd1290), including both complete select-all sets. We compared its selections with the shuffled letters in the review packet and checked its explanations against the options learners saw. The v10.9.6 edits address four questions.
+
+| Question | Finding | Published edit |
+| --- | --- | --- |
+| C1Q04 | The stem and preferred option both said “today.” | The director hears about three missed breaks and a complaint about unset tables. The response asks the director to compare the actual assignments and name the person who will provide relief. |
+| C1Q07 | The original stem left open whether the center approved the staff group for children's videos. | The stem now supplies the center's decision about that group. Learners can weigh family consent and the choice of channel separately. |
+| C1Q10 | Learners could match the three missing details listed in the prompt to the same three details in one option. | The teacher's notes say only “bad behavior.” The learner chooses how to coach the teacher through writing about one cleanup. |
+| C1Q11 | “Kept outside the enrollment file” gave away the sole incorrect option. | The new option asks a family to name a temporary legal guardian on the center's pickup form. Feedback explains what that form authorizes and points families to legal guidance for longer separations. All four valid actions still earn credit. [California Courts family caregiving options](https://selfhelp.courts.ca.gov/guardianship/other-options) |
+
+Three qualifications belong in the review record. On C1Q01, the director who chooses display B explicitly stays beside the child. The concern is leaving the caregiver responsible during pickup when the floater could take over. On C1Q06, the order of events matters. Display C gives the employee a task before the private conversation about what they can safely do. On C1Q09, the center has been unable to verify this prospective substitute's clearance or qualifications. The decision addresses that work assignment. California specifies which roles are subject to review and provides for exemptions and transfers. [California Department of Social Services, §101170](https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc2.PDF#page=18)
+
+The same 112 Chapter 1 selections receive the same grades after these edits. In the v10.9.5 blind packet, C1Q03 A, C1Q04 D and C1Q12 B already earned conditional credit even though the reviewer identified one best response on each. Continue the remaining blind review with the original v10.9.5 packet to keep the display letters and wording consistent.
