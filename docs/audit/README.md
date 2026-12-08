@@ -1,6 +1,6 @@
-# Branching and question audit | Care with a Compass 10.9.3
+# Branching and question audit | Care with a Compass 10.9.4
 
-The live matrices below describe v10.9.3. The [hospital handoff review](HOSPITAL_HANDOFF_REVIEW.md) traces Gemini’s eleven findings to the affected choices, scoring rules and regression checks. The remaining eleven cases still match the [v10.9.2 review materials](https://github.com/Rstenlund1/care-with-a-compass/tree/1dc5ecd0eed9922c2ee3ab92794b4a28f069f036/docs/audit).
+The live matrices below describe v10.9.4. The [eleven-case review](APPLIED_CASE_REVIEW.md) follows the remaining applied cases through their revised choices, state changes and scores. The [hospital handoff review](HOSPITAL_HANDOFF_REVIEW.md) traces Gemini’s eleven findings to the affected choices, scoring rules and regression checks. Gemini used the [v10.9.2 review materials](https://github.com/Rstenlund1/care-with-a-compass/tree/1dc5ecd0eed9922c2ee3ab92794b4a28f069f036/docs/audit).
 
 The December 7 whole-course review produced v10.9.2. Its starting point was GitHub revision `8c335f4`. This review covers the learner-facing decisions in the hosted course, including the embedded chapter engine, the two capstones and the six-decision Consequence Lab. The six Canvas module quizzes were the comparison set.
 
@@ -58,6 +58,7 @@ Run from the repository root:
 ```sh
 python tools/qa_release.py
 node tests/six-decision-regression.cjs
+node tests/batch-two-regression.cjs
 node tests/consequence-paths.cjs
 node tools/export_scenario_matrix.cjs
 node tools/export_foundation_matrix.cjs

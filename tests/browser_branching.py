@@ -286,6 +286,70 @@ def hospital_handoff(browser, base):
           "12 decisions, visible sources before and after every answer, reload and transition records", flush=True)
 
 
+def batch_two_paths(browser, base):
+    """Replay the same shuffled learner journeys used to reproduce the Batch 2 defects."""
+    journeys = [
+        ("arm", 100, 18, [1, 1, 2, 4], [3, 3, 3, 0], True),
+        ("arm", 100, 12, [2, 1, 2, 4, 1, 1], [1, 3, 3, 1, 3, 3], False),
+        ("monitor", 40, 18, [1, 1, 1, 1, 4, 1], [3, 3, 3, 3, 0, 3], False),
+        ("monitor", 40, 18, [1, 1, 1, 1, 5], [3, 3, 3, 3, 0], True),
+        ("staffingGap", 91, 18, [1, 3, 3, 5, 5], [3, 2, 2, 1, 0], True),
+    ]
+    for case, seed, children, choices, grades, terminal in journeys:
+        with register_context(browser, seed, 390) as ctx:
+            page = ctx.new_page()
+            page.goto(base + "consequence-lab.html", wait_until="domcontentloaded")
+            if children != 18:
+                count = page.locator("#children")
+                count.press("Home")
+                for _ in range(children - int(count.get_attribute("min"))):
+                    count.press("ArrowRight")
+                assert int(count.input_value()) == children
+            start_lab(page)
+            assert page.evaluate("c().id") == case
+            scene = page.locator("#scene")
+            for d, (number, grade) in enumerate(zip(choices, grades), 1):
+                expect(scene.locator(".eyebrow")).to_have_text(f"Decision {d} of 6")
+                if case == "monitor" and d == 5:
+                    source_urls = page.evaluate("[SOURCE.centerRecords.u, SOURCE.centerSignout.u, SOURCE.transport.u]")
+                    assert set(source_urls) <= visible_links(scene)
+                if case == "monitor" and d == 6:
+                    expect(scene).to_contain_text("kept the child aboard")
+                    expect(scene).to_contain_text("unapproved stop")
+                if case == "arm" and d == 3:
+                    assert page.evaluate("!!c().emsCalled") == (choices[0] == 1)
+                index = page.evaluate("n => c().order.indexOf(n - 1)", number)
+                scene.locator(".buttons button").nth(index).press("Enter")
+                s = page.evaluate("c()")
+                assert s["last"]["grade"] == grade, (case, d, s["last"])
+                failed_here = terminal and d == len(choices)
+                assert s["failed"] == failed_here, (case, d, s["last"])
+                if case == "arm" and d == 4:
+                    assert (s["children"], s["staff"], s["covered"]) == (children - 1, 1, not failed_here)
+                    assert s["patientTransferred"]
+                if case == "monitor" and d == 5:
+                    if number == 4:
+                        assert s["unauthorizedDetour"] and s["covered"] and s["children"] == children
+                    else:
+                        assert s["unauthorizedRelease"] and s["children"] == children - 1
+                if case == "staffingGap" and d == 4:
+                    assert (s["children"], s["staff"], s["covered"]) == (12, 1, True)
+                    page.reload(wait_until="domcontentloaded")
+                    expect(scene.locator(".eyebrow")).to_contain_text("feedback")
+                if failed_here:
+                    heading = page.get_by_role("heading", name="This case ended early")
+                    expect(heading).to_be_focused()
+                else:
+                    expect(scene.locator(".eyebrow")).to_contain_text(f"{grade}/3")
+                    advance(page)
+            if not terminal:
+                report = page.evaluate("session.reports[0]")
+                assert report["score"] == sum(grades)
+                assert [entry["grade"] for entry in report["log"]] == grades
+    print("Batch 2: two ambulance staffing boundaries, route detour vs unauthorized release, "
+          "and a multi-error opening shift with a refreshed decision record", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", help="Published course root (default: serve this checkout)")
@@ -303,6 +367,7 @@ def main():
             embedded_run(browser, base)
             direct_run(browser, base)
             hospital_handoff(browser, base)
+            batch_two_paths(browser, base)
     print("PASS branching browser integration")
 
 
