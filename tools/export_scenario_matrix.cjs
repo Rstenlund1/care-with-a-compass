@@ -27,7 +27,7 @@ const engine = vm.runInContext(`(() => {
   return {
     version: VERSION, cases: CASES, variants: VARIANTS, reactions: PARENTS, interruptions,
     steps: SIX_STAGES, eligible: eligibleCaseIds, stage: () => stage(c()),
-    current: () => c(), choose: answer, advance, source: code => SOURCE[code].u,
+    current: () => c(), coverage: state => currentCoverage(state), choose: answer, advance, source: code => SOURCE[code].u,
     restore(saved) { session.case=JSON.parse(saved); },
     start(profile, id, variant, factors) {
       window.__cwcInitialInfants = profile.infants;
@@ -57,7 +57,10 @@ const sampleFactors = (id, n) => ({
 });
 
 const details = ['Heading', 'Scenario prompt', 'Answer', 'Points', 'Rationale', 'Observed consequence',
-  'Terminal failure', 'Failure reason', 'Next decision or result', 'Operational state changes', 'Stage source'];
+  'Terminal failure', 'Failure reason', 'Next decision or result', 'Operational state changes',
+  'On-site after answer (children/adults/infants)', 'Modeled coverage after answer',
+  'Operational changes on advance', 'On-site at next decision (children/adults/infants)',
+  'Modeled coverage at next decision', 'Stage source', 'Stage source note'];
 const identity = ['Baseline key', 'Profile', 'Scenario', 'Case title', 'Decision', 'Source option',
   'Named variant', 'Parent reaction', 'Interruption', 'External adverse outcome', 'Complication roll',
   'HIV disclosure', 'Prior source options', 'Current children', 'Current adults', 'Current infants'];
@@ -73,20 +76,41 @@ function writeCsv(file, header, rows) {
   fs.writeFileSync(path.join(output, file), [header, ...rows].map(row => row.map(field).join(',')).join('\n') + '\n');
 }
 function operationalChanges(before, after) {
-  const omit = new Set(['score','last','answered','log','issues','correct','critical','nonoptimal','unsafe',
+  const omit = new Set(['step','score','last','answered','log','issues','correct','critical','nonoptimal','unsafe',
     'repair','failed','failureReason','order','coverageBreachOpen']);
   return Object.keys(after).filter(key => !omit.has(key) && before[key] !== after[key] &&
     JSON.stringify(before[key]) !== JSON.stringify(after[key]))
     .sort().map(key => key + ': ' + (before[key] ?? 'unset') + ' → ' + after[key]).join(' | ');
 }
-function record(p, scenario, decision, history, slot, before, scene, base) {
-  const s = engine.current(), feedback = s.last, choice = scene.opts[slot];
+function roster(state) {
+  return [state.children, state.staff, state.infants].join('/');
+}
+function modeledCoverage(state) {
+  const coverage = engine.coverage(state);
+  return (coverage.ok ? 'Meets model' : 'Outside model') + ' | minimum adults: ' + coverage.need + ' | ' + coverage.reason;
+}
+function record(p, scenario, decision, history, slot, before, scene, afterAnswer, afterAdvance, base) {
+  const s = afterAnswer, feedback = s.last, choice = scene.opts[slot];
   assert.equal(feedback.choice, choice.t);
   assert.equal(s.score - before.score, feedback.grade);
-  const next = s.failed ? 'Case ends: critical failure' : decision === engine.steps.length ? 'Case debrief' : 'D' + (decision+1);
+  const loggedAnswer = s.log.at(-1);
+  assert.equal(loggedAnswer.children, s.children);
+  assert.equal(loggedAnswer.staff, s.staff);
+  const loggedTransition = afterAdvance?.log.at(-1)?.afterAdvance;
+  if (loggedTransition) {
+    for (const field of ['children','staff','infants','patientTransferred']) {
+      assert.equal(loggedTransition[field], afterAdvance[field], 'Saved transition disagrees with live case: ' + field);
+    }
+  }
+  const next = s.failed ? 'Case ends: critical failure' : afterAdvance ? 'D' + (decision+1) : 'Case debrief';
+  const sourceCodes = feedback.sourceCodes || scene.sourceCodes || [feedback.source];
+  assert(sourceCodes.length && sourceCodes[0] === feedback.source, 'Primary source mismatch');
+  const sourceUrls = [...new Set(sourceCodes.map(engine.source))].join(' | ');
   const key = [p.type, scenario.id, 'D'+decision, 'O'+(slot+1)].join('/');
   const data = [scene.title, scene.body, feedback.choice, feedback.grade, feedback.why, feedback.consequence,
-    s.failed ? 'YES' : 'NO', s.failureReason, next, operationalChanges(before, s), engine.source(feedback.source)];
+    s.failed ? 'YES' : 'NO', s.failureReason, next, operationalChanges(before, s), roster(s), modeledCoverage(s),
+    afterAdvance ? operationalChanges(s, afterAdvance) : '', afterAdvance ? roster(afterAdvance) : '',
+    afterAdvance ? modeledCoverage(afterAdvance) : '', sourceUrls, feedback.sourceNote ?? scene.sourceNote ?? ''];
   const prefix = [key, p.id, scenario.id, scenario.title, decision, slot+1, s.variant, s.parent, s.interruption,
     s.unfortunate, s.complicationRoll, s.hasHivDisclosure, history.join('>') || 'entry', before.children, before.staff, before.infants];
   if (base) {
@@ -115,20 +139,27 @@ function traverse(p, scenario, from, history, base, deviations) {
     assert.equal(new Set(scene.opts.map(o => o.t)).size, scene.opts.length);
     const best = scene.opts.findIndex(o => o.g === 3);
     assert(best >= 0, scenario.id + ' lacks a highest-score action');
+    let preferredNext;
     for (let slot = 0; slot < scene.opts.length; slot++) {
       engine.restore(saved);
       engine.choose(slot);
       applications++;
-      record(p, scenario, decision, history, slot, before, scene, base);
-      if (deviations && decision < engine.steps.length && slot !== best && !engine.current().failed) {
+      // advance() mutates the case in place. Freeze the immediate answer before observing its transition.
+      const afterAnswer = JSON.parse(snapshot());
+      let afterAdvance;
+      if (!afterAnswer.failed && decision < engine.steps.length) {
         engine.advance();
-        deviations.push({saved: snapshot(), from:decision+1, history:[...history,slot+1]});
+        afterAdvance = engine.current();
+        assert.equal(afterAdvance.step, engine.steps[decision], 'Unexpected next decision');
+        if (slot === best) preferredNext = snapshot();
+        else if (deviations) deviations.push({saved: snapshot(), from:decision+1, history:[...history,slot+1]});
       }
+      record(p, scenario, decision, history, slot, before, scene, afterAnswer, afterAdvance, base);
+      if (slot === best) assert(!afterAnswer.failed, 'Preferred action ended case: ' + scenario.id + '/' + decision);
     }
     if (decision === engine.steps.length) break;
-    engine.restore(saved); engine.choose(best);
-    assert(!engine.current().failed, 'Preferred action ended case: ' + scenario.id + '/' + decision);
-    engine.advance(); history = [...history, best+1];
+    engine.restore(preferredNext);
+    history = [...history, best+1];
   }
 }
 function eligibleCases(p) {

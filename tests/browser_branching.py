@@ -213,6 +213,79 @@ def direct_run(browser, base):
         print("Direct: critical failure, 12 subsequent decisions, no parent credit; 320/390/768/1440 px start screens", flush=True)
 
 
+def visible_links(section):
+    return set(section.locator("a:visible").evaluate_all("links => links.map(a => a.href)"))
+
+
+def hospital_handoff(browser, base):
+    """Check the displayed source links in both roles and the shuffled multi-error path."""
+    center_sources = [
+        ("pediatricEMS", "centerHealth"), ("ratio", "supervision", "centerRecords"),
+        ("centerRecords", "centerIncidentForm"), ("ratio", "supervision", "centerRecords"),
+        ("parent", "supervision", "mandated"), ("mandated", "incident"),
+    ]
+    home_sources = [
+        ("pediatricEMS", "homeOperation"), ("homeCapacity", "homeOperation"),
+        ("homeRecords", "homeIncidentForm"), ("homeCapacity", "homeOperation", "homeRecords"),
+        ("homeRights", "homeOperation", "mandated"), ("mandated", "homeReports"),
+    ]
+    for seed, home, choices, expected_sources in [
+        (8, False, [3, 4, 3, 3, 3, 3], center_sources),
+        (14, True, [1, 1, 1, 1, 1, 1], home_sources),
+    ]:
+        with register_context(browser, seed, 390) as ctx:
+            page = ctx.new_page()
+            page.goto(base + "consequence-lab.html", wait_until="domcontentloaded")
+            if home:
+                page.locator("#type").select_option("familySmall")
+                page.locator("#children").press("Home")
+                page.locator("#staff").press("Home")
+                page.locator("#infants").press("End")
+                assert page.locator("#infants").input_value() == "4"
+            page.get_by_role("button", name="Begin simulations").press("Enter")
+            assert page.evaluate("c().id === 'hospitalHandoff' && c().variant === 'midday'")
+            record_key = page.evaluate("STORAGE")
+            before_safeguarding = None
+            for decision, (number, keys) in enumerate(zip(choices, expected_sources), 1):
+                scene = page.locator("#scene")
+                expect(scene.locator(".eyebrow")).to_have_text(f"Decision {decision} of 6")
+                source_urls = page.evaluate("keys => keys.map(k => SOURCE[k].u)", list(keys))
+                if decision == 5:
+                    before_safeguarding = page.evaluate("key => localStorage.getItem(key)", record_key)
+                assert set(source_urls) <= visible_links(scene), f"D{decision} prompt: {keys}"
+                index = page.evaluate("number => c().order.indexOf(number - 1)", number)
+                scene.locator(".buttons button").nth(index).press("Enter")
+                expect(scene).to_be_focused()
+                assert set(source_urls) <= visible_links(scene), f"D{decision} feedback: {keys}"
+                if decision == 4:
+                    # The same selected answer and its source links must survive a reload.
+                    page.reload(wait_until="domcontentloaded")
+                    expect(scene.locator(".eyebrow")).to_contain_text("feedback")
+                    assert set(source_urls) <= visible_links(scene)
+                advance(page)
+            report = page.evaluate("key => JSON.parse(localStorage.getItem(key)).reports[0]", record_key)
+            assert not report["failed"] and len(report["log"]) == 6
+            assert report["log"][1]["children"] == (4 if home else 18)
+            assert report["log"][1]["afterAdvance"]["children"] == (3 if home else 17)
+            assert report["score"] == sum(entry["grade"] for entry in report["log"])
+            if home:
+                assert report["score"] == 18
+            else:
+                assert report["log"][4]["grade"] == report["log"][5]["grade"] == 1
+
+            # Restore the actual D5 checkpoint to take the terminal child-contact branch.
+            page.evaluate("([key, data]) => localStorage.setItem(key, data)", [record_key, before_safeguarding])
+            page.reload(wait_until="domcontentloaded")
+            unsafe = page.evaluate("c().order.indexOf(4)")
+            page.locator("#scene .buttons button").nth(unsafe).press("Enter")
+            outcome = page.get_by_role("alert").filter(has_text="Critical safety failure")
+            expect(outcome.get_by_role("heading", name="This case ended early")).to_be_focused()
+            expected = page.evaluate("keys => keys.map(k => SOURCE[k].u)", list(expected_sources[4]))
+            assert set(expected) <= visible_links(outcome), "critical feedback lost the decision's sources"
+    print("Hospital handoff: multi-error preschool and all-infant solo-provider paths; "
+          "12 decisions, visible sources before and after every answer, reload and transition records", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", help="Published course root (default: serve this checkout)")
@@ -229,6 +302,7 @@ def main():
         with pw.chromium.launch(**launch) as browser:
             embedded_run(browser, base)
             direct_run(browser, base)
+            hospital_handoff(browser, base)
     print("PASS branching browser integration")
 
 

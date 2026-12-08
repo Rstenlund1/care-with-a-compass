@@ -8,7 +8,7 @@ preschool-18,preschool,18,2,0,bruise,disclose | accident | staff | unknown,1000
 preschool-18,preschool,18,2,0,parent,refuses | alternate | keys | calms,720
 preschool-18,preschool,18,2,0,monitor,late | untrained | detour | route,880
 preschool-18,preschool,18,2,0,directorPickup,morning | afternoon | closing,870
-preschool-18,preschool,18,2,0,hospitalHandoff,midday | opening | closing,870
+preschool-18,preschool,18,2,0,hospitalHandoff,midday | opening | closing,855
 preschool-18,preschool,18,2,0,staffingGap,opening | break | transport,690
 preschool-18,preschool,18,2,0,substitute,family | medical | home,630
 toddler-12,toddler,12,2,0,nose,dry | toy | fall | bleeding | medicine | spray | foreign | recurrent | unknown | collision,2940
@@ -20,7 +20,7 @@ toddler-12,toddler,12,2,0,bruise,disclose | accident | staff | unknown,1000
 toddler-12,toddler,12,2,0,parent,refuses | alternate | keys | calms,720
 toddler-12,toddler,12,2,0,monitor,late | untrained | detour | route,880
 toddler-12,toddler,12,2,0,directorPickup,morning | afternoon | closing,870
-toddler-12,toddler,12,2,0,hospitalHandoff,midday | opening | closing,870
+toddler-12,toddler,12,2,0,hospitalHandoff,midday | opening | closing,855
 toddler-12,toddler,12,2,0,staffingGap,opening | break | transport,690
 toddler-12,toddler,12,2,0,substitute,family | medical | home,630
 school-28,school,28,2,0,nose,dry | toy | fall | bleeding | medicine | spray | foreign | recurrent | unknown | collision,2940
@@ -32,7 +32,7 @@ school-28,school,28,2,0,bruise,disclose | accident | staff | unknown,1000
 school-28,school,28,2,0,parent,refuses | alternate | keys | calms,720
 school-28,school,28,2,0,monitor,late | untrained | detour | route,880
 school-28,school,28,2,0,directorPickup,morning | afternoon | closing,870
-school-28,school,28,2,0,hospitalHandoff,midday | opening | closing,870
+school-28,school,28,2,0,hospitalHandoff,midday | opening | closing,855
 school-28,school,28,2,0,staffingGap,opening | break | transport,690
 school-28,school,28,2,0,substitute,family | medical | home,630
 small-home-6,familySmall,6,1,0,nose,dry | toy | fall | bleeding | medicine | spray | foreign | recurrent | unknown | collision,2940
@@ -42,7 +42,7 @@ small-home-6,familySmall,6,1,0,ill,weak | breathing | stable | condition,1000
 small-home-6,familySmall,6,1,0,bruise,disclose | accident | staff | unknown,1000
 small-home-6,familySmall,6,1,0,parent,refuses | alternate | keys | calms,720
 small-home-6,familySmall,6,1,0,directorPickup,morning | afternoon | closing,870
-small-home-6,familySmall,6,1,0,hospitalHandoff,midday | opening | closing,870
+small-home-6,familySmall,6,1,0,hospitalHandoff,midday | opening | closing,855
 small-home-6,familySmall,6,1,0,staffingGap,opening | break | transport,960
 small-home-6,familySmall,6,1,0,substitute,family | medical | home,630
 large-home-10,familyLarge,10,2,0,nose,dry | toy | fall | bleeding | medicine | spray | foreign | recurrent | unknown | collision,2940
@@ -52,7 +52,7 @@ large-home-10,familyLarge,10,2,0,ill,weak | breathing | stable | condition,1000
 large-home-10,familyLarge,10,2,0,bruise,disclose | accident | staff | unknown,1000
 large-home-10,familyLarge,10,2,0,parent,refuses | alternate | keys | calms,720
 large-home-10,familyLarge,10,2,0,directorPickup,morning | afternoon | closing,870
-large-home-10,familyLarge,10,2,0,hospitalHandoff,midday | opening | closing,870
+large-home-10,familyLarge,10,2,0,hospitalHandoff,midday | opening | closing,855
 large-home-10,familyLarge,10,2,0,staffingGap,opening | break | transport,690
 large-home-10,familyLarge,10,2,0,substitute,family | medical | home,630
 preschool-12,preschool,12,2,0,nose,dry | toy | fall | bleeding | medicine | spray | foreign | recurrent | unknown | collision,3240
@@ -64,23 +64,23 @@ preschool-12,preschool,12,2,0,bruise,disclose | accident | staff | unknown,1120
 preschool-12,preschool,12,2,0,parent,refuses | alternate | keys | calms,840
 preschool-12,preschool,12,2,0,monitor,late | untrained | detour | route,880
 preschool-12,preschool,12,2,0,directorPickup,morning | afternoon | closing,900
-preschool-12,preschool,12,2,0,hospitalHandoff,midday | opening | closing,990
+preschool-12,preschool,12,2,0,hospitalHandoff,midday | opening | closing,975
 preschool-12,preschool,12,2,0,staffingGap,opening | break | transport,840
 preschool-12,preschool,12,2,0,substitute,family | medical | home,675
 small-home-8,familySmall,8,1,2,ill,weak | breathing | stable | condition,1000
 small-home-8,familySmall,8,1,2,parent,refuses | alternate | keys | calms,720
 small-home-8,familySmall,8,1,2,directorPickup,morning | afternoon | closing,870
-small-home-8,familySmall,8,1,2,hospitalHandoff,midday | opening | closing,870
+small-home-8,familySmall,8,1,2,hospitalHandoff,midday | opening | closing,855
 small-home-8,familySmall,8,1,2,staffingGap,opening | break | transport,840
 small-home-8,familySmall,8,1,2,substitute,family | medical | home,630
 small-home-infants,familySmall,4,1,4,ill,weak | breathing | stable | condition,1000
 small-home-infants,familySmall,4,1,4,directorPickup,morning | afternoon | closing,870
-small-home-infants,familySmall,4,1,4,hospitalHandoff,midday | opening | closing,870
+small-home-infants,familySmall,4,1,4,hospitalHandoff,midday | opening | closing,855
 small-home-infants,familySmall,4,1,4,staffingGap,opening | break | transport,840
 small-home-infants,familySmall,4,1,4,substitute,family | medical | home,630
 large-home-14,familyLarge,14,2,3,ill,weak | breathing | stable | condition,1000
 large-home-14,familyLarge,14,2,3,parent,refuses | alternate | keys | calms,720
 large-home-14,familyLarge,14,2,3,directorPickup,morning | afternoon | closing,870
-large-home-14,familyLarge,14,2,3,hospitalHandoff,midday | opening | closing,870
+large-home-14,familyLarge,14,2,3,hospitalHandoff,midday | opening | closing,855
 large-home-14,familyLarge,14,2,3,staffingGap,opening | break | transport,690
 large-home-14,familyLarge,14,2,3,substitute,family | medical | home,630

@@ -1,6 +1,8 @@
-# Branching and question audit | Care with a Compass 10.9.2
+# Branching and question audit | Care with a Compass 10.9.3
 
-December 7, 2026. The starting point was GitHub revision `8c335f4`. This review covers the learner-facing decisions in the hosted course, including the embedded chapter engine, the two capstones and the six-decision Consequence Lab. The six Canvas module quizzes were the comparison set.
+The live matrices below describe v10.9.3. The [hospital handoff review](HOSPITAL_HANDOFF_REVIEW.md) traces Gemini’s eleven findings to the affected choices, scoring rules and regression checks. The remaining eleven cases still match the [v10.9.2 review materials](https://github.com/Rstenlund1/care-with-a-compass/tree/1dc5ecd0eed9922c2ee3ab92794b4a28f069f036/docs/audit).
+
+The December 7 whole-course review produced v10.9.2. Its starting point was GitHub revision `8c335f4`. This review covers the learner-facing decisions in the hosted course, including the embedded chapter engine, the two capstones and the six-decision Consequence Lab. The six Canvas module quizzes were the comparison set.
 
 ## Where Canvas was stronger
 
@@ -21,7 +23,7 @@ In the foundation bank, 41 preferred responses were rewritten around actions a c
 | [Foundation question matrix](foundation-question-matrix.csv) | One of the five choices on a base chapter question. The key distinguishes any equally valid single response from a required multi-select set. |
 | [Gemini audit prompt](GEMINI_PROMPT.md) | A ready-to-paste independent review assignment, including blind scoring, alternative defensible answers, reproduction steps and a coverage ledger. |
 
-In the preschool reference set, full-credit responses and the other responses now both have a median length of 12 words. In the archived v10.9.1 atlas the respective medians were 15 and 13. The longest full-credit response fell from 31 words to 18. The uniquely longest option earned full credit on 14 of 72 revised decisions, compared with 25 of 72 in the archived set. For the narrower subset with exactly one full-credit answer, the figure was 5 of 25 revised decisions versus 4 of 35 earlier ones. Length can still give the learner a clue on some questions.
+In the v10.9.2 preschool reference set, full-credit responses and the other responses now both have a median length of 12 words. In the archived v10.9.1 atlas the respective medians were 15 and 13. The longest full-credit response fell from 31 words to 18. The uniquely longest option earned full credit on 14 of 72 revised decisions, compared with 25 of 72 in the archived set. For the narrower subset with exactly one full-credit answer, the figure was 5 of 25 revised decisions versus 4 of 35 earlier ones. Length can still give the learner a clue on some questions.
 
 The public matrices contain practice material already present in this app. The separately graded Canvas quiz bank served as a private comparison.
 
@@ -40,7 +42,7 @@ The public matrices contain practice material already present in this app. The s
 
 Read each option alongside the prompt that precedes it and the feedback that follows. One chapter asked what a director could conclude, but every available answer proposed an action. Another referred to “both reports” when the teacher had filed only one. The revised questions ask for the decision the learner can actually make. The final reviewer prompt includes a separate read-aloud pass for these errors and for changes in location, who is present, and what has already happened. The lab now hands new symptoms to the EMS crew once it arrives, updates on-site attendance after a child leaves for the hospital, and changes the reporting decision when a learner has already made the initial report.
 
-## Checks performed
+## Whole-course checks at v10.9.2
 
 | Surface | Evidence |
 | --- | --- |
@@ -68,4 +70,4 @@ The browser command requires Python Playwright and Chromium. Use `--base-url` to
 
 ## Questions still worth challenging
 
-In the reference preschool configuration, 47 of 72 decision screens have more than one full-credit answer. Some are genuinely different ways to keep children supervised. For others, an independent reviewer should ask whether the options lead to meaningfully different actions. The matrix records which choice changes an outcome and which merely restates it. A learner pilot would be needed to tell whether the revised questions improve real decisions under pressure.
+In the v10.9.2 reference preschool configuration, 47 of 72 decision screens have more than one full-credit answer. Some are genuinely different ways to keep children supervised. For others, an independent reviewer should ask whether the options lead to meaningfully different actions. The matrix records which choice changes an outcome and which merely restates it. A learner pilot would be needed to tell whether the revised questions improve real decisions under pressure.

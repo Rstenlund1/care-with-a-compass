@@ -1,8 +1,8 @@
 # Care with a Compass
 
-**Version 10.9.2 · December 7, 2026.** [Open the course](https://rstenlund1.github.io/care-with-a-compass/?v=10.9.2) or [start the six-decision Consequence Lab](https://rstenlund1.github.io/care-with-a-compass/consequence-lab.html?v=10.9.2).
+**Version 10.9.3 · December 7, 2026.** [Open the course](https://rstenlund1.github.io/care-with-a-compass/?v=10.9.3) or [start the six-decision Consequence Lab](https://rstenlund1.github.io/care-with-a-compass/consequence-lab.html?v=10.9.3).
 
-[Read the branching audit](docs/audit/README.md) · [Open the scenario question-and-answer matrix](docs/audit/scenario-answer-matrix.csv) · [Use the independent Gemini review prompt](docs/audit/GEMINI_PROMPT.md)
+[Hospital handoff review and corrections](docs/audit/HOSPITAL_HANDOFF_REVIEW.md) · [Read the branching audit](docs/audit/README.md) · [Open the scenario question-and-answer matrix](docs/audit/scenario-answer-matrix.csv) · [Use the independent Gemini review prompt](docs/audit/GEMINI_PROMPT.md)
 
 The current course includes six foundation chapters, their follow-up decisions and capstones, and twelve applied cases. The audit documents the decisions available in each program configuration, the credit awarded for each response, the feedback a learner receives, and where the next decision changes.
 

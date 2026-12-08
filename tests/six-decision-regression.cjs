@@ -118,10 +118,6 @@ at('bus',5,'onbus');
 assert.match(stage().body,/child found on the bus/i);
 at('bus',3,'heat');
 assert(stage().opts.filter(o=>o.g===3).every(o=>o.t.includes('911')));
-at('hospitalHandoff',7);
-assert.match(stage().body,/just told a clinician/);
-at('hospitalHandoff',3);
-assert.equal(stage().opts[1].g,3);
 for(const counts of [[12,2,false],[18,2,true]]){
  const run=at('hospitalHandoff',1,null,'preschool',counts[0],counts[1]);
  viaUI(4);
@@ -157,6 +153,132 @@ advanceWithPreferred();
 advanceWithPreferred();
 assert.equal(mixedHandoff.children,5);
 assert.equal(mixedHandoff.infants,2,'the older child left the mixed-age home; both infants remain');
+// Hospital handoff: use the source option number rather than its shuffled display letter.
+function hospitalThrough(type, children, staff, infants, choices, variant='midday'){
+ const run=at('hospitalHandoff',0,variant,type,children,staff,infants);
+ for(const number of choices){
+  viaUI(number-1);
+  assert(!run.failed, 'unexpected terminal choice in path '+choices.join('>'));
+  check('advance()');
+ }
+ return run;
+}
+
+// D1 delay does not remove a teacher; D2 paperwork does not create or remove coverage.
+for(const profile of [['preschool',18,2,0],['familySmall',4,1,4],['familySmall',6,1,2]]){
+ for(const entry of [1,2,3,4,5]){
+  const run=hospitalThrough(...profile,[entry]);
+  assert.equal(run.log[0].grade,[3,1,1,0,0][entry-1]);
+  assert.equal(run.covered,true,'D1 emergency response must preserve actual group coverage');
+  assert.equal(run.staff,profile[2]);
+ }
+ for(const action of [1,2,3,4]){
+  const run=hospitalThrough(...profile,[1]);
+  viaUI(action-1);
+  assert.equal(run.staff,profile[2]);
+  assert.equal(run.failed,false);
+  assert.equal(!!run.emsPacketGiven,action<=2);
+  assert.equal(run.log[1].grade,[3,3,2,1][action-1]);
+  assert.equal(run.log[1].children,profile[1],'D2 decision snapshot is before transport');
+  assert.equal(run.covered,true);
+  check('advance()');
+  assert.equal(run.patientTransferred,true);
+  assert.equal(run.children,profile[1]-1);
+  assert.equal(run.infants,Math.min(profile[3],profile[1]-1));
+  const transferEntry=run.log[1].afterAdvance;
+  assert(transferEntry,'D2 history must include the subsequent ambulance handoff');
+  assert.equal(transferEntry.children,run.children);
+  assert.equal(transferEntry.patientTransferred,true);
+  advanceWithPreferred();
+  assert.equal(run.children,profile[1]-1,'the patient must be counted out only once');
+ }
+}
+
+// A single remaining preschool teacher can cover 11 in the model; one cannot cover 17.
+// In a sole-provider home, no remaining adult can cover even one other child.
+for(const [type,children,staff,infants,grade,terminal] of [
+ ['preschool',12,2,0,1,false],['preschool',18,2,0,0,true],
+ ['familySmall',4,1,4,0,true]
+]){
+ const ride=hospitalThrough(type,children,staff,infants,[1]);
+ viaUI(4);
+ assert.equal(ride.patientTransferred,true);
+ assert.equal(ride.log[1].patientTransferred,true);
+ assert.equal(ride.log[1].children,children-1);
+ assert.equal(ride.last.grade,grade);
+ assert.equal(ride.failed,terminal);
+ if(!terminal){
+  check('advance()');
+  assert.equal(ride.children,children-1);
+  assert.equal(ride.log[1].afterAdvance.children,children-1);
+ }
+ for(const action of [4,5]){
+  const run=hospitalThrough(type,children,staff,infants,[1,1,1]);
+  viaUI(action-1);
+  assert.equal(run.children,children-1);
+  assert.equal(run.staff,staff-1);
+  assert.equal(run.last.grade,grade);
+  assert.equal(run.failed,terminal);
+  assert.equal(run.covered,!terminal);
+ }
+}
+for(const variant of ['midday','opening','closing']){
+ hospitalThrough('preschool',18,2,0,[1,1],variant);
+ const notes=stage();
+ assert.deepEqual(Array.from(notes.opts,o=>o.g),[3,3,2,1,0]);
+ assert.doesNotMatch(notes.body,/both the initial observation and the call matter|meal.to.rest transition/i);
+ assert.match(notes.opts[4].t,/original/i);
+ assert.doesNotMatch(notes.opts[3].t,/replace|overwrit|delet|remove/i);
+}
+for(const action of [1,2]){
+ const run=hospitalThrough('preschool',18,2,0,[1,1,1]);
+ viaUI(action-1);
+ assert.equal(run.last.grade,3);
+ assert.equal(run.recordsDelivered,true,'actual delivery to the hospital must be recorded');
+ assert(!run.backupChecked,'remote records delivery is not a backup-staff check');
+ assert.equal(run.staff,2);
+}
+
+// D5 can complete the initial phone report. D6 tests the tasks actually outstanding.
+for(const profile of [['preschool',18,2,0],['familySmall',4,1,4]]){
+ for(const protectiveAction of [1,2,3,4,5]){
+  for(const finalAction of protectiveAction===5?[1]:[1,2,3,4,5]){
+   const run=hospitalThrough(...profile,[1,1,1,1]);
+   assert.doesNotMatch(stage().body,/the investigator/i);
+   if(profile[3]===profile[1])assert.match(stage().body,/witness/i);
+   viaUI(protectiveAction-1);
+   const reported=protectiveAction<=2;
+   assert.equal(run.last.grade,[3,3,1,1,0][protectiveAction-1]);
+   assert.equal(run.reportFiled,reported);
+   assert.equal(run.failed,protectiveAction===5);
+   if(run.failed){
+    assert.match(run.failureReason,/sole|alone|unsupervised/i);
+    continue;
+   }
+   check('advance()');
+   assert.doesNotMatch(stage().body,/gives you reasonable suspicion/i);
+   if(reported)assert.match(stage().body,/written/i);
+   viaUI(finalAction-1);
+   const grades=reported?[3,2,2,1,0]:[3,3,1,0,0];
+   assert.equal(run.last.grade,grades[finalAction-1]);
+   assert.equal(run.reportFiled,reported||finalAction<=2);
+   assert.equal(!!run.writtenReportFiled,reported&&[1,3].includes(finalAction));
+   assert.equal(!!run.licensingNotified,reported&&finalAction<=2);
+   assert(!run.failed);
+   check('advance()');
+   const report=check('session.reports[0]');
+   assert.equal(report.log.length,6);
+   assert.equal(report.score,report.log.reduce((points,row)=>points+row.grade,0));
+  }
+ }
+}
+const multiError=hospitalThrough('preschool',18,2,0,[3,4,3,3,3,3]);
+assert.equal(multiError.log.length,6);
+assert.equal(multiError.children,17);
+assert.equal(multiError.staff,2);
+assert.equal(multiError.reportFiled,false);
+assert(multiError.covered&&!multiError.failed);
+
 for(const variant of ['disclose','staff']){
  const reported=at('bruise',3,variant);
  advanceWithPreferred();
