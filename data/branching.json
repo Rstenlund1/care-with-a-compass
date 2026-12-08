@@ -30,11 +30,11 @@
       },
       "1": {
         "lead": "The parent signs the child out correctly, but you never correct the earlier false entry. The following afternoon, a parent asks why her portal shows departure before she entered the building.",
-        "prompt": "The parent's portal still shows the wrong time. What do you do?",
+        "prompt": "How do you correct the parent's entry and find out whether other entries are wrong?",
         "options": [
           {
-            "text": "Keep the original, add the verified departure time and show the parent.",
-            "why": "Corrects the prior omission without hiding it and identifies the system fault.",
+            "text": "Add the verified time beside the original. Check other departures against sign-outs.",
+            "why": "A dated correction shows the family what changed. Comparing other departures can uncover the same error elsewhere.",
             "level": 2
           },
           {
@@ -166,12 +166,12 @@
         "takeaway": "Correct reporting can still lead to accusations or scrutiny. Respond with evidence, restraint, and child-centered safeguards."
       },
       "2": {
-        "lead": "Teachers repeatedly questioned the child before reporting. Accounts now contain inconsistent details, and one caregiver asks whether staff should interview classmates to “clear things up.” The child appears distressed by the repeated questions.",
+        "lead": "Teachers repeatedly questioned the child and have yet to report the disclosure. Their notes differ, and one caregiver wants to interview classmates. The child looks distressed.",
         "prompt": "What should change now?",
         "options": [
           {
-            "text": "Stop interviews, report now and preserve each witness's original words.",
-            "why": "Limits further harm while providing investigators an honest account of the previous interviews.",
+            "text": "Stop interviews. Call child protection now and send each interviewer's dated account.",
+            "why": "Keep the child away from the accused caregiver. Preserve the original notes so investigators know who asked each question and when.",
             "level": 2
           },
           {
@@ -277,11 +277,11 @@
       },
       "2": {
         "lead": "You moved two children without checking the count next door. The receiving teacher is now alone with 14 preschoolers. One of the children needs the extra transition support in their care plan.",
-        "prompt": "What do you do first?",
+        "prompt": "How do you restore supervision and hand the receiving teacher an accurate transfer record?",
         "options": [
           {
-            "text": "Restore qualified cover in both rooms. Check the child's plan before another transfer.",
-            "why": "Prevents transferring one supervision violation into another and safeguards individualized support.",
+            "text": "Restore qualified coverage in both rooms. Log the transfer and share the child's transition supports.",
+            "why": "Both teachers need an accurate count. The receiving teacher also needs the child's support plan before the next transition.",
             "level": 2
           },
           {
@@ -303,17 +303,17 @@
         "takeaway": "Moving children is only a valid contingency when the receiving room has verified capacity, qualified supervision, and appropriate support."
       },
       "3": {
-        "lead": "You asked a parent volunteer to cover. The parent has a public-school credential but no verified child-care clearance in the center’s file. Another teacher is preparing for a break while the parent is alone near a group of preschoolers.",
-        "prompt": "Who will stay with the children when the teacher takes a break?",
+        "lead": "You asked a parent volunteer to cover. The parent has a public-school credential, but the center hasn't verified clearance or qualifications for this assignment. A teacher is about to take a break. The parent is also scheduled to cover tomorrow's break.",
+        "prompt": "Who takes over for the teacher today and tomorrow?",
         "options": [
           {
-            "text": "Keep the qualified teacher with the group. Call relief before the teacher leaves.",
-            "why": "Restores required supervision without assuming an outside credential replaces center clearance and qualifications.",
+            "text": "Replace the volunteer on both shifts. Keep each teacher until qualified relief takes over.",
+            "why": "The group stays with its qualified teacher until the center verifies the replacement and the two adults hand over the group.",
             "level": 2
           },
           {
-            "text": "Keep the qualified teacher present with the volunteer until a floater arrives, then document the event and review screening records.",
-            "why": "May stabilize supervision immediately, but a longer-term verified staffing contingency is still needed.",
+            "text": "Delay today's break until qualified relief arrives. Keep the parent on tomorrow's break schedule.",
+            "why": "Today's children keep their teacher. Tomorrow's break still depends on someone whose clearance and qualifications the center hasn't verified.",
             "level": 1
           },
           {
@@ -336,7 +336,7 @@
         "prompt": "What do you ask the parent and the hospital social worker?",
         "options": [
           {
-            "text": "Confirm discharge authority with the parent and hospital social worker, then arrange transport.",
+            "text": "Verify discharge authority with hospital social work. Arrange the authorized adult's ride.",
             "why": "Solves a new transportation obstacle without equating poverty or delay with neglect.",
             "level": 2
           },
@@ -359,17 +359,17 @@
         "takeaway": "Even an excellent handoff can be followed by an unexpected logistical and legal coordination problem."
       },
       "1": {
-        "lead": "You remained at the hospital without designating center coverage. A lead teacher calls to say the evening floater is leaving and two classrooms may fall below required staffing. The hospital simultaneously asks whom to contact about discharge.",
-        "prompt": "What needs to happen first?",
+        "lead": "You stayed at the hospital without assigning center coverage. The lead teacher calls. The evening floater can stay briefly, but two rooms will be short when they leave. The hospital needs a discharge contact.",
+        "prompt": "What do you tell the lead teacher and the hospital?",
         "options": [
           {
-            "text": "Keep qualified staff on site. Name one liaison for hospital calls.",
-            "why": "Restores simultaneous accountability to children at both locations.",
+            "text": "Call qualified relief now. Keep the floater until handoff and give the hospital your number.",
+            "why": "The lead teacher keeps the floater in place and confirms coverage in both rooms when relief takes over. The hospital can call you to reach the parent about discharge.",
             "level": 2
           },
           {
-            "text": "Call a cleared qualified floater to the center and inform hospital social work of the parent’s barrier, but leave discharge follow-up unassigned.",
-            "why": "Center coverage improves while the hospital still lacks a reliable decision coordinator.",
+            "text": "Call qualified relief and have the floater stay for handoff. Route hospital calls to the center's main number.",
+            "why": "The handoff keeps both rooms covered. Hospital staff still have to search for someone who can reach the parent about discharge.",
             "level": 1
           },
           {
@@ -386,17 +386,17 @@
         "takeaway": "Accompanying one child cannot leave all other children without confirmed lawful supervision."
       },
       "2": {
-        "lead": "The hospital declines your offer to take the child home. The parent calls back to explain that their ride fell through.",
+        "lead": "The hospital declines your offer to take the child home. The parent says their ride fell through, and an aunt offers to collect the child. Hospital staff haven't confirmed who may take the child home.",
         "prompt": "How do you help the parent arrange a safe handoff?",
         "options": [
           {
-            "text": "Withdraw the home-placement offer. Ask social work to verify pickup and arrange transport.",
-            "why": "Corrects the overreach and distinguishes a practical family barrier from custody authority.",
+            "text": "Help the parent reach social work. Confirm the authorized pickup before arranging a ride.",
+            "why": "Hospital staff verify who may take the child. You can help that person get to the hospital.",
             "level": 2
           },
           {
-            "text": "Offer to meet the parent at the hospital with transportation and ask staff to confirm discharge authorization before any release.",
-            "why": "Transportation may help, but a written contingency and assigned coordinator are still required.",
+            "text": "Arrange a ride for the relative now. Leave the pickup authorization question for their arrival.",
+            "why": "A ride helps, but the relative could arrive and find that the hospital cannot release the child to them.",
             "level": 1
           },
           {
@@ -446,8 +446,8 @@
         "prompt": "The checklist is signed, but the latch is open. What do you change at closing?",
         "options": [
           {
-            "text": "Secure the latch. Watch the closer test it before signing, then spot-check later shifts.",
-            "why": "Moves beyond paperwork completion to demonstrated and sustained transfer.",
+            "text": "Secure the latch. Watch tonight's check and spot-check later shifts.",
+            "why": "Watch the closer test the latch before signing. An unannounced observation later can show whether that practice continues.",
             "level": 2
           },
           {
@@ -473,12 +473,12 @@
         "prompt": "What is the director’s strongest response to the repeat near miss?",
         "options": [
           {
-            "text": "Latch the gate, record the near miss and observe the next opening check.",
+            "text": "Secure the gate. Log the near miss and observe tomorrow's check.",
             "why": "Responds to the immediate hazard and the repeated system failure.",
             "level": 2
           },
           {
-            "text": "Name a gate checker and require initials at opening.",
+            "text": "Secure the gate and have the designated opener initial each day's checklist.",
             "why": "Ownership improves, but unobserved paperwork can repeat the same failure.",
             "level": 1
           },
@@ -496,17 +496,17 @@
         "takeaway": "A reminder and a signature do not constitute a verified new safety behavior."
       },
       "2": {
-        "lead": "You prioritized additional enrollment rather than a staffing and gate-safety correction. The next morning, classrooms are full and the regular opener calls out. Staff report they cannot leave their groups to test the gate latch.",
-        "prompt": "Who will supervise today's group while the opener checks the gate?",
+        "lead": "You added enrollment before fixing staffing and gate checks. The regular opener calls out. The classrooms are full, two more families arrive, and every teacher is supervising children. You're in the office and can reach the gate.",
+        "prompt": "Who can test the latch now, and when can staff accept another child?",
         "options": [
           {
-            "text": "Hold admissions. Cover the rooms so the opener can test the latch.",
-            "why": "Restores real operating limits and safety checks before financial or scheduling goals.",
+            "text": "Check the latch yourself. Keep arrivals with their families until qualified space opens.",
+            "why": "The teachers stay with their groups. Check that the gate latches and verify both licensed capacity and staffing before accepting another child.",
             "level": 2
           },
           {
-            "text": "Bring in a cleared qualified substitute and arrange an immediate gate check, but leave future enrollment commitments unchanged pending review.",
-            "why": "Stabilizes today but may preserve an underlying capacity-pressure problem.",
+            "text": "Check the latch yourself and offer both families places as soon as a substitute arrives.",
+            "why": "The gate gets checked, but an extra adult alone cannot expand a full room or the center's licensed capacity.",
             "level": 1
           },
           {
@@ -610,7 +610,7 @@
         "prompt": "What would you say privately to the employee, and what needs correcting in the child's file?",
         "options": [
           {
-            "text": "Correct the child's file. Hear the employee privately and arrange an independent observation.",
+            "text": "Send the family a dated correction. Hear the employee privately and arrange an independent observation.",
             "level": 2,
             "why": "Corrects the child's record while safeguarding a fair inquiry and staff's ability to report genuine concerns."
           },
@@ -696,8 +696,8 @@
         "question": "The hospital needs one person to call back. Who takes that call and checks discharge authority?",
         "choices": [
           [
-            "Return the missed calls. Name a liaison and verify who can authorize discharge.",
-            "A named owner restores continuity without assuming medical authority.",
+            "Take the hospital call. Verify who can authorize discharge.",
+            "Hospital staff now have one contact who will reach the parent and help confirm who has authority.",
             2
           ],
           [
@@ -750,13 +750,13 @@
         "question": "What can you tell the emergency team about the timing of the symptoms?",
         "choices": [
           [
-            "Record each witness's actual times. Name a liaison for EMS and the parent's ride.",
-            "A transparent gap in the timeline is safer than a fabricated one, and discharge coordination must continue.",
+            "Give the ED each witness's times and identify any gaps.",
+            "Keep each account separate. Tell clinicians which times were observed, which were estimates and which remain unknown. Stay available to coordinate with the parent.",
             2
           ],
           [
-            "Collect witness recollections and help the parent arrange transport.",
-            "Improves some records but leaves an important communication bridge incomplete.",
+            "Collect witness estimates. Send the ED only the time most staff recall.",
+            "The team receives an estimate, but could mistake agreement among some witnesses for a verified onset time.",
             1
           ],
           [
@@ -806,7 +806,7 @@
         "question": "Who takes the hospital call while you respond to the second family?",
         "choices": [
           [
-            "Leave discharge with the liaison. Separate the caregiver, report now and save the footage.",
+            "Assign the hospital call. Remove the caregiver from child contact, report now and save the footage.",
             "Parallel ownership prevents either child’s safety from depending on completion of the other task.",
             2
           ],
@@ -860,7 +860,7 @@
         "question": "What do you do while the hospital checks discharge authority?",
         "choices": [
           [
-            "Have the liaison verify discharge authority. Separate the caregiver, report and preserve the footage.",
+            "Assign the hospital call. Remove the caregiver from child contact, report now and save the footage.",
             "Maintains two distinct safety tracks with explicit owners and reporting pathways.",
             2
           ],
@@ -889,7 +889,7 @@
         "question": "How should you respond to scrutiny without retreating from your reporting duty?",
         "choices": [
           [
-            "Give licensing the originals. Explain privately how staff can safely report new concerns.",
+            "Preserve originals. Give licensing copies and explain privately how staff can report concerns.",
             "An appropriate report can still trigger a complaint. Objective evidence, fairness, and staff trust must carry the response.",
             2
           ],
@@ -943,13 +943,13 @@
         "question": "What do you do with the original notes, and what must staff stop doing?",
         "choices": [
           [
-            "Stop interviews. Protect the child, verify reporting and preserve each witness's original notes.",
-            "This protects the child while preserving what can be verified about the interviews and the reporting timeline.",
+            "Stop interviews, separate the caregiver and call child protection now. Preserve the original notes.",
+            "Give the analyst the actual reporting time, who questioned the child and the original accounts of what was asked. Do not question the child again to fill gaps.",
             2
           ],
           [
-            "Stop interviews and provide the analyst available notes, but do not yet review the program’s disclosure-response procedure.",
-            "Immediate harm is limited, though recurrence remains possible.",
+            "Stop interviews and call child protection. Give the analyst a summary compiled from the different interviews.",
+            "Calling ends the reporting delay. A combined summary obscures which adult heard which words and when.",
             1
           ],
           [

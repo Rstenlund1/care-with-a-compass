@@ -147,7 +147,7 @@
       "id": "C1Q04",
       "chapter": 1,
       "objective": 2,
-      "scenario": "A high-performing employee complains that a colleague is always “lazy.” The colleague reports they have been assigned the most intensive one-to-one support without relief.",
+      "scenario": "A high-performing employee complains that a colleague is always “lazy.” The colleague reports they have been assigned the most intensive one-to-one support without relief. What do you change on today’s shift?",
       "choices": [
         "Ask both employees to keep detailed task logs for two weeks before making any change to assignments.",
         "Temporarily assign the high performer to the intensive role so you can compare how each employee handles it.",
@@ -241,7 +241,7 @@
       "id": "C1Q06",
       "chapter": 1,
       "objective": 3,
-      "scenario": "An employee arrives visibly distressed after a personal crisis, says they have slept only one hour, and asks to be alone with toddlers to “stay busy.”",
+      "scenario": "An employee arrives visibly distressed after a personal crisis, says they have slept only one hour, and asks to be alone with toddlers to “stay busy.” How do you handle today’s assignment?",
       "choices": [
         "Keep the educator off solo toddler duty. Speak privately before assigning work they can safely do today.",
         "Contact the person’s emergency contact to discuss their private crisis before considering schedule changes.",
@@ -291,7 +291,7 @@
         "Share the clip only with verified staff through their private group because the educational purpose is legitimate.",
         "Keep the video out of the staff group. Use a written example that identifies none of the children.",
         "Crop the child without a release and post the rest after confirming no identifiers remain visible.",
-        "Request the missing family’s permission today and hold the video until an approved response is documented.",
+        "Hold the video until the family consents, then allow posting in the private staff group.",
         "Move the recording to an encrypted account accessible only to leadership, then allow staff to link to it later."
       ],
       "answer": "B",
@@ -311,7 +311,7 @@
         },
         "D": {
           "type": "acceptable",
-          "text": "Seeking permission is sensible, but other children’s permissions and platform safeguards still need verification."
+          "text": "Waiting for consent addresses one concern. Verify everyone shown has appropriate permission and that the program authorizes this platform before sharing."
         },
         "E": {
           "type": "review",
@@ -320,7 +320,7 @@
       },
       "family": "c1-o1",
       "acceptable": {
-        "D": "Seeking permission is sensible, but other children’s permissions and platform safeguards still need verification."
+        "D": "Waiting for consent addresses one concern. Verify everyone shown has appropriate permission and that the program authorizes this platform before sharing."
       },
       "refs": [
         "naeyc",
@@ -376,10 +376,10 @@
       "objective": 2,
       "scenario": "A substitute arrives just before opening. Staff say the person has worked in child care for years, but the director cannot confirm the required background-clearance status or applicable qualifications. What should happen?",
       "choices": [
-        "Keep the substitute in the office temporarily while a qualified employee covers the classroom.",
+        "Have the substitute sort enrollment files in the office while a teacher covers the classroom.",
         "Have the substitute assist alongside a cleared teacher while the director calls licensing about the pending record.",
         "Let the substitute handle activities without being counted in ratio until the personnel file is checked.",
-        "Keep the substitute out of the staffing count until you confirm clearance and qualifications for this assignment.",
+        "Keep the substitute off duty and outside child areas until you verify clearance and qualifications.",
         "Ask the agency for written assurance that screening is complete and schedule a records audit later."
       ],
       "answer": "D",
@@ -387,7 +387,7 @@
       "feedback": {
         "A": {
           "type": "review",
-          "text": "The office may be licensed premises; confirm clearance requirements before allowing any presence."
+          "text": "Sorting files is work at the center even when a qualified teacher covers the children."
         },
         "B": {
           "type": "review",
@@ -399,7 +399,7 @@
         },
         "D": {
           "type": "preferred",
-          "text": "Confirm required clearance and qualifications before assigning regulated work; prevent a staffing crisis from becoming a compliance violation."
+          "text": "Before the substitute starts work, verify their clearance or applicable exemption or transfer and their qualifications for the assignment."
         },
         "E": {
           "type": "review",
@@ -424,7 +424,7 @@
         "Adopt a uniform consequence for every child whose behavior interrupts activities, then track compliance.",
         "Have the most experienced educator write neutral notes while newer staff observe for a few weeks.",
         "Schedule a family meeting to discuss behavior at home before reviewing what happened at the program.",
-        "Reconstruct one episode with the teacher: what happened before the distress, how the child communicated, and what staff tried."
+        "Ask the teacher what preceded one episode, how the child communicated and what staff tried."
       ],
       "answer": "E",
       "rationale": "Coach staff to separate the child from the behavior, record observable facts, and use those facts to improve supports.",
@@ -558,12 +558,12 @@
       "id": "C2Q01",
       "chapter": 2,
       "objective": 1,
-      "scenario": "A caregiver receives an allegation of possible abuse by another employee. The incident date is unclear, and your camera system stores footage for only a limited time. As director, which actions are appropriate? Select ALL that apply.",
+      "scenario": "A teacher tells you a coworker struck a child in your center. The teacher witnessed it but is unsure of the date. The camera system will soon erase older footage. Which actions should you take? Select ALL that apply.",
       "choices": [
         "Preserve unaltered footage, records and factual accounts before routine deletion can occur.",
         "Conduct repeated detailed interviews with the child to resolve discrepancies before agencies become involved.",
-        "Address independent mandated-reporting duties and assess any separate licensing notice.",
-        "Keep the child with a safe adult while you decide whether the employee must be removed from child contact.",
+        "Call county child welfare or local police now. Notify child care licensing separately.",
+        "Have a qualified caregiver cover the group while the accused employee stays away from children.",
         "Ask the reporting employee to sign a witness statement before contacting child-protection authorities."
       ],
       "answer": "A|C|D",
@@ -573,11 +573,11 @@
         "D"
       ],
       "multi": true,
-      "rationale": "Reasonable suspicion triggers reporting duties without proof. The director preserves evidence and safeguards children; the designated authorities investigate. Reporting to a director does not replace a mandated report.",
+      "rationale": "The teacher’s eyewitness account supports an immediate abuse report and a separate center licensing notice. Preserve the footage while it is available, keep the children with qualified staff, and leave investigative interviews to the agency.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "Original records and contemporaneous facts protect the child and the fairness of the inquiry."
+          "text": "Save the original footage while it is available. Keep witness accounts separate and identify who saw what."
         },
         "B": {
           "type": "review",
@@ -585,11 +585,11 @@
         },
         "C": {
           "type": "preferred",
-          "text": "Reporting pathways are distinct; neither one automatically satisfies the other."
+          "text": "The eyewitness account supports reasonable suspicion. Make the initial phone report promptly and send the written follow-up within 36 hours of receiving the information. The center also owes licensing its own notice."
         },
         "D": {
           "type": "preferred",
-          "text": "Risk management comes before a final conclusion about the allegation."
+          "text": "Qualified coverage lets you protect the children during review. The precaution keeps the allegation open for investigation."
         },
         "E": {
           "type": "review",
@@ -610,7 +610,7 @@
       "objective": 1,
       "scenario": "A four-year-old whose family is unhoused arrives repeatedly with severely soiled clothing. Today staff observe dried feces on the child’s skin and receive credible information about an immediate street-safety threat. The parent has declined one shelter option. What is the director’s reporting response?",
       "choices": [
-        "Protect the child and make the mandated report, including required written follow-up.",
+        "Call county child welfare now about the immediate danger. Complete the written follow-up.",
         "Call the child-protection hotline for informal advice and file the SCAR only if the worker confirms neglect is proven.",
         "Coordinate hygiene supplies and housing outreach first, then report if the child arrives in unsafe conditions again.",
         "Send Community Care Licensing an unusual-incident report and let licensing determine whether a SCAR is necessary.",
@@ -703,20 +703,20 @@
       "id": "C2Q04",
       "chapter": 2,
       "objective": 2,
-      "scenario": "A staff member reports that another employee slapped a child, but you did not see it and the accused employee denies it. There is no video.",
+      "scenario": "A caregiver tells you they saw another employee slap a child. The employee denies it. There is no video. What do you do now?",
       "choices": [
-        "Protect the child, report reasonable suspicion and preserve the original evidence.",
+        "Remove the employee from child contact, call county child welfare now and preserve the original notes.",
         "Temporarily reassign the accused employee and ask the family whether they want a formal investigation.",
         "Document the complaint and request a same-day licensing consultation before alerting child-protection authorities.",
         "Place the accused employee on paid leave only if the parent requests an external investigation.",
         "Separately interview the accuser and accused, then file only if their accounts reveal corroboration."
       ],
       "answer": "A",
-      "rationale": "An eyewitness account of a child being slapped can meet the reasonable-suspicion standard even without video or injury. Protect the child, restrict the accused employee’s child contact during an appropriate review, make mandatory reports, preserve records, and avoid announcing guilt. Administrative leave may be a sensible precaution, subject to employer policy and law; it is not itself an automatic statutory finding or penalty.",
+      "rationale": "The eyewitness account supports a report without video or visible injury. Limit child contact during review, preserve the original records and notify child care licensing separately. The investigation determines what happened.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "An eyewitness account of a child being slapped can meet the reasonable-suspicion standard even without video or injury. Protect the child, restrict the accused employee’s child contact during an appropriate review, make mandatory reports, preserve records, and avoid announcing guilt. Administrative leave may be a sensible precaution, subject to employer policy and law; it is not itself an automatic statutory finding or penalty."
+          "text": "The eyewitness account supports reasonable suspicion. Keep children with a qualified adult while the agency investigates, and make the separate licensing notification."
         },
         "B": {
           "type": "review",
@@ -746,7 +746,7 @@
       "id": "C2Q05",
       "chapter": 2,
       "objective": 3,
-      "scenario": "A mother says, “I don’t trust men with young children. I refuse to leave my daughters with that male caregiver.” Your employee has no adverse history and meets all qualifications.",
+      "scenario": "A mother says, “I don’t trust men with young children. I refuse to leave my daughters with that male caregiver.” Your employee has no adverse history and meets all qualifications. How do you respond to the parent?",
       "choices": [
         "Arrange an additional classroom observation and report back on supervision procedures without discussing the employee.",
         "Ask privately what she has seen. Keep the qualified caregiver assigned while you examine any specific concern.",
@@ -845,9 +845,9 @@
       "scenario": "A child says, without prompting, that a household adult hurt them. The teacher begins asking for the exact details and wants to interview the child's sibling too. What should you direct the teacher to do?",
       "choices": [
         "Notify the director and ask the child to repeat the story once in front of a second staff witness.",
-        "Write down the child’s words and consult an agency hotline before discussing the matter with the accused adult.",
+        "Write down the child’s words and call the accused adult before contacting county child welfare.",
         "Reassure the child and arrange counseling resources, then report after the supervisor has collected a full chronology.",
-        "Stop investigative questions, protect the child, record the exact disclosure and follow reporting rules.",
+        "Stop the questioning, call county child welfare now and record the child’s own words.",
         "Ask one neutral clarifying question about immediate safety, then arrange a parent conference before making a report."
       ],
       "answer": "D",
@@ -859,7 +859,7 @@
         },
         "B": {
           "type": "review",
-          "text": "Document the child’s words and report reasonable suspicion. Do not confront or alert the accused adult; that could increase risk to the child."
+          "text": "Contacting the accused adult first delays the report and could expose the child to pressure."
         },
         "C": {
           "type": "review",
@@ -867,7 +867,7 @@
         },
         "D": {
           "type": "preferred",
-          "text": "Protect the child, document spontaneous statements, and follow reporting duties without becoming an investigator."
+          "text": "End the interview and cancel the proposed sibling interview. Stay with the child, report the disclosure promptly and preserve what the child volunteered."
         },
         "E": {
           "type": "review",
@@ -930,11 +930,11 @@
       "id": "C2Q09",
       "chapter": 2,
       "objective": 2,
-      "scenario": "A person who says they are the child's other parent arrives demanding pickup. The enrolled guardian has not listed that person as authorized, and the visitor threatens to call police. Which response is strongest?",
+      "scenario": "A visitor at the secured entrance says they are the child’s other parent and demands pickup. They are absent from the pickup list and threaten to call police. A teacher is supervising the child inside. What do you do?",
       "choices": [
-        "Verify legal release authority and identity while keeping the child supervised.",
+        "Keep the visitor at the entrance while you verify their ID and legal pickup authority.",
         "Call the listed guardian first and release the child if the visitor provides a matching identification card.",
-        "Invite the visitor into the office while staff verify the file and arrange for a second adult to observe.",
+        "Invite the visitor into the classroom hallway while another employee checks the file.",
         "Ask the visitor to obtain a court document electronically and let them wait with the child meanwhile.",
         "Rely on the latest verbal instructions from the enrolling parent unless the visitor brings a police officer."
       ],
@@ -943,7 +943,7 @@
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "Verify legal pickup authority and preserve safety while responding calmly to escalation."
+          "text": "The child stays with the teacher. Verify who the visitor is and check any relevant custody order or authorization before release. A missing name alone does not settle a parent’s legal rights."
         },
         "B": {
           "type": "review",
@@ -951,7 +951,7 @@
         },
         "C": {
           "type": "review",
-          "text": "Do not admit a demanding, unverified pickup adult into child-accessible space simply to check records. Verify authority behind the secured boundary and summon help if the behavior escalates."
+          "text": "The visitor would enter a child-accessible area before staff verify their identity and authority."
         },
         "D": {
           "type": "review",
@@ -1068,16 +1068,16 @@
       "id": "C2Q12",
       "chapter": 2,
       "objective": 3,
-      "scenario": "A child-safety event may require a mandated report and an unusual incident report. The director thinks filing one report should resolve both duties and prevent a citation. What is correct?",
+      "scenario": "An eyewitness reports that a caregiver struck a child at your center. A colleague says a call to county child welfare covers licensing too. Which reports do you make?",
       "choices": [
         "Make the mandated report promptly and wait for child-protection staff to instruct you on any licensing notice.",
         "File an LIC 624 to demonstrate transparency, then treat the original staffing or safety lapse as automatically excused.",
         "Record the event in the child’s file and notify the parent, then report externally only if an injury is confirmed.",
-        "Check both reporting pathways independently, notify licensing promptly if required, and preserve each record.",
+        "Call county child welfare or local police now and notify child care licensing separately.",
         "Request a written waiver from the family while completing the internal incident form for the director’s records."
       ],
       "answer": "D",
-      "rationale": "Reporting to child protection does not automatically satisfy a center licensee’s separate incident-reporting obligations.",
+      "rationale": "Suspected abuse triggers both duties here. Document when and how each agency was notified and complete each written follow-up on its own timetable.",
       "feedback": {
         "A": {
           "type": "review",
@@ -1093,7 +1093,7 @@
         },
         "D": {
           "type": "preferred",
-          "text": "Reporting to child protection does not automatically satisfy a center licensee’s separate incident-reporting obligations."
+          "text": "The mandated reporter calls an authorized agency and sends its written follow-up within 36 hours of receiving the information. The center separately notifies licensing by its next working day and submits its written report within seven days."
         },
         "E": {
           "type": "review",
@@ -1158,12 +1158,12 @@
       "id": "C3Q02",
       "chapter": 3,
       "objective": 1,
-      "scenario": "In a California preschool child care center, one fully qualified teacher is visually supervising 12 preschool children. A thirteenth child arrives; there is no aide or second teacher. The program is not operating under an applicable exception.",
+      "scenario": "One qualified teacher is supervising 12 children in a California preschool room. A thirteenth child arrives. No aide or second teacher is available for this group, and no ratio exception applies. What do you do?",
       "choices": [
-        "Hold the thirteenth child’s admission until a qualified staffing arrangement meets the applicable ratio.",
+        "Have the family keep the child with them until qualified coverage is in place.",
         "Offer a brief parent-supervised play period on site before enrolling the child after the next pickup.",
-        "Ask a cleared aide to help the teacher immediately, then admit the child after verifying the aide rules.",
-        "Place the child with a nearby qualified teacher in an approved room once that room’s capacity is checked.",
+        "Count a cleared office employee as the aide before checking their eligibility for that role.",
+        "Ask a neighboring room to take the child after checking its floor space alone.",
         "Begin intake while contacting the on-call teacher and complete the roster once the teacher reaches the center."
       ],
       "answer": "A",
@@ -1179,11 +1179,11 @@
         },
         "C": {
           "type": "review",
-          "text": "The aide’s status may help in certain permitted configurations, but verification must precede admission."
+          "text": "A background clearance by itself does not establish eligibility for a preschool aide assignment."
         },
         "D": {
           "type": "acceptable",
-          "text": "This may be a valid alternative only if all room, ratio and license conditions are satisfied."
+          "text": "Floor space is one condition. Verify licensed capacity and qualified supervision for the receiving group before a transfer."
         },
         "E": {
           "type": "review",
@@ -1192,7 +1192,7 @@
       },
       "family": "c3-o1",
       "acceptable": {
-        "D": "This may be a valid alternative only if all room, ratio and license conditions are satisfied."
+        "D": "Floor space is one condition. Verify licensed capacity and qualified supervision for the receiving group before a transfer."
       },
       "refs": [
         "ratio",
@@ -1251,7 +1251,7 @@
       "choices": [
         "Continue normal operations with bottled drinking water and postpone bathroom use.",
         "Move children to a playground while waiting for the utility to call back.",
-        "Stop using the affected rooms. Arrange supervised pickup unless an approved site with working sanitation can take the group.",
+        "Close the affected rooms. Arrange supervised pickup or relocation to an approved site with sanitation.",
         "Keep care operating with hand sanitizer and packaged snacks until families arrive at regular pickup.",
         "Keep only the older children because they can wait longer to use the restroom."
       ],
@@ -1475,9 +1475,9 @@
       "objective": 2,
       "scenario": "An individual arrives unexpectedly saying they are a Community Care Licensing analyst. Staff are unsure whether the badge is authentic. What is the strongest response?",
       "choices": [
-        "Ask the visitor to wait with an administrator while the licensing office verifies their name and assignment.",
+        "Call the regional licensing office at its published number to confirm the visitor’s identity.",
         "Permit the visitor to inspect common areas while withholding classrooms until the director returns.",
-        "Check official credentials promptly, confirm through the regional office if necessary, and allow lawful access.",
+        "Examine the analyst’s official photo credentials and admit them once you confirm their identity.",
         "Request an emailed inspection notice and a formal appointment before providing children’s records.",
         "Ask the visitor to show a government ID, then let them inspect rooms without recording their arrival or purpose."
       ],
@@ -1485,8 +1485,8 @@
       "rationale": "An LPA visit can be unannounced; verify credentials and facilitate authorized inspection without sacrificing child safety.",
       "feedback": {
         "A": {
-          "type": "acceptable",
-          "text": "A quick verification is appropriate if conducted without obstructing legitimate unannounced access."
+          "type": "preferred",
+          "text": "With a questionable badge, immediate confirmation through the regional office protects children and lets a verified analyst enter promptly."
         },
         "B": {
           "type": "review",
@@ -1494,7 +1494,7 @@
         },
         "C": {
           "type": "preferred",
-          "text": "An LPA visit can be unannounced; verify credentials and facilitate authorized inspection without sacrificing child safety."
+          "text": "Check the official credentials promptly. If doubt remains, contact the regional licensing office. A verified analyst can inspect without an appointment."
         },
         "D": {
           "type": "review",
@@ -1506,12 +1506,13 @@
         }
       },
       "family": "c3-o2",
-      "acceptable": {
-        "A": "A quick verification is appropriate if conducted without obstructing legitimate unannounced access."
-      },
+      "acceptable": {},
       "refs": [
         "secure2026",
         "inspect101200"
+      ],
+      "alsoPreferred": [
+        "A"
       ]
     },
     {
@@ -1792,20 +1793,20 @@
       "id": "C4Q04",
       "chapter": 4,
       "objective": 2,
-      "scenario": "A newly hired caregiver wants to give a medication based on the parent’s text message, but the signed orders and staff authorization are incomplete.",
+      "scenario": "A child due for a routine prescription tells you they feel ill. The dose in the parent’s text differs from the prescription label, and the new caregiver has no authorization to give it. What do you do?",
       "choices": [
-        "Contact the parent and prescribing clinician to obtain the missing requirements before any routine administration.",
+        "Hold the dose and contact the parent and prescriber to clarify the instructions.",
         "Call licensing before providing the medication and record the analyst’s verbal advice as sufficient authority.",
         "Use the parent’s text as interim consent because it documents the family’s intent and contains a dosage.",
         "Have the experienced lead caregiver supervise the new employee while the medication is administered.",
-        "Hold unauthorized medication and verify orders, staff eligibility and urgent needs."
+        "Hold the dose, assess symptoms and resolve the conflicting instructions before an authorized caregiver gives it."
       ],
       "answer": "E",
       "rationale": "A director verifies authority and safe procedure without improvising medical care.",
       "feedback": {
         "A": {
           "type": "acceptable",
-          "text": "This may be appropriate, but the director also must manage safe interim storage and urgent health concerns."
+          "text": "Clarifying the instructions prevents a dosing error. Check the child now and get urgent help if their symptoms warrant it."
         },
         "B": {
           "type": "review",
@@ -1813,7 +1814,7 @@
         },
         "C": {
           "type": "review",
-          "text": "A text is not necessarily the required authorization or medication instruction under program rules."
+          "text": "The text gives a different dose from the label. Resolve that conflict and obtain the required written instructions before giving routine medication."
         },
         "D": {
           "type": "review",
@@ -1821,12 +1822,12 @@
         },
         "E": {
           "type": "preferred",
-          "text": "A director verifies authority and safe procedure without improvising medical care."
+          "text": "Assess the child promptly and get emergency help for serious symptoms. Give a routine dose only when the written parental instructions agree with the prescription label and an authorized caregiver can administer it."
         }
       },
       "family": "c4-o2",
       "acceptable": {
-        "A": "This may be appropriate, but the director also must manage safe interim storage and urgent health concerns."
+        "A": "Clarifying the instructions prevents a dosing error. Check the child now and get urgent help if their symptoms warrant it."
       },
       "refs": [
         "health",
@@ -1932,9 +1933,9 @@
       "choices": [
         "Apply the center’s late fee immediately and tell the family the child must leave before the last employee clocks out.",
         "Call law enforcement at the scheduled closing time while the classroom staff leave the child in the office.",
-        "Maintain qualified supervision, contact approved adults, document attempts and escalate a genuine safety concern.",
+        "Stay with the child and call the approved pickup contacts in the center’s closing plan.",
         "Authorize a familiar teacher to drive the child home after leaving a voicemail for the parent.",
-        "Ask a previously authorized contact to collect the child and complete ordinary sign-out once identity is confirmed."
+        "Arrange pickup with a listed alternate and check their ID when they arrive."
       ],
       "answer": "C",
       "rationale": "An uncollected child needs safe supervision, verified contacts, documentation and a defined escalation route, even after normal closing.",
@@ -1949,24 +1950,25 @@
         },
         "C": {
           "type": "preferred",
-          "text": "An uncollected child needs safe supervision, verified contacts, documentation and a defined escalation route, even after normal closing."
+          "text": "Qualified supervision continues while you try the listed contacts. Record your attempts and follow the late-pickup procedure if nobody can come."
         },
         "D": {
           "type": "review",
           "text": "Familiarity does not establish approved transport, release or consent."
         },
         "E": {
-          "type": "acceptable",
-          "text": "This may solve the pickup problem, provided authorization and supervision remain intact."
+          "type": "preferred",
+          "text": "A currently authorized alternate can collect the child. Keep supervising until you verify the adult and complete sign-out."
         }
       },
       "family": "c4-o1",
-      "acceptable": {
-        "E": "This may solve the pickup problem, provided authorization and supervision remain intact."
-      },
+      "acceptable": {},
       "refs": [
         "signout",
         "supervision"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -2064,11 +2066,11 @@
       "id": "C4Q10",
       "chapter": 4,
       "objective": 2,
-      "scenario": "The fire alarm sounds during a drill. A preschool child with mobility needs is in a room whose exit is temporarily obstructed by stored furniture. What should the director prioritize?",
+      "scenario": "The fire alarm sounds during a drill. Stored furniture blocks the usual exit for a preschooler who uses a mobility aid. The alternate exit in the child’s plan is clear. What do you do first?",
       "choices": [
-        "Use an accessible safe route and assigned assistance, then correct the obstruction and rehearse the plan.",
+        "Start the evacuation along the accessible route with the child’s assigned helper.",
         "Move children into the hallway to avoid the blocked doorway and finish the drill from that location.",
-        "Have the assigned adult assist the child through the alternative exit while the supervisor checks group accountability.",
+        "Send the assigned adult with the child through the alternate exit and check the group count.",
         "Pause the drill until facilities clears the main exit, leaving everyone assembled in the classroom.",
         "Carry the child immediately using any available adult, even though staff have not reviewed transfer safety."
       ],
@@ -2077,15 +2079,15 @@
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "An emergency plan must account for individual access needs, clear exits, assigned roles, and lessons from drills."
+          "text": "The child and the group can evacuate immediately using the planned accessible route. Clear the obstruction and review the drill afterward."
         },
         "B": {
           "type": "review",
           "text": "A hallway may not be a safe final evacuation route and does not resolve the accessibility failure."
         },
         "C": {
-          "type": "acceptable",
-          "text": "This can be appropriate if the alternative is verified safe and the obstruction is also corrected afterward."
+          "type": "preferred",
+          "text": "The child receives the planned assistance while the supervisor accounts for the group. The obstruction can be corrected once everyone is safe."
         },
         "D": {
           "type": "review",
@@ -2097,12 +2099,13 @@
         }
       },
       "family": "c4-o2",
-      "acceptable": {
-        "C": "This can be appropriate if the alternative is verified safe and the obstruction is also corrected afterward."
-      },
+      "acceptable": {},
       "refs": [
         "disaster",
         "ada"
+      ],
+      "alsoPreferred": [
+        "C"
       ]
     },
     {
@@ -2163,12 +2166,12 @@
       "choices": [
         "Call the family to describe that the child was located safely, then file only if the parent requests a formal report.",
         "Ask the group leader to write a statement and report after the director confirms whether any injury occurred.",
-        "Confirm safety, notify required parties and promptly file the applicable incident report, then correct the system.",
+        "Check the child for injury, tell the family and report the missing-child incident to licensing.",
         "Complete an internal near-miss review and tell the family at pickup; reserve licensing reports for injuries.",
         "Record the temporary absence in the field-trip log and ask staff to repeat headcounts at the next outing."
       ],
       "answer": "C",
-      "rationale": "Treat a missing-child near miss as a serious systems-learning opportunity, with appropriate safety and reporting review.",
+      "rationale": "A child went missing from supervision on the field trip. Finding the child unharmed still leaves the center responsible for notifying the family and licensing and correcting the missed headcount.",
       "feedback": {
         "A": {
           "type": "review",
@@ -2180,7 +2183,7 @@
         },
         "C": {
           "type": "preferred",
-          "text": "Treat a missing-child near miss as a serious systems-learning opportunity, with appropriate safety and reporting review."
+          "text": "The absence threatened the child’s safety even though the child was found unharmed. Notify licensing by its next working day, complete the written report within seven days, and review the failed headcount."
         },
         "D": {
           "type": "review",
@@ -2204,7 +2207,7 @@
       "id": "C5Q01",
       "chapter": 5,
       "objective": 1,
-      "scenario": "An employee has been late six times in a month. Each late arrival forces another teacher to stay and sometimes puts staffing close to a violation.",
+      "scenario": "An employee has been late six times in a month. Each late arrival forces another teacher to stay and sometimes puts staffing close to a violation. How do you address the next opening shift?",
       "choices": [
         "Ask the employee’s coworkers to document each late arrival and decide whether formal action is deserved.",
         "Reduce the employee’s opening duties for a month while you observe whether the pattern improves voluntarily.",
@@ -2295,57 +2298,57 @@
       "id": "C5Q03",
       "chapter": 5,
       "objective": 2,
-      "scenario": "A child with a documented severe food allergy attends a half-day public school program. The school rejects the allergist’s emergency plan and sends the child back to your center without a reliable medication handoff. What should the director do?",
+      "scenario": "A child with a severe food allergy returns to your center from school without their prescribed epinephrine injector. The child has no symptoms. The school disputed the allergist’s plan, and the family is available by phone. What do you do first?",
       "choices": [
-        "Accept the child without confirming medication because the school remains responsible.",
-        "Ask the family to keep the child home indefinitely until the agencies agree.",
-        "Protect immediate care and coordinate a lawful medication handoff across settings.",
-        "Ask the preschool teacher to rewrite the allergist’s orders so the school will accept them.",
-        "Stop documenting school communications to avoid becoming involved in the dispute."
+        "Flag the missing injector for the next transfer and continue today’s routine.",
+        "Schedule a school meeting before calling the family about today’s missing injector.",
+        "Keep the child supervised and call the family now to get the prescribed injector on site.",
+        "Ask a teacher to adapt the allergist’s orders to the supplies on hand.",
+        "Request another copy of the plan and wait for the school to arrange the medication."
       ],
       "answer": "C",
-      "rationale": "The child needs a reliable, individualized emergency plan and authorized medication procedures across settings; the director must not improvise medical orders.",
+      "rationale": "Restore access to the prescribed injector now and follow the child’s emergency plan if symptoms develop. Before the next transfer, agree on who will send and receive the medication and written plan.",
       "feedback": {
         "A": {
           "type": "review",
-          "text": "Sending the child into care without verified emergency medicine or an actionable plan creates a foreseeable anaphylaxis response gap."
+          "text": "A reminder may improve the next transfer. It leaves the child without their prescribed emergency medication today."
         },
         "B": {
           "type": "review",
-          "text": "Indefinite exclusion shifts responsibility to the family without first attempting individualized coordination and appropriate accommodations."
+          "text": "A meeting can resolve the handoff for future days. The family is available now to help obtain the prescribed injector."
         },
         "C": {
           "type": "preferred",
-          "text": "The child needs a reliable, individualized emergency plan and authorized medication procedures across settings; the director must not improvise medical orders."
+          "text": "The missing injector needs attention immediately. Ask the family to bring it or arrange prompt delivery. Follow the child’s emergency plan if symptoms develop, then agree with the family and school on who transfers the injector."
         },
         "D": {
           "type": "review",
-          "text": "A teacher must not alter an allergist’s medical orders. Seek authorized clarification from the clinician and receiving program."
+          "text": "A teacher cannot rewrite the allergist’s orders to work around the missing injector."
         },
         "E": {
           "type": "review",
-          "text": "Stopping documentation destroys the shared factual timeline needed to fix a failed emergency-medication handoff."
+          "text": "The written plan helps staff respond, but it cannot supply the missing injector. The family can be contacted immediately."
         }
       },
       "family": "c5-o2",
       "acceptable": {},
       "refs": [
-        "ada",
-        "supervision",
-        "daffron"
+        "health",
+        "aap",
+        "ada"
       ]
     },
     {
       "id": "C5Q04",
       "chapter": 5,
       "objective": 2,
-      "scenario": "A preschool child who uses AAC and needs additional supervision is repeatedly excluded from field trips because staff “do not have time for that.”",
+      "scenario": "A preschool child who uses AAC and needs additional supervision is repeatedly excluded from field trips because staff “do not have time for that.” What should you arrange for the next trip?",
       "choices": [
         "Shorten the child’s outing to one stop and require the family to approve the modified schedule.",
-        "Plan the trip with the child’s AAC available and a named adult for the transitions that require extra supervision.",
+        "Bring the child’s AAC device and assign a trained adult to help at each transition.",
         "Request a volunteer aide from the family to accompany the child as a condition of joining this trip.",
         "Offer the child an alternative activity on campus while other children attend the outing.",
-        "Assign a trained caregiver and rehearse transitions with the child, then confirm full-group safety procedures."
+        "Rehearse the trip with a trained caregiver while the team works out AAC access."
       ],
       "answer": "B",
       "rationale": "Directors should solve real safety and resource constraints without treating disability as automatic disqualification.",
@@ -2368,12 +2371,12 @@
         },
         "E": {
           "type": "acceptable",
-          "text": "Preparation is valuable, but the director must also verify the broader access and accommodation decision."
+          "text": "Rehearsal prepares the caregiver. The child also needs access to their communication device throughout the trip."
         }
       },
       "family": "c5-o2",
       "acceptable": {
-        "E": "Preparation is valuable, but the director must also verify the broader access and accommodation decision."
+        "E": "Rehearsal prepares the caregiver. The child also needs access to their communication device throughout the trip."
       },
       "refs": [
         "ada2026",
@@ -2384,7 +2387,7 @@
       "id": "C5Q05",
       "chapter": 5,
       "objective": 3,
-      "scenario": "A surprise inspection identifies the same food-storage and emergency-handoff deficiencies that were supposedly fixed by last month’s staff memo.",
+      "scenario": "A surprise inspection identifies the same food-storage and emergency-handoff deficiencies that were supposedly fixed by last month’s staff memo. How will you verify that the fixes work this time?",
       "choices": [
         "Repeat the staff memo with examples from the inspection and require a signed acknowledgement from each classroom.",
         "Ask the licensing analyst for an extension while staff complete a revised online refresher.",
@@ -2565,8 +2568,8 @@
       "scenario": "An autistic child becomes distressed and strikes a caregiver. Staff propose isolating the child behind a closed door and withholding the AAC device until calm. A parent says to do whatever works. What should the director decide?",
       "choices": [
         "Remove the AAC tablet during aggression to protect it, then return it once the child communicates calmly.",
-        "Reject punitive isolation and AAC removal; protect everyone and revise supports using the child’s plan.",
-        "Offer a supervised calming space, reduce sensory demands and coordinate a functional support review with the family.",
+        "Keep the AAC device within reach and offer a supervised, voluntary break under the child’s plan.",
+        "Offer a supervised break and defer the decision about AAC access until after the transition.",
         "Use a quiet room with a staff member guarding the doorway until the child complies with instructions.",
         "Ask the parent to sign consent for time-out behind a closed door before staff begin using the new procedure."
       ],
@@ -2579,11 +2582,11 @@
         },
         "B": {
           "type": "preferred",
-          "text": "Removing a child’s AAC device to control behavior or isolating the child punitively can undermine communication, dignity, and personal rights. The supervisor should ensure immediate safety, provide appropriate regulation supports, and review an individualized plan with qualified staff and the family. Parental agreement alone does not authorize an unsafe or prohibited restraint or isolation practice."
+          "text": "The child keeps a way to communicate. Staff can move people out of reach and offer a voluntary, supervised break consistent with the plan."
         },
         "C": {
           "type": "acceptable",
-          "text": "This can be appropriate, but the director must explicitly reject punitive restrictions and ensure whole-group safety."
+          "text": "A supervised break can help. Staff also need to know immediately that the child keeps access to their communication device."
         },
         "D": {
           "type": "review",
@@ -2596,7 +2599,7 @@
       },
       "family": "c5-o2",
       "acceptable": {
-        "C": "A supportive calming space and functional review are constructive, but the director must also expressly reject locking the child in or withholding AAC."
+        "C": "A supervised break can help. Staff also need to know immediately that the child keeps access to their communication device."
       },
       "refs": [
         "ada2026",
@@ -2799,13 +2802,13 @@
       "scenario": "During a lawful classroom inspection, a parent records and questions another family’s four-year-old about a neighborhood dispute. The parent refuses to stop, citing inspection rights. What should the director do?",
       "choices": [
         "Tell all parents that inspections are suspended until a new visitor policy is approved.",
-        "Interrupt the questioning and bring the child back to the group. The parent can continue observing.",
+        "Stand between the camera and child. Accompany the parent to observe from across the room.",
         "Have the classroom teacher take the parent to the office while the other children remain in free play.",
         "Allow the parent to finish because inspection rights include questioning anyone present.",
-        "Separate the child from the visitor and move the conversation to reception, then follow up on the privacy incident."
+        "Take the child out of camera range and move the discussion to reception."
       ],
       "answer": "B",
-      "rationale": "The statutory right to inspect is not a general license to interrogate other children or interfere with their care. Apply conduct-based safety limits while preserving lawful inspection rights.",
+      "rationale": "Stop the intrusion and protect the child. The director can address conduct that disrupts care while preserving an identified parent’s lawful right to inspect.",
       "feedback": {
         "A": {
           "type": "review",
@@ -2813,7 +2816,7 @@
         },
         "B": {
           "type": "preferred",
-          "text": "The statutory right to inspect is not a general license to interrogate other children or interfere with their care. Apply conduct-based safety limits while preserving lawful inspection rights."
+          "text": "Standing between them interrupts the filming and questioning. The parent can still observe while you keep the child out of camera range. If the parent follows the child, keep them apart and apply the center’s safety procedures."
         },
         "C": {
           "type": "review",
@@ -2824,18 +2827,19 @@
           "text": "Inspection rights do not authorize interrogating or recording an unrelated child about a private dispute."
         },
         "E": {
-          "type": "acceptable",
-          "text": "Separating the child and redirecting the visitor is protective; follow-up should also address documentation, the affected family, and any continuing risk."
+          "type": "preferred",
+          "text": "You stop the intrusion and can address the conduct privately. Offer a way to inspect safely while protecting other children’s routines and privacy."
         }
       },
       "family": "c2-o2",
-      "acceptable": {
-        "E": "Separating the child and redirecting the visitor is protective; follow-up should also address documentation, the affected family, and any continuing risk."
-      },
+      "acceptable": {},
       "refs": [
         "parentinspect",
         "personalrights",
         "supervision"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -2888,13 +2892,13 @@
       "id": "C3Q14",
       "chapter": 3,
       "objective": 2,
-      "scenario": "Four parents arrive together asking to inspect two preschool classrooms. Each classroom is at its minimum staffing ratio, and teachers cannot leave supervision. What is the best response?",
+      "scenario": "Four parents show ID and establish their right to inspect two preschool rooms. Both rooms are at minimum staffing, and neither teacher can leave. How can you arrange the visits now?",
       "choices": [
         "Have the classroom teachers escort the parents while children work independently.",
-        "Check who has inspection rights and bring the parents to observe. Keep both teachers with their classrooms.",
+        "Greet the parents yourself and show them to the rooms while both teachers supervise.",
         "Postpone all visits until the afternoon because several requests arrived together.",
         "Require a separate background-cleared escort for each parent as a condition of entry.",
-        "Coordinate quiet observations in small groups while the director remains available and staff continue supervision."
+        "Arrange small groups at each doorway so parents can observe while teachers stay with children."
       ],
       "answer": "B",
       "rationale": "Staff must maintain actual supervision and required ratios. A facility may organize access to avoid disruption, but should not impose an unreasonable delay or blanket restriction on lawful inspection. The law does not categorically require an escort for every inspection.",
@@ -2905,7 +2909,7 @@
         },
         "B": {
           "type": "preferred",
-          "text": "Staff must maintain actual supervision and required ratios. A facility may organize access to avoid disruption, but should not impose an unreasonable delay or blanket restriction on lawful inspection. The law does not categorically require an escort for every inspection."
+          "text": "You can help the parents enter promptly while teachers continue supervising their classrooms."
         },
         "C": {
           "type": "review",
@@ -2916,18 +2920,19 @@
           "text": "California law does not categorically require a separate background-cleared escort for every parent exercising inspection rights."
         },
         "E": {
-          "type": "acceptable",
-          "text": "Small-group observations can protect classroom routines, provided this does not become an arbitrary delay or denial of inspection rights."
+          "type": "preferred",
+          "text": "Small groups can observe promptly without pulling either teacher away or making an appointment a condition of entry."
         }
       },
       "family": "c3-o2",
-      "acceptable": {
-        "E": "Small-group observations can protect classroom routines, provided this does not become an arbitrary delay or denial of inspection rights."
-      },
+      "acceptable": {},
       "refs": [
         "parentinspect",
         "ratio",
         "supervision"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -3075,11 +3080,11 @@
       "objective": 2,
       "scenario": "Nine infants are awake with two qualified infant teachers. A third qualified infant teacher is on site and available now. A cleared preschool aide also offers to cover a break, but no one has checked eligibility for that assignment. What should happen now?",
       "choices": [
-        "Bring the third infant teacher into the room now. Verify any further relief before a teacher goes on break.",
+        "Bring the third infant teacher in now and verify further relief before any break.",
         "Allow the aide to substitute because two adults are present, regardless of infant qualifications.",
         "Allow one teacher to supervise nine infants for a short break if most are in cribs.",
         "Ask the toddler teacher to observe through an open half-door while supervising toddlers.",
-        "Delay the break, bring the available infant teacher into the room immediately, then check the aide’s eligibility."
+        "Delay the break, bring the available infant teacher in, then verify the aide’s eligibility."
       ],
       "answer": "A",
       "rationale": "Under 22 CCR § 101416.5(b), nine awake infants require staffing that meets the 1:4 ratio, with at least three countable staff in an allowable configuration. Two infant teachers are already insufficient. First secure compliant supervision; then verify qualifications and the conditions for aide substitution before any break.",
@@ -3215,7 +3220,7 @@
       "choices": [
         "Ask the caregiver to make the account private and crop the photo later.",
         "Require removal, document the incident, and coach staff on consent checks.",
-        "Remove the post, preserve evidence, notify the family and fix the posting process before further publication.",
+        "Have the post removed, save a record, notify the family and review consent.",
         "File a child-abuse report solely because the photograph was posted without consent.",
         "Remove the post quietly and avoid contacting the family unless they discover it."
       ],
@@ -3249,7 +3254,7 @@
       },
       "refs": [
         "personalrights",
-        "rights101223"
+        "pickuprecords"
       ]
     },
     {
@@ -3259,7 +3264,7 @@
       "scenario": "A supervisor proposes limiting parent classroom inspections to Tuesdays from 10–11 a.m. with 24 hours’ notice. What should the director do?",
       "choices": [
         "Adopt the rule if all parents sign the updated enrollment agreement.",
-        "Keep inspections available without appointments. Have the director greet visitors so teachers can stay with their groups.",
+        "Allow unannounced inspections and greet parents yourself so teachers stay with their groups.",
         "Change the rule to a short daily window just before closing.",
         "Reject the time limit and allow inspections, while developing a safety and privacy procedure later.",
         "Ask licensing for a waiver permitting a one-hour weekly inspection window."
@@ -3306,8 +3311,8 @@
         "Keep the report as written because the teacher saw the exchange firsthand.",
         "Ask both families to meet together before reviewing the actual incident.",
         "Require identical disciplinary outcomes without considering each child's actions.",
-        "Review what each child did, correct the unsupported label and coach staff on when to write a report.",
-        "Ask the teacher what each child did. Record both children’s actions in observable terms."
+        "Correct the unsupported label and coach staff on when to report either child’s actions.",
+        "Ask the teacher what each child did and record both children’s actions."
       ],
       "answer": "E",
       "rationale": "The director needs verified observations and a consistent standard. Correcting one label alone is not enough: review both children's actions, document fairly, and address the process that produced unequal treatment.",
@@ -3350,7 +3355,7 @@
       "objective": 1,
       "scenario": "A caregiver describes a White child who cries at transitions as 'sensitive' and a Latino child who cries at transitions as 'manipulative.' No objective difference appears in the written observations. What is the best first supervisory response?",
       "choices": [
-        "Ask what each child did at the transition. Compare the observations before either label enters the record.",
+        "Ask what each child did and compare observations before describing either child.",
         "Replace both terms with the same neutral word and close the review.",
         "Tell staff not to mention either child's race in any discussion.",
         "Notify both families that staff used inaccurate labels before gathering context.",
@@ -3531,10 +3536,10 @@
       "scenario": "A teacher writes 'violent and defiant' in a daily report. The underlying log says only that a child dropped blocks after being told to move. Which report belongs in the child's file?",
       "choices": [
         "“When the teacher asked the child to move, the child dropped the blocks.”",
-        "Retain the original label because the caregiver knows the child well.",
-        "Ask parents whether they consider the child defiant and use their answer.",
-        "Delete the incident entirely because no one was physically injured.",
-        "Describe the child as 'having a difficult day' without noting the blocks."
+        "“The child became defiant when the teacher asked them to move.”",
+        "“The child dropped the blocks because they wanted to avoid moving.”",
+        "“The child threw the blocks toward the teacher after being asked to move.”",
+        "“The child had a difficult time with the classroom transition today.”"
       ],
       "answer": "A",
       "rationale": "Those are the two events the log supports. If someone saw what the teacher did next, record that observation separately. The words “violent” and “defiant” add a judgment the log cannot support.",
@@ -3545,19 +3550,19 @@
         },
         "B": {
           "type": "review",
-          "text": "Familiarity with a child does not validate a subjective or stigmatizing conclusion."
+          "text": "“Defiant” assigns intent. The log gives two observable events that a reader can evaluate."
         },
         "C": {
           "type": "review",
-          "text": "Family context matters, but an opinion cannot replace accurate incident observations."
+          "text": "The dropped blocks are documented. The child’s reason for dropping them is unknown."
         },
         "D": {
           "type": "review",
-          "text": "A noninjury event can still be relevant for support and prevention."
+          "text": "The log describes dropping blocks. Throwing them toward someone is a different action with no supporting observation."
         },
         "E": {
           "type": "review",
-          "text": "A vague softer phrase still omits material observations and interventions."
+          "text": "This gives a general impression and leaves out what the teacher and child actually did."
         }
       },
       "family": "c6-o2",
@@ -3571,20 +3576,20 @@
       "id": "C6Q07",
       "chapter": 6,
       "objective": 3,
-      "scenario": "A child with a known elopement risk runs toward an open doorway. Staff protect the child; another family demands that the child be expelled immediately. How should the director proceed?",
+      "scenario": "A preschooler who has run from the group before heads for an open doorway. A teacher stops the child and secures the door. Another family demands expulsion. What should you change before the next transition?",
       "choices": [
-        "Protect all children, reassess the individual safety plan and staffing, and check applicable exclusion rules.",
+        "Revise the child’s safety plan and assign a qualified adult to cover the doorway.",
         "Promise the complaining family an immediate dismissal to preserve enrollment.",
         "Keep the child enrolled without changing supervision because exclusion would be unfair.",
         "Ask the child's parents to cover the cost of another qualified teacher before care resumes.",
-        "Review the actual risk, consult relevant specialists and family, and plan verified accommodations."
+        "Plan doorway supervision with the family and teaching team, then rehearse the next transition."
       ],
       "answer": "A",
-      "rationale": "Safety and inclusion are complementary obligations. The director must provide immediate supervision and an individualized review, including applicable disability rights and program-specific suspension and expulsion rules.",
+      "rationale": "Choose an individualized, workable safeguard for the next transition. Any later exclusion decision requires assessment of the actual risk, reasonable modifications and the rules for the program.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "Safety and inclusion are complementary obligations. The director must provide immediate supervision and an individualized review, including applicable disability rights and program-specific suspension and expulsion rules."
+          "text": "The immediate danger has passed. Assigning a specific doorway role changes the support the child will receive at the next transition."
         },
         "B": {
           "type": "review",
@@ -3599,19 +3604,20 @@
           "text": "Cost alone cannot substitute for an individualized assessment of required obligations and feasible modifications."
         },
         "E": {
-          "type": "acceptable",
-          "text": "This is a defensible follow-up, though immediate safety and applicable exclusion standards should be named explicitly."
+          "type": "preferred",
+          "text": "A specific, rehearsed doorway assignment makes an individualized support available before the next transition. The family can help staff identify cues that work for this child."
         }
       },
       "family": "c6-o3",
-      "acceptable": {
-        "E": "This is a defensible follow-up, though immediate safety and applicable exclusion standards should be named explicitly."
-      },
+      "acceptable": {},
       "refs": [
         "equalAccess",
         "headstart130217",
         "calExclusion",
         "supervision"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -3670,7 +3676,7 @@
         "Ask the child to remind the grandmother that school meetings come first.",
         "Offer one evening conference but still score the family negatively for earlier absences.",
         "Offer a phone or video conference at a time that works for the grandmother.",
-        "Text the grandmother to find a time that works. Include her replies when you describe the family’s involvement."
+        "Text the grandmother to schedule a meeting and include her replies in the participation record."
       ],
       "answer": "E",
       "rationale": "Participation should be assessed through meaningful contact and two-way communication, not a single daytime meeting format. The director can maintain instructional expectations while removing unnecessary barriers.",
@@ -3755,18 +3761,18 @@
       "objective": 4,
       "scenario": "A parent asks whether a Black child is 'the one causing all the problems' after hearing playground rumors. The child's family and conduct records are confidential. How should the director respond?",
       "choices": [
-        "“I can talk about your child. What happened on the playground that you want me to look into?”",
+        "Ask what happened to the parent’s own child and keep other children’s information private.",
         "Show anonymized incident counts that make the child identifiable.",
         "Confirm the child's name but promise not to share details.",
         "Say there is no problem so the parent will not complain again.",
-        "Invite the parent to describe their own child's experience and offer an appropriate factual follow-up."
+        "Offer to check the playground incident and follow up privately about the parent’s child."
       ],
       "answer": "A",
       "rationale": "Protect confidentiality and acknowledge the parent's safety concern without repeating a stigmatizing claim about a child. Specific allegations still deserve verification and an appropriate response.",
       "feedback": {
         "A": {
           "type": "preferred",
-          "text": "Protect confidentiality and acknowledge the parent's safety concern without repeating a stigmatizing claim about a child. Specific allegations still deserve verification and an appropriate response."
+          "text": "You invite firsthand details without confirming a rumor about another child. Use those details to investigate a specific safety concern."
         },
         "B": {
           "type": "review",
@@ -3781,18 +3787,19 @@
           "text": "False reassurance can conceal a real issue and undermine family trust."
         },
         "E": {
-          "type": "acceptable",
-          "text": "This is a useful immediate response; reinforce boundaries about other children's records."
+          "type": "preferred",
+          "text": "A private follow-up can address the parent’s concern while protecting other children’s identities and records."
         }
       },
       "family": "c6-o4",
-      "acceptable": {
-        "E": "This is a useful immediate response; reinforce boundaries about other children's records."
-      },
+      "acceptable": {},
       "refs": [
+        "pickuprecords",
         "rights101223",
-        "naeyc",
-        "supervision"
+        "naeyc"
+      ],
+      "alsoPreferred": [
+        "E"
       ]
     },
     {
@@ -3801,7 +3808,7 @@
       "objective": 4,
       "scenario": "Two children repeatedly hit others during transitions. Their behaviors are similar, but one child has accumulated multiple exclusion recommendations while the other receives individualized supports. What is the director's strongest next move?",
       "choices": [
-        "Keep peers safe during transitions. Compare which supports each child actually received before recommending an exclusion.",
+        "Keep transitions safe and compare the supports each child received before considering exclusion.",
         "Stop all discipline for the child facing more exclusions to correct the imbalance.",
         "Apply identical consequences immediately without checking safety plans or developmental context.",
         "Ask staff to recommend fewer exclusions so the program's statistics look balanced.",

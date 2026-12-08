@@ -1,6 +1,6 @@
-# Branching and question audit | Care with a Compass 10.9.4
+# Branching and question audit | Care with a Compass 10.9.5
 
-The live matrices below describe v10.9.4. The [eleven-case review](APPLIED_CASE_REVIEW.md) follows the remaining applied cases through their revised choices, state changes and scores. The [hospital handoff review](HOSPITAL_HANDOFF_REVIEW.md) traces Gemini’s eleven findings to the affected choices, scoring rules and regression checks. Gemini used the [v10.9.2 review materials](https://github.com/Rstenlund1/care-with-a-compass/tree/1dc5ecd0eed9922c2ee3ab92794b4a28f069f036/docs/audit).
+The v10.9.5 [foundation and cross-profile review](FOUNDATION_AND_PROFILE_REVIEW.md) covers the revised answer keys, follow-up paths, capstones, and facility-specific simulation feedback. The matrices below describe the published app. The [eleven-case review](APPLIED_CASE_REVIEW.md) follows the remaining applied cases through their revised choices, state changes and scores. The [hospital handoff review](HOSPITAL_HANDOFF_REVIEW.md) traces Gemini’s eleven findings to the affected choices, scoring rules and regression checks. Gemini used the [v10.9.2 review materials](https://github.com/Rstenlund1/care-with-a-compass/tree/1dc5ecd0eed9922c2ee3ab92794b4a28f069f036/docs/audit).
 
 The December 7 whole-course review produced v10.9.2. Its starting point was GitHub revision `8c335f4`. This review covers the learner-facing decisions in the hosted course, including the embedded chapter engine, the two capstones and the six-decision Consequence Lab. The six Canvas module quizzes were the comparison set.
 
@@ -27,7 +27,7 @@ In the v10.9.2 preschool reference set, full-credit responses and the other resp
 
 The public matrices contain practice material already present in this app. The separately graded Canvas quiz bank served as a private comparison.
 
-## What changed
+## Changes in the v10.9.2 review
 
 | Issue in the starting version | Behavior in this release |
 | --- | --- |
@@ -61,8 +61,8 @@ node tests/six-decision-regression.cjs
 node tests/batch-two-regression.cjs
 node tests/consequence-paths.cjs
 node tools/export_scenario_matrix.cjs
-node tools/export_foundation_matrix.cjs
-node tools/build_course_branch_matrix.cjs
+node tools/export_foundation_matrix.cjs --check
+node tools/build_course_branch_matrix.cjs --check
 python tools/audit_answer_wording.py --previous-atlas SCENARIO_ANSWER_ATLAS_v10.9.1.csv
 python tests/browser_branching.py
 ```

@@ -15,6 +15,7 @@ from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, expect
+from browser_course import course_review
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -368,6 +369,8 @@ def main():
             direct_run(browser, base)
             hospital_handoff(browser, base)
             batch_two_paths(browser, base)
+            with register_context(browser, 14, 390) as context:
+                course_review(context, base)
     print("PASS branching browser integration")
 
 
