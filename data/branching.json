@@ -87,8 +87,8 @@
         "prompt": "Who covers the room while you look into the sign-out instructions?",
         "options": [
           {
-            "text": "Assign qualified cover, stop prefilled times and hear each employee separately.",
-            "why": "Stabilizes child supervision first and then addresses records and personnel fairness.",
+            "text": "Assign qualified cover, stop prefilled times, correct the entries and hear each employee separately.",
+            "why": "Stabilizes child supervision first, preserves the original entries with traceable corrections, and addresses personnel fairness.",
             "level": 2
           },
           {
@@ -843,8 +843,8 @@
             1
           ],
           [
-            "Have the adult offering help sign a new authorization note. Ask staff to interview witnesses before making a report.",
-            "A note from the volunteer does not establish authority. Private interviews can delay the response to the separate allegation.",
+            "Have an available adult sign a new authorization note. Ask staff to interview witnesses before making a report.",
+            "Availability and a new note do not establish medical authority. Private interviews can delay the response to the separate allegation.",
             0
           ],
           [
@@ -921,8 +921,8 @@
             2
           ],
           [
-            "Preserve what remains, inform the agency of the loss, and assign a future video-export owner, but postpone checking other current allegations.",
-            "Addresses this event but leaves broader evidence-preservation risks unexamined.",
+            "Preserve what remains, inform the agency of the loss, and assign a future video-export owner, but postpone testing the next export.",
+            "Addresses this event but leaves the next export process unverified.",
             1
           ],
           [
@@ -993,5 +993,119 @@
       }
     }
   },
-  "schemaVersion": "7.2.0"
+  "schemaVersion": "7.2.0",
+  "coverageRecovery": {
+    "2": {
+      "2": {
+        "head": "An unresolved supervision emergency",
+        "lead": "You left a waiting parent supervising the remaining children. No qualified replacement has taken over. The hospital cannot verify who may authorize discharge and asks the director to clarify the record. A different parent now alleges staff harm to a child, cannot give an exact date, and asks about camera footage. The system will soon begin overwriting older recordings.",
+        "question": "What must you assign immediately while responding to both new concerns?",
+        "choices": [
+          [
+            "Restore qualified coverage and supervised pickup. Verify discharge authority, separate the caregiver, report now and save footage.",
+            "Restore lawful supervision and assign the remaining urgent tasks in parallel. Earlier unsafe coverage remains part of the decision record.",
+            2
+          ],
+          [
+            "Restore qualified coverage and supervised pickup. Assign the hospital call and report, but leave footage for the next shift.",
+            "This corrects the urgent coverage gap and starts both handoffs, but leaves time-sensitive evidence unprotected.",
+            1
+          ],
+          [
+            "Have an available adult sign a new authorization note. Ask staff to interview witnesses before making a report.",
+            "Availability and a new note do not establish medical authority. Private interviews can delay the response to the separate allegation. The children awaiting pickup still lack verified qualified coverage.",
+            0
+          ],
+          [
+            "Use the signed enrollment form as authority for discharge.",
+            "Enrollment does not grant unrestricted medical decision-making authority. The children awaiting pickup still lack verified qualified coverage.",
+            0
+          ]
+        ]
+      },
+      "3": {
+        "head": "An unresolved supervision emergency",
+        "lead": "Two children still await pickup after you treated closing time as the end of your supervision duty. No qualified replacement has taken over. The hospital asks who can authorize discharge. At the same time, a second family says a staff member hurt their child. They can't give a date, and the camera will soon erase older recordings.",
+        "question": "What must you assign immediately while responding to both new concerns?",
+        "choices": [
+          [
+            "Restore qualified coverage and supervised pickup. Verify discharge authority, separate the caregiver, report now and save footage.",
+            "Restore lawful supervision and assign the remaining urgent tasks in parallel. Earlier unsafe coverage remains part of the decision record.",
+            2
+          ],
+          [
+            "Restore qualified coverage and supervised pickup. Assign the hospital call and report, but leave footage for the next shift.",
+            "This corrects the urgent coverage gap and starts both handoffs, but leaves time-sensitive evidence unprotected.",
+            1
+          ],
+          [
+            "Sign for discharge and interview the child before reporting.",
+            "Neither informal medical authority nor investigative questioning is appropriate. The children awaiting pickup still lack verified qualified coverage.",
+            0
+          ],
+          [
+            "Post a public request for witnesses to the alleged abuse so an exact timestamp can be found before filing a report.",
+            "Public speculation breaches confidentiality and delays required action. The children awaiting pickup still lack verified qualified coverage.",
+            0
+          ]
+        ]
+      }
+    },
+    "3": {
+      "2": {
+        "head": "Unresolved coverage and the original notes",
+        "lead": "The remaining children still lack verified qualified coverage. During a call to licensing, a family describes the repeated questioning of their child. The analyst asks who asked what, whether the original notes exist and when the suspected abuse was reported.",
+        "question": "How do you restore supervision and address the continuing report and evidence problems?",
+        "choices": [
+          [
+            "Restore qualified coverage and supervised pickup. Stop interviews, separate the caregiver and call child protection now. Preserve the original notes.",
+            "Correct the immediate supervision gap. Give the analyst the actual reporting time, who questioned the child and the original accounts of what was asked. Do not question the child again to fill gaps. Record the earlier lapse rather than treating it as erased.",
+            2
+          ],
+          [
+            "Restore qualified coverage and supervised pickup. Stop interviews and call child protection. Give the analyst a summary compiled from the different interviews.",
+            "This corrects the immediate coverage gap. Calling ends the reporting delay. A combined summary obscures which adult heard which words and when.",
+            1
+          ],
+          [
+            "Rewrite the notes to match a single consistent statement before giving them to investigators.",
+            "Concealing inconsistent versions can compromise the investigation. The remaining supervision problem is still uncorrected.",
+            0
+          ],
+          [
+            "Tell the family that questioning was harmless because staff were only trying to help.",
+            "Dismissal avoids the actual risk of influencing disclosure. The remaining supervision problem is still uncorrected.",
+            0
+          ]
+        ]
+      },
+      "3": {
+        "head": "Unresolved coverage and the delayed report",
+        "lead": "The remaining children still lack verified qualified coverage. The director cannot confirm that the abuse concern reached the reporting agency. The camera will overwrite older footage soon, and a licensing analyst asks for the timeline.",
+        "question": "How do you restore supervision and address the continuing report and evidence problems?",
+        "choices": [
+          [
+            "Restore qualified coverage and supervised pickup. Report now, protect the child, preserve remaining evidence and give licensing the actual timeline.",
+            "Correct the immediate supervision gap. Assign someone to preserve the remaining evidence, document the missed window and assess any separate licensing duty. A late report does not erase the earlier delay. Record the earlier lapse rather than treating it as erased.",
+            2
+          ],
+          [
+            "Restore qualified coverage and supervised pickup. Contact the reporting hotline and maintain safety coverage, but leave the written timeline until you know what the analyst believes.",
+            "This corrects the immediate coverage gap. Reporting must proceed, but contemporaneous transparency is still necessary.",
+            1
+          ],
+          [
+            "Argue that the absence of video proves no reasonable suspicion ever existed.",
+            "The reporting threshold does not require confirming footage. The remaining supervision problem is still uncorrected.",
+            0
+          ],
+          [
+            "Ask the parent to postpone their external complaint while the facility conducts its internal review.",
+            "Internal review cannot be used to discourage a family or delay any statutory reporting duty. The remaining supervision problem is still uncorrected.",
+            0
+          ]
+        ]
+      }
+    }
+  }
 }

@@ -8,8 +8,8 @@ const {window, context, run} = app;
 run(read('js/v92-data.js'));
 run(beforeBoot('v92-app', 'if(!canOpen(state.page))') +
     'Object.assign(globalThis,{resolveAssessment:assessmentStage, pointsFor:assessmentPoints, scoreAnswers(answers){state.assessment.capstone=answers;return assessScores();}});})();');
-const { TRAILS, FINAL_CHALLENGE, LABELS, labFollow, capstoneStage, capstoneScore, resolveAssessment, pointsFor, scoreAnswers } =
-  run('({TRAILS,FINAL_CHALLENGE,LABELS,labFollow,capstoneStage,capstoneScore,resolveAssessment,pointsFor,scoreAnswers})');
+const { TRAILS, FINAL_CHALLENGE, LABELS, labFollow, capstoneRoute, capstoneStage, capstoneScore, resolveAssessment, pointsFor, scoreAnswers } =
+  run('({TRAILS,FINAL_CHALLENGE,LABELS,labFollow,capstoneRoute,capstoneStage,capstoneScore,resolveAssessment,pointsFor,scoreAnswers})');
 const { COMPASS_QUESTION_FOLLOWUPS: followups, CWC_V92_DATA: director, LWM_DATA: foundation } = window;
 
 const columns = ['surface', 'node_id', 'predecessor', 'parent_answers', 'title', 'lead', 'question',
@@ -120,19 +120,35 @@ for (const [chapter, trail] of Object.entries(TRAILS)) {
   });
 }
 
+// Discover actual routes from complete predecessor prefixes, not only the immediately preceding answer.
+let prefixes = [[]];
 for (let stage = 0; stage < FINAL_CHALLENGE.length; stage++) {
-  const previousKeys = stage ? FINAL_CHALLENGE[stage - 1].choices.map((_, i) => i) : ['entry'];
-  for (const previousKey of previousKeys) {
-    const choices = [];
-    if (stage) choices[stage - 1] = previousKey;
+  const routes = new Map(), nextPrefixes = [];
+  for (const choices of prefixes) {
+    const route = capstoneRoute(stage, {choices});
     const q = capstoneStage(stage, {choices});
-    if (stage) assert.equal(q, window.COMPASS_BRANCHING.capstone[stage][previousKey]);
-    const node = 'foundation/' + (stage + 1) + '/' + previousKey;
-    q.choices.forEach(([answer, why, level], key) => add('Foundation capstone', node,
-      stage ? 'foundation/' + stage + '/*' : 'six completed chapters', previousKey, q.head,
-      q.lead, q.question, key, answer, level, '', '', why, '', stage + 1 < FINAL_CHALLENGE.length ?
-        'foundation/' + (stage + 2) + '/' + key : 'foundation reflection'));
+    const next = q.choices.map((_, key) => stage + 1 < FINAL_CHALLENGE.length ?
+      'foundation/' + (stage + 2) + '/' + capstoneRoute(stage + 1, {choices: [...choices, key]}) : 'foundation reflection');
+    if (!routes.has(route)) routes.set(route, {q, next, prefixes: []});
+    const group = routes.get(route);
+    assert.deepEqual(group.q, q, route + ' content');
+    assert.deepEqual(group.next, next, route + ' transitions');
+    group.prefixes.push(choices.join('>'));
+    q.choices.forEach((_, key) => nextPrefixes.push([...choices, key]));
   }
+  for (const [route, {q, next, prefixes: prior}] of [...routes.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    const node = 'foundation/' + (stage + 1) + '/' + route;
+    q.choices.forEach(([answer, why, level], key) => add('Foundation capstone', node,
+      stage ? 'foundation/' + stage + '/*' : 'six completed chapters',
+      stage ? prior.join('; ') : 'entry', q.head, q.lead, q.question, key, answer, level, '', '', why, '', next[key]));
+  }
+  prefixes = nextPrefixes;
+}
+assert.equal(prefixes.length, 256);
+for (const key of [2, 3]) {
+  assert.equal(capstoneRoute(2, {choices: [0, key]}), key + '-coverage');
+  assert.equal(capstoneRoute(3, {choices: [0, key, 2]}), '2-coverage');
+  assert.equal(capstoneRoute(3, {choices: [0, key, 0]}), '0');
 }
 
 const stages = director.assessment.stages;
@@ -152,6 +168,7 @@ for (let stage = 0; stage < stages.length; stage++) {
       assert.equal(opt.text, branch?.optionText?.[opt.id] ?? original.text, node + ' answer');
       assert.equal(opt.feedback, branch?.optionFeedback?.[opt.id] ?? original.feedback, node + ' rationale');
       assert.equal(points, [0, Math.round(base.points / 2), base.points][opt.quality], node + ' weighted score');
+      if (stage === 3 && opt.id === 'wait') assert.equal(opt.critical, true, node + ' evidence/reporting safety gate');
       add('Competency capstone', node, stage ? 'competency/' + stage + '/*' : 'competency entry',
         parent.id, q.title, q.lead, 'Choose your next response. Your decision will change the situation that follows.', opt.id, opt.text, opt.quality,
         points, opt.critical, opt.feedback, opt.consequence, next, '');

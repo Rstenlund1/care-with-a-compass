@@ -28,4 +28,4 @@ assert r.returncode==0,r.stderr
 assert len(list((root/'images').glob('*.webp')))==14
 r=subprocess.run([sys.executable,str(root/'tools/qa_branching.py')],capture_output=True,text=True)
 assert r.returncode==0,r.stderr
-print('PASS: 84 questions, 6 chapters, >=8 lenses, 36 branch scenes, feedback alignment, source parity and JS syntax')
+print('PASS: 84 questions, 6 chapters, >=8 lenses, 40 branch scenes, feedback alignment, source parity and JS syntax')

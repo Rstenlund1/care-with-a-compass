@@ -665,7 +665,7 @@
         "Provide the investigator with the complaint timeline while asking for review by a different analyst due to suspected bias.",
         "Invite an independent sanitation review before responding to the licensing complaint.",
         "Provide copies of the latest internal safety checklist and postpone staff interviews until counsel is available.",
-        "Give the inspector the original records and show what you found when you checked each reported condition."
+        "Check each reported condition now and give licensing the original records."
       ],
       "answer": "E",
       "rationale": "The complaint must be evaluated on evidence. The director protects confidentiality and cooperates with the appropriate licensing process.",
@@ -848,7 +848,7 @@
         "Notify the director and ask the child to repeat the story once in front of a second staff witness.",
         "Write down the child’s words and call the accused adult before contacting county child welfare.",
         "Reassure the child and arrange counseling resources, then report after the supervisor has collected a full chronology.",
-        "Stop the questioning, call county child welfare now and record the child’s own words.",
+        "Stop questioning both children, call county child welfare now and record the child’s own words.",
         "Ask one neutral clarifying question about immediate safety, then arrange a parent conference before making a report."
       ],
       "answer": "D",
@@ -974,7 +974,7 @@
       "id": "C2Q10",
       "chapter": 2,
       "objective": 2,
-      "scenario": "An unhoused parent repeatedly misses a standard uniform requirement and asks for a different drop-off time to reach a job interview. What should guide a director's decision?",
+      "scenario": "An unhoused parent repeatedly misses a standard uniform requirement and asks for a different drop-off time to reach a job interview. How should the director respond?",
       "choices": [
         "Maintain the published drop-off schedule but offer referral contacts and information on nearby employment services.",
         "Ask what arrival time would work. Check who can receive the child then and discuss the uniform privately.",
@@ -2756,7 +2756,7 @@
       "objective": 2,
       "scenario": "A parent discovers that another parent livestreamed her child during a classroom visit. The public recording remains online, and the family demands action. What is the strongest initial response?",
       "choices": [
-        "Save the post’s URL and time, ask for its removal and contact the affected family.",
+        "Save the post’s URL and time, ask for its removal and update the affected family.",
         "Explain that the center’s signed photo release covers other parents recording during a classroom visit.",
         "Ask the visitor to remove the post, but avoid documenting the incident until the family files a formal complaint.",
         "Ask the visitor to remove the post and confirm when it is down.",

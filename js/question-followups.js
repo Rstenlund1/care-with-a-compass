@@ -1201,7 +1201,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What will show that reporting practices have changed?",
     "options": [
       {
-        "text": "Compare both notes with witness accounts. Observe a similar transition and coach discrepancies.",
+        "text": "Compare the report with witness accounts. Observe a similar transition and coach discrepancies.",
         "level": 2,
         "why": "Comparable incidents and observed responses let the director identify whether different labels lead to different treatment."
       },
@@ -1382,6 +1382,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         }
       },
       "repair": {
+        "prompt": "How should the director review this report?",
         "options": {
           "0": {
             "text": "Ask what the teacher saw. Compare their account with similar incident records.",

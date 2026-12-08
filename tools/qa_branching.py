@@ -21,8 +21,15 @@ for variants in b['capstone'].values():
   assert sorted(x[2] for x in branch['choices'])==[0,0,1,2]
   assert branch['lead'] not in seen
   seen.add(branch['lead']);total+=1
-assert total==36
+for stage, variants in b['coverageRecovery'].items():
+ assert stage in ('2','3') and set(variants)=={'2','3'}
+ for branch in variants.values():
+  assert len(branch['choices'])==4
+  assert sorted(x[2] for x in branch['choices'])==[0,0,1,2]
+  assert branch['lead'] not in seen
+  seen.add(branch['lead']);total+=1
+assert set(b['coverageRecovery'])=={'2','3'} and total==40
 js=(root/'js/branching.js').read_text(encoding='utf-8')
 assert json.loads(js.split('=',1)[1].strip().rstrip(';'))==b
 assert subprocess.run(['node','--check',str(root/'js/branching.js')],capture_output=True).returncode==0
-print('PASS: 36 unique branch scenes, 144 scored options, JSON/JS parity')
+print('PASS: 40 unique branch scenes, 160 scored options, JSON/JS parity')
