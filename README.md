@@ -1,6 +1,8 @@
 # Care with a Compass
 
-**Version 11.1.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.1.0) · [Leadership Lab](https://rstenlund1.github.io/care-with-a-compass/?page=cases&v=11.1.0) · [Workshop library](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&v=11.1.0)
+**Version 11.1.1 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.1.1) · [Leadership Lab](https://rstenlund1.github.io/care-with-a-compass/?page=cases&v=11.1.1) · [Workshop library](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&v=11.1.1)
+
+[Can I Pick Up My Child?](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&case=alert&v=11.1.1) separates police directions, program updates and verifying who can take a child home. The discussion note appears in the facilitator guide. Home uses the same outline icon set as the workshops.
 
 Home shows the next unfinished step. The six lessons and their wrap-up lead to three Leadership Lab cases, an evidence journal and one 100-point final assessment. The lab introduction compares five settings before play. The optional workshops can be taught separately. Standalone workshop links still work.
 

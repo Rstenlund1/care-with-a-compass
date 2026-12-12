@@ -42,7 +42,7 @@ function finish(p,loseHistory=false){
 }
 function download(p,act,name,n){
  p.click(act);const [filename,text]=p.files.at(-1),data=JSON.parse(text);
- assert.equal(filename,name);assert.equal(data.version,'11.1.0');
+ assert.equal(filename,name);assert.equal(data.version,'11.1.1');
  assert.equal(data.attempts.length,n);
  assert.equal(new Set(data.attempts.map(a=>a.title)).size,n);
  assert(data.attempts.every(a=>a.score===18));
@@ -81,3 +81,40 @@ const outcomes=Array.from({length:1024},(_,i)=>make('quake',{t:'P',n:13,a:2,i:0}
 assert.deepEqual([...new Set(outcomes)].sort(),[0,1]);
 assert(Math.abs(outcomes.filter(Boolean).length-512)<50);
 console.log('PASS • Workshop tab sync, class resume and replay, missing history, JSON scope, frame messages, storage failure, debrief balance');
+
+// The facilitation instruction belongs only to the emergency pickup guide.
+// Both delivery outcomes must work with the same opening and debrief.
+const safetyGuide=tab('?class=safety');
+safetyGuide.click('guide');
+assert.match(safetyGuide.html(),/Discuss this fictional case with staff/);
+const otherGuide=tab('?class=pests');
+otherGuide.click('guide');
+assert.doesNotMatch(otherGuide.html(),/Leave children out|adults.only/i);
+const pickup=tab('?case=alert');
+assert.match(pickup.html(),/Can I Pick Up My Child/);
+assert.doesNotMatch(pickup.html(),/adults.only|Facilitator note|Leave children out/i);
+pickup.click('begin');
+assert.match(pickup.html(),/Police report/);
+assert.match(pickup.html(),/parent texts you/);
+assert.doesNotMatch(pickup.html(),/adults.only|officials|Facilitator note/i);
+const engine=pickup.ctx.CWC11, seen=new Set();
+for(let mask=0;mask<8;mask++)for(let pick=0;pick<3;pick++){
+ const run=engine.make('alert',{t:'P',n:13,a:2,i:0},null,1549107828);
+ run.mask=mask;
+ for(let step=0;step<6;step++){
+  const d=engine.scene(run);
+  assert.doesNotMatch([d.lead,d.q,d.hint,...d.choices.flat()].join(' '),/adults.only|emergency officials|officials have not|authorities now permit/i);
+  if(step===1)seen.add(d.k);
+  if(step===4){
+   assert.match(d.q,/police tell you families can return/i);
+   assert.match(d.q,/You resume pickup/);
+   assert.match(d.q,/named Sam/);
+  }
+  engine.decide(run,d.order.indexOf(step===0?pick:0));engine.advance(run);
+ }
+ assert.equal(run.mode,'end');
+ assert.equal(engine.total(run),[18,16,15][pick]);
+}
+assert.equal(seen.size,2);
+assert.doesNotMatch(engine.cases.alert.closing.join(' '),/only the second message/);
+console.log('PASS • Emergency pickup guide, two delivery paths, eight variations and three opening responses');

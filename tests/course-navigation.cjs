@@ -42,6 +42,7 @@ function boot(search='', records={}) {
 const guest = boot('',{[course]:{page:'chapters'}});
 assert.match(guest.html(),/id="welcome-title">Care with a Compass/);
 assert.doesNotMatch(guest.html(),/chaptersFrame|Staff Culture|<img\b/i);
+assert.match(guest.html(),/class="welcome-art"[^>]*><svg class="compass-icon"/);
 assert.equal(guest.html().match(/class="step-link/g).length,4);
 assert.equal(guest.html().match(/class="topic-icon /g).length,6);
 assert(guest.html().indexOf('id="workshop-library"')>guest.html().indexOf('class="path-steps"'));
