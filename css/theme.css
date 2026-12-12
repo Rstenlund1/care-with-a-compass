@@ -42,6 +42,11 @@ h3{font-size:18px;font-weight:680}
 .site-program .workspace>main{padding-top:23px;padding-bottom:34px}
 .site-program [data-screen=overview] .workspace>main,.site-program [data-screen=workshops] .workspace>main{padding-top:3px}
 .site-program .sidebar{background:var(--deep);gap:18px}
+.site-program .course-brand{display:grid;gap:4px}
+.site-program .course-id{padding-left:51px}
+.site-program .course-id .sidebar-sub{margin:0;padding:0}
+.release-label{display:block;font:650 11px/1.4 var(--text-face);letter-spacing:.05em;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.course-id .release-label{margin-top:3px}
 .site-program .sidebar nav{gap:3px}
 .site-program .nav-group{margin:18px 13px 5px;color:#c1b3d6;line-height:1.3}
 .site-program .sidebar-bottom{display:grid;gap:3px}
@@ -146,8 +151,14 @@ body.site-chapters #focushead:focus{outline:none!important}
  .path-steps li:nth-child(odd){border-right:1px solid var(--line)}
  .welcome-copy{width:72%;padding-block:25px}.welcome-art{width:28%}.welcome-art .compass-icon{width:68%;max-width:148px}
 }
+@media(min-width:871px) and (max-width:1150px){
+ .site-program .course-brand .brand strong{font-size:16px;letter-spacing:.05em}
+ .site-program .course-brand .sidebar-sub{font-size:12px}
+}
 @media(max-width:870px){
  .site-program .sidebar{padding-block:12px;gap:12px}
+ .site-program .course-brand{gap:0}
+ .site-program .course-id .release-label{margin:0}
  .site-program .sidebar-bottom,.site-program .nav-group{display:none}
  .site-program .topbar{padding-block:15px}
  .site-program .mobilemenu{display:inline-flex;align-items:center;gap:7px}

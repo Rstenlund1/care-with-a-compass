@@ -42,6 +42,14 @@ function boot(search='', records={}) {
 const guest = boot('',{[course]:{page:'chapters'}});
 assert.match(guest.html(),/id="welcome-title">Care with a Compass/);
 assert.doesNotMatch(guest.html(),/chaptersFrame|Staff Culture/i);
+// Match the visible release to the page metadata on both entry points.
+const entry=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const release=entry.match(/name="application-version" content="([0-9.]+)"/)[1];
+const releaseLabel='<span class="release-label">Version '+release+'</span>';
+assert(guest.html().split('<nav id="mainNav"')[0].includes(releaseLabel));
+assert(guest.context.document.title.endsWith(' v'+release));
+assert(guest.html().includes('Care with a Compass · v'+release+' ·'));
+assert(fs.readFileSync(path.join(__dirname,'../workshops.html'),'utf8').includes(releaseLabel));
 // Only the two copies of the master compass are images on Home. Topics use line icons.
 const iconFile='images/compass-rose.svg';
 const marks=[...guest.html().matchAll(/class="(brand-emblem|welcome-art)"[^>]*><img [^>]*src="([^"]+)"/g)];

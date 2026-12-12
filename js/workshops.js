@@ -1,5 +1,6 @@
 (()=>{
 'use strict';
+const VERSION='11.1.3';
 const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K='cwc-workshops-11';
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const btn=(a,t,cl='',v='')=>`<button class="${cl}" data-act="${a}" data-value="${esc(v)}">${t}</button>`;
@@ -53,7 +54,7 @@ function route(q){
 }
 function library(){
  view='library';let x=catalog[group];route('class='+x.key);
- document.title=x.title+' | Care with a Compass';
+ document.title=x.title+' | Care with a Compass v'+VERSION;
  const last=db.run?`<div class="strip"><b>${active()?'In progress':'Last practice'} · ${esc(E.cases[db.run.id].title)}</b>${btn('resume',active()?'Resume →':db.queue.length?'Continue class →':'Review','')}</div>`:'';
  page(`<div class="row"><h1>${window.parent&&window.parent!==window?'Practice by topic':'Workshop library'}</h1>${btn('guide','Facilitator guide','flat')}</div>
  <p>Try a case on your own or use the guide to lead a staff session. Workshops require no sign-in and carry no course or continuing education credit.</p>${last}
@@ -81,7 +82,7 @@ function setup(id,rest=[],continuing=false,t){
  const c=E.cases[id],following=continuing&&db.queue[0]===id;
  const inClass=rest.length||continuing&&db.completed.some(r=>r.id!==id);
  group=c.group;view='setup';queue=rest;route(following?'resume=1':'case='+id);
- document.title=c.title+' | Care with a Compass';
+ document.title=c.title+' | Care with a Compass v'+VERSION;
  const seed=E.fresh(),p=E.profile(id,t||c.profiles[0],seed),b=E.bounds(id,p.t);
  let previous=db.past[id]?.p;
  if(previous&&p.n===previous.n&&p.t===previous.t){const alt={...p,n:p.n===b.max?p.n-1:p.n+1};if(alt.t==='I')alt.i=alt.n;if(E.check(id,alt).ok)Object.assign(p,alt);else if(p.a<8)p.a++}
@@ -122,7 +123,7 @@ function display(){
  const s=db.run;if(!s)return library();
  view='run';group=E.cases[s.id].group;route('resume=1');
  const c=E.cases[s.id],n=s.log.length,ans=s.mode==='feedback',last=s.log.at(-1),end=s.mode==='end';
- document.title=c.title+' | Care with a Compass';
+ document.title=c.title+' | Care with a Compass v'+VERSION;
  const back=`<div class="row">${btn('home','← Workshop library','flat')}<span class="dim">${esc(roster(s.p))}</span></div>`;
  if(end)return review(s,c,back);
  const step=ans?n-1:n;
@@ -162,7 +163,7 @@ function review(s,c,back){
 }
 function exportRecord(wholeClass){
  const records=wholeClass?db.completed:[db.run];
- const data={program:'Care with a Compass',version:'11.1.2',purpose:'Anonymous workshop practice only',attempts:records.map(s=>({title:E.cases[s.id].title,score:E.total(s),maximum:18,setting:roster(s.p),seed:s.seed,variation:s.mask,safetyStop:s.log.at(-1).stop,decisions:s.log,siteTask:E.cases[s.id].output}))};
+ const data={program:'Care with a Compass',version:VERSION,purpose:'Anonymous workshop practice only',attempts:records.map(s=>({title:E.cases[s.id].title,score:E.total(s),maximum:18,setting:roster(s.p),seed:s.seed,variation:s.mask,safetyStop:s.log.at(-1).stop,decisions:s.log,siteTask:E.cases[s.id].output}))};
  const a=document.createElement('a');a.download=wholeClass?'Compass-class-'+catalog[group].key+'.json':'Compass-practice-'+db.run.id+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
  if(!unfinished()&&records.length===db.completed.length)unsaved=false;

@@ -1,10 +1,10 @@
 # Care with a Compass
 
-**Version 11.1.2 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.1.2) · [Leadership Lab](https://rstenlund1.github.io/care-with-a-compass/?page=cases&v=11.1.2) · [Workshop library](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&v=11.1.2)
+**Version 11.1.3 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.1.3) · [Leadership Lab](https://rstenlund1.github.io/care-with-a-compass/?page=cases&v=11.1.3) · [Workshop library](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&v=11.1.3)
 
-[Can I Pick Up My Child?](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&case=alert&v=11.1.2) separates police directions, program updates and verifying who can take a child home. The discussion note appears in the facilitator guide. Use [the master compass](images/compass-rose.svg) for every instance of the brand, including the course header, Home, workshop header and browser tab. The interface renders it with `CompassIcons.svg("compass", size)`.
+[Can I Pick Up My Child?](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&case=alert&v=11.1.3) separates police directions, program updates and verifying who can take a child home. The discussion note appears in the facilitator guide. Use [the master compass](images/compass-rose.svg) for every instance of the brand, including the course header, Home, workshop header and browser tab. The interface renders it with `CompassIcons.svg("compass", size)`.
 
-Home shows the next unfinished step. The six lessons and their wrap-up lead to three Leadership Lab cases, an evidence journal and one 100-point final assessment. The lab introduction compares five settings before play. The optional workshops can be taught separately. Standalone workshop links still work.
+The course and workshop headers display the release number under the name. Home shows the next unfinished step. The six lessons and their wrap-up lead to three Leadership Lab cases, an evidence journal and one 100-point final assessment. The lab introduction compares five settings before play. The optional workshops can be taught separately. Standalone workshop links still work.
 
 Home keeps progress. Start Over resets the course and planner while keeping enrollment and workshop practice. Switch Learner clears both sets of local records. Both resets require confirmation. Existing learner records continue to use the same storage keys.
 
