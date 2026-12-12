@@ -1,4 +1,4 @@
-/* Care with a Compass 11.0.0. The simulation is deterministic within an attempt.
+/* Care with a Compass 11.1.0. The simulation is deterministic within an attempt.
    The opening roster, branch schedule and presentation order are renewed on replay.
    No randomness is used to decide which response is sound. */
 (function(root){
@@ -41,12 +41,12 @@ function make(id,p,prior,seed=fresh()){
  const chk=check(id,p);if(!chk.ok||p.a<bounds(id,p.t).minStaff)throw Error('Ineligible roster');
  const roll=Math.floor(r()*8),mask=prior==null?roll:(roll%4!==prior%4?roll:(roll+1)%8);
  const order=Array.from({length:6},()=>shuffle([0,1,2],r));
- return {id,p,seed,mask,order,log:[],mode:'play',outcome:Math.floor(r()*3),role:Math.floor(r()*2)};
+ return {id,p,seed,mask,order,log:[],mode:'play',outcome:Math.floor(r()*2)};
 }
 function staffing(s){
  const {n,a,t,i}=s.p,home='FL'.includes(t),[label,ratio,sec]=types[t];
- const loss=home&&t==='F'?'assistant':'teacher', task=settings[s.id];
- const removable=home? a>1&&check(s.id,{...s.p,a:a-1}).ok : a>1&&check(s.id,{...s.p,a:a-1}).ok;
+ const task=settings[s.id];
+ const removable=a>1&&check(s.id,{...s.p,a:a-1}).ok;
  const staff=home?(a===1?'the licensee':(a===2?'the assistant':'one assistant')):'one teacher';
  const release=a===1?"Step away briefly to do the task while the children continue the activity on their own.":`Release ${staff} after a face-to-face handoff and a count with those staying.`;
  const hold='Keep the current team together until qualified relief arrives or attendance falls.';

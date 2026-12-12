@@ -1,0 +1,201 @@
+/* Care with a Compass 11.1 • shared type and color across documents */
+:root {
+ --text-face:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --display-face:Georgia,serif;
+ --ink:#292438;--sub:#605b6e;--muted:#605b6e;--line:#e0dbe5;--border:#e0dbe5;
+ --plum:#3a2756;--deep:#281e3d;--purple:#613f82;--accent:#f5cf91;--tint:#f2edf8;
+ --forest:#16604c;--background:#f8f7f4;--radius:15px;--shadow:0 2px 6px #2e1f4303;
+}
+html{scroll-behavior:auto}
+body{font:16px/1.55 var(--text-face);background:var(--background);color:var(--ink)}
+button,textarea,input,select,summary{font-family:var(--text-face);touch-action:manipulation}
+:focus-visible{outline:3px solid #ac7adb;outline-offset:3px}
+main:focus,.workshop-shelf:focus:not(:focus-visible){outline:0}
+a{text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--text-face);letter-spacing:-.028em;line-height:1.18}
+h2{font-size:23px;font-weight:700}
+h3{font-size:18px;font-weight:680}
+.site-program h2,.site-program h3,.site-chapters h1,.site-chapters h2,.site-chapters h3{color:var(--ink)}
+.site-program .module-lesson h2,.site-program .section-top h2,.site-program .operations-simple-header h2,.site-chapters #focushead,.site-checklist h1,.site-lab #scene h2,.site-lab h2#outcome{
+ font:normal clamp(28px,3.1vw,40px)/1.14 var(--display-face);letter-spacing:-.025em
+}
+.compass-icon{display:inline-block;flex:none;vertical-align:middle}
+.site-program .btn,.site-chapters .action,.site-lab button{font-family:var(--text-face);font-size:15px;line-height:1.4;font-weight:620;border-radius:10px}
+.site-program .btn.primary,.site-chapters button.action:not(.secondary):not(.ghost),.site-lab .primary{background:var(--plum);color:white;border-color:var(--plum)}
+.site-program .btn.primary:hover,.site-lab button.primary:hover,.site-chapters button.action:not(.secondary):not(.ghost):hover{background:#543878}
+.site-program .btn.small,.site-program .vertical-actions .btn{font-size:13px}
+.site-program .eyebrow,.site-program .kicker,.site-chapters .eyebrow,.site-lab .eyebrow{
+ font-family:var(--text-face);font-size:11px;color:var(--purple);font-weight:750;letter-spacing:.12em;
+}
+.site-program .panel,.site-program .sidepanel,.site-lab section,.site-lab .card,.site-chapters .card{border-radius:15px;box-shadow:var(--shadow);border-color:var(--line)}
+.site-program .section-top{margin-top:0}
+.site-program .module-lesson{margin-top:0;border-top:1px solid var(--line)}
+.site-program .lesson-text{font:16px/1.65 var(--text-face)}
+.site-program .module-lesson h3,.site-program .question-card h4,.site-program .budget-top h3,.site-program .budget-card h3,.site-program .staff-cost-controls h4{font:680 18px/1.22 var(--text-face)}
+.site-program .budget-tool h2,.site-program .budget-tool h3,.site-program .budget-tool h4,.site-program .operations-unified h3,.site-program .operations-unified h4{font-family:var(--text-face)}
+.site-program .workspace>.topbar,.site-program .workspace>.course-progress,.site-program .workspace>main,.site-program .workspace>footer{
+ width:100%;max-width:1340px;margin-inline:auto;padding-inline:clamp(22px,3.5vw,58px)
+}
+.site-program .topbar{padding-block:22px 20px;flex-wrap:wrap}
+.site-program .topbar h1{font:700 clamp(25px,2.2vw,32px)/1.2 var(--text-face);letter-spacing:-.035em;margin:3px 0 0}
+.site-program .top-eyebrow{font-size:10px;letter-spacing:.14em}
+.site-program .workspace>main{padding-top:23px;padding-bottom:34px}
+.site-program [data-screen=overview] .workspace>main,.site-program [data-screen=workshops] .workspace>main{padding-top:3px}
+.site-program .sidebar{background:var(--deep);gap:18px}
+.site-program .sidebar nav{gap:3px}
+.site-program .nav-group{margin:18px 13px 5px;color:#c1b3d6;line-height:1.3}
+.site-program .sidebar-bottom{display:grid;gap:3px}
+.site-program .sidebar-bottom strong{font-size:13px;font-weight:600}
+.site-program .sidebar-bottom small{font-size:12px;margin:0}
+.site-program #storageNote{margin-top:7px}
+.site-program .navbtn:focus-visible,.welcome :focus-visible{outline-color:#f5cf91}
+.site-program .course-progress-track span{background:#67468b}
+.site-program .course-progress-track{margin-top:6px}
+.site-program .chapter-summary{margin:0 0 17px;font-size:15px;color:var(--muted)}
+.site-program .chapter-embed-wrap{border:0;background:transparent;border-radius:0;box-shadow:none;padding:0}
+.course-frame{display:block;width:100%;height:1020px;border:0;background:transparent;scroll-margin-top:16px}
+.site-program #course-signup,.site-program .hero-enroll-form{background:#fff}
+.site-program .hero-enroll-heading{padding-right:24px}
+.site-program .hero-enroll-heading strong{font:normal 30px/1.16 var(--display-face)}
+.site-program .hero-enroll-heading span,.site-program .hero-enroll-consent{font-size:14px}
+.site-program .hero-enroll-bottom>span{font-size:13px}
+/* Welcome */
+.welcome{background:linear-gradient(104deg,#36234e 0%,#40295f 59%,#513966 100%);color:white;position:relative;border-radius:18px;overflow:hidden;isolation:isolate}
+.welcome-art{position:absolute;top:0;bottom:0;right:0;width:46%;background:url(../images/compass-rose.svg) right center/contain no-repeat;z-index:-1;pointer-events:none}
+.welcome-copy{width:68%;padding:clamp(28px,3.2vw,48px);padding-right:0}
+.welcome-kicker{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.welcome-kicker:before{content:"";height:2px;width:26px;background:var(--accent)}
+.site-program .welcome h2{font:normal clamp(38px,4.3vw,68px)/1.1 var(--display-face);letter-spacing:-.045em;color:#fffdf9;margin:10px 0 13px}
+.welcome-copy p{color:#f1ebfa;line-height:1.56;max-width:53ch;margin:0;font-size:clamp(15px,1.23vw,17px)}
+.welcome-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.site-program .welcome-actions .btn{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;background:var(--accent);color:#2d213c;border:0;min-height:46px;font-weight:690}
+.site-program .welcome-actions .btn:hover{background:#ffe0ad;transform:none}
+.welcome-actions a,.site-program .welcome-actions .welcome-link{display:inline-flex;gap:5px;align-items:center;color:#fff;font-size:14px;font-weight:610;text-decoration:none;background:none;border:0;padding:10px 0}
+.welcome-actions a:hover,.site-program .welcome-actions .welcome-link:hover{text-decoration:underline;background:transparent}
+.path-section,.workshop-shelf{margin-top:29px;scroll-margin-top:15px}
+.home-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-heading h2{font:700 24px/1.23 var(--text-face);letter-spacing:-.035em;margin:0}
+.path-progress{font-size:13px;color:var(--muted);font-weight:580}
+.home-caption{margin:6px 0 17px;color:var(--muted);font-size:15px;line-height:1.55}
+.path-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.path-steps li{display:flex;position:relative}
+.path-steps li:not(:last-child):after{content:"";position:absolute;top:39px;left:calc(18% + 30px);width:calc(100% - 62px);background:#e4ddec;height:1px;pointer-events:none}
+.step-link{min-width:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;padding:19px clamp(14px,1.45vw,24px) 21px;background:transparent;border:none;text-align:left;color:var(--ink);line-height:1.35}
+.step-marker{display:grid;place-items:center;flex:none;border-radius:50%;width:41px;height:41px;background:var(--tint);color:var(--purple)}
+.step-copy{display:grid;gap:5px;margin-top:12px}
+.step-num{font-size:10px;font-weight:720;text-transform:uppercase;letter-spacing:.105em;color:var(--muted)}
+.step-num span{color:var(--purple)}
+.step-link strong{font-size:clamp(16px,1.33vw,18px);font-weight:700;line-height:1.3;letter-spacing:-.018em}
+.step-text{color:var(--muted);font-size:14px;line-height:1.5}
+.step-link[aria-current] .step-marker{background:var(--plum);color:#fff}
+.step-link.earned .step-marker{color:var(--forest);background:#e1f2ec}
+.step-link:hover,.step-link:focus-visible{background:#f8f5fb}
+.step-link:hover strong{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+.topic-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.topic-list a{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;background:white;padding:17px 15px;box-shadow:var(--shadow)}
+.topic-list a:hover{border-color:#9278aa;background:#fcfaff;box-shadow:0 4px 12px #40315c08}
+.topic-list a>svg{margin-left:auto;color:#826e99}
+.topic-list strong,.topic-list small{display:block}
+.topic-list strong{letter-spacing:-.015em;font-size:16px;line-height:1.28}
+.topic-list small{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.42}
+.topic-icon{display:grid;place-items:center;height:47px;width:47px;border-radius:13px;flex:none;background:#efe9f7;color:#684294}
+.topic-safety{background:#e5eefb;color:#355e97}
+.topic-health{background:#e1f3e8;color:#22725e}
+.topic-infants{background:#fce9ed;color:#9a405f}
+.topic-premises{background:#fff0d7;color:#8b571c}
+.topic-pests{background:#e0f1f1;color:#20656c}
+.shelf-all,.site-program .resumeCase{display:inline-flex;align-items:center;gap:6px;color:var(--purple);font-size:14px;font-weight:660;text-decoration:none}
+.shelf-all:hover,.site-program .resumeCase:hover{text-decoration:underline}
+.site-program .course-about{padding-top:18px;border-top:1px solid var(--line)}
+.site-program .course-about summary{font-size:15px}
+.site-program .course-about .training-rationale h2{font:normal 28px/1.2 var(--display-face)}
+/* Lessons, lab, and workshops */
+body.site-chapters,body.embedded{background:transparent}
+.site-chapters .card h2,.site-chapters .lens h2,.site-chapters .lesson-next h2{font:700 23px/1.2 var(--text-face)}
+.site-chapters .card h3,.site-chapters .lens h3,.site-chapters .feedback h3{font:670 18px/1.22 var(--text-face)}
+body.site-chapters #focushead:focus{outline:none!important}
+.site-chapters .main .eyebrow{color:var(--purple)!important}
+.site-chapters .card.lesson p,.site-chapters .lede{line-height:1.65}
+.site-chapters .choice,.site-lab .buttons button{font:470 16px/1.47 var(--text-face);padding:14px 17px;border-radius:10px}
+.site-chapters .lesson-next h2{color:inherit}
+.site-chapters .side .navitem{font-family:var(--text-face)!important;font-size:12px!important;align-items:flex-start;text-align:left}
+.site-chapters .side .navitem.current{color:var(--plum)!important;background:#ece5f5!important}
+.site-chapters .side .navlabel{overflow-wrap:anywhere;line-height:1.36}
+.site-lab.embedded main{max-width:none;margin:0;padding:0}
+.site-lab main>section:first-child{margin-top:0}
+.site-lab .buttons button:hover{background:#fbf8ff;border-color:#815fa0}
+.site-lab .stats .stat{background:#f7f4fb}
+.site-lab .stat b{font:680 21px/1.25 var(--text-face)}
+.site-lab header{background:var(--deep);border-bottom:none}
+.site-workshops .banner{background:linear-gradient(112deg,#392451,#503769);grid-template-columns:minmax(0,2.45fr) 1fr}
+.site-workshops .banner-symbol{display:grid;place-items:center;padding:0 24px 0 0;color:var(--accent)}
+.site-workshops .banner-symbol svg{width:clamp(65px,9vw,110px);height:auto;stroke-width:1.15}
+.site-workshops button.flat{min-height:40px}
+.site-workshops.embedded header,.site-workshops.embedded footer span:not(#save-note){display:none}
+.site-workshops.embedded .wrap{width:100%;max-width:none}
+.site-workshops.embedded main{padding:0 0 14px;min-height:0}
+.site-workshops.embedded footer{border:none;padding:4px 0 0}
+.site-workshops.embedded #work>.row:first-child>h1{font-size:19px}
+.site-checklist .sheet{border-color:var(--line);border-radius:15px}
+@media(min-width:1500px){.welcome-art{right:2%}}
+@media(max-width:1240px){.topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}.step-text{font-size:13.5px}.step-link{padding-inline:15px}}
+@media(max-width:1010px) and (min-width:871px), (max-width:740px){
+ .path-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path-steps li:after{display:none}
+ .path-steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .path-steps li:nth-child(odd){border-right:1px solid var(--line)}
+ .welcome-copy{width:72%;padding-block:25px}.welcome-art{right:-25px;width:40%}
+}
+@media(max-width:870px){
+ .site-program .sidebar{padding-block:12px;gap:12px}
+ .site-program .sidebar-bottom,.site-program .nav-group{display:none}
+ .site-program .topbar{padding-block:15px}
+ .site-program .mobilemenu{display:inline-flex;align-items:center;gap:7px}
+ .site-program .sidebar nav.expanded{max-height:none}
+}
+@media(max-width:680px){
+ body{font-size:15px}
+ .site-program .workspace>.topbar,.site-program .workspace>.course-progress,.site-program .workspace>main,.site-program .workspace>footer{padding-inline:16px}
+ .site-program .workspace>main{padding-top:17px}
+ .site-program .topbar h1{font-size:23px}.home-heading h2{font-size:22px}
+ .topic-list{grid-template-columns:minmax(0,1fr);gap:9px}
+ .topic-list a{padding:14px}.topic-list small{margin-top:3px}
+ .site-program .chapter-summary{font-size:14px}
+ .welcome-copy{width:100%;padding:24px 21px}
+ .welcome-kicker{font-size:10px;gap:7px;letter-spacing:.12em}
+ .welcome-art{width:154px;height:130px;top:-10px;right:-17px}
+ .site-program .welcome h2{font-size:36px;max-width:calc(100% - 88px);margin:12px 0}
+ .welcome-copy p{font-size:15px;max-width:none}
+ .welcome-actions{margin-top:18px;gap:6px 16px}
+ .welcome-actions a{font-size:13px}
+ .site-program .welcome-actions .btn{font-size:14px;padding:11px 15px;gap:9px}
+ .home-caption{font-size:14px}
+ .path-section,.workshop-shelf{margin-top:24px}
+ .path-steps{grid-template-columns:1fr}
+ .path-steps li:nth-child(odd){border-right:none}
+ .path-steps li+li{border-top:1px solid var(--line)}
+ .path-steps li:nth-child(-n+2){border-bottom:none}
+ .step-link{flex-direction:row;align-items:flex-start;gap:13px;padding:15px 16px}
+ .step-marker{height:38px;width:38px}
+ .step-copy{margin:0;gap:3px}
+ .step-text{font-size:14px}
+ .step-link strong{font-size:16px}
+ .path-progress{font-size:12px}
+ .site-chapters .choice,.site-lab .buttons button{font-size:15px}
+}
+@media(max-width:580px){.site-workshops .banner-symbol{display:none}}
+@media(max-width:560px){
+ .site-program .topbar{padding-block:13px 15px;gap:12px}
+ .utility-actions .utility-button{flex:auto;padding-inline:6px;gap:5px}
+}
+@media(max-width:380px){
+ .site-program .workspace>.topbar,.site-program .workspace>.course-progress,.site-program .workspace>main,.site-program .workspace>footer{padding-inline:11px}
+ .utility-actions{gap:5px}.utility-actions .utility-button{font-size:11px;padding-inline:4px;gap:4px}
+ .site-program .welcome h2{font-size:30px}
+ .welcome-copy{padding:22px 17px}.welcome-art{width:127px;top:-12px;right:-12px}
+ .welcome-kicker:before{display:none}.welcome-actions a{padding-bottom:0}
+}
+@media(max-width:339px){.utility-button span{display:none}.welcome-art{width:117px;right:-16px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}.site-program .sidebar,.site-program .topbar,.site-program .course-progress,.welcome-art{display:none!important}.site-program .layout{display:block}.site-program .welcome,.site-program .welcome h2,.welcome-copy p{background:white;color:#222}}
+

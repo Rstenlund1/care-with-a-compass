@@ -1,5 +1,15 @@
 # Care with a Compass
 
+**Version 11.1.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.1.0) · [Leadership Lab](https://rstenlund1.github.io/care-with-a-compass/?page=cases&v=11.1.0) · [Workshop library](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&v=11.1.0)
+
+Home shows the next unfinished step. The six lessons and their wrap-up lead to three Leadership Lab cases, an evidence journal and one 100-point final assessment. The lab introduction compares five settings before play. The optional workshops can be taught separately. Standalone workshop links still work.
+
+Home keeps progress. Start Over resets the course and planner while keeping enrollment and workshop practice. Switch Learner clears both sets of local records. Both resets require confirmation. Existing learner records continue to use the same storage keys.
+
+Run `node tests/course-navigation.cjs`, `node tests/workshop-state.cjs` and `node tests/workshops-v11.cjs` from the repository root to check navigation, saved practice and scenario logic.
+
+## Workshop pilot
+
 **Version 11.0.0 · Workshop pilot** | [Main course](https://rstenlund1.github.io/care-with-a-compass/?v=11.0.0) · [Staff workshops](https://rstenlund1.github.io/care-with-a-compass/workshops.html) · [Earthquake example](https://rstenlund1.github.io/care-with-a-compass/workshops.html?case=quake)
 
 The six optional workshops add 18 cases to the existing 12-case leadership lab. Pick one case or a shuffled class of three. Each case presents six decisions unless a critical choice ends play. A change in evidence can change the best response. Practice scores reflect the decision with the available facts. Modeled group size and qualified coverage use simplified license profiles. Read the case notes and primary sources before adapting to a real setting.

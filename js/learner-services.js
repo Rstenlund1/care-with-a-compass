@@ -3,7 +3,7 @@
 (function(global){
 "use strict";
 const STORAGE="cwc-learner-record-v1";
-const VERSION="11.0.0";
+const VERSION="11.1.0";
 const MAX_REPORTS=100;
 function baseline(){return {name:"",organization:"",consent:false,sessionId:"",registeredAt:"",completedAt:"",reports:[]};}
 function read(){try{const o=JSON.parse(localStorage.getItem(STORAGE)||"null");return o&&typeof o==="object"?{...baseline(),...o,reports:Array.isArray(o.reports)?o.reports.slice(-MAX_REPORTS).map(r=>r.kind==="chapter"&&!String(r.key||"").includes("-detailed-")&&r.status!=="sent"?{...r,status:"superseded"}:r):[]}:baseline();}catch(e){return baseline();}}
@@ -15,7 +15,7 @@ function endpoint(){return String(global.CWC_REPORT_ENDPOINT||"").trim();}
 function configured(){return /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint());}
 function enrollHero(){
  return '<form id="cwc-learner-form" class="hero-enroll-form" aria-label="Start your training">'
- +'<div class="hero-enroll-heading"><strong>Begin your training</strong><span>Enter your name to save your progress and receive your completion certificate.</span></div>'
+ +'<div class="hero-enroll-heading"><strong>Join the leadership course</strong><span>Use the name you want on your certificate when you complete the course.</span></div>'
  +'<div class="hero-enroll-fields">'
  +'<div class="hero-form-field"><label for="cwc-name">Your full name <span aria-hidden="true">*</span></label>'
  +'<input id="cwc-name" name="cwc-name" type="text" required minlength="2" maxlength="80" autocomplete="name" value="'+esc(record.name)+'" placeholder="First and last name"></div>'
@@ -23,7 +23,7 @@ function enrollHero(){
  +'<input id="cwc-organization" name="cwc-organization" type="text" maxlength="100" value="'+esc(record.organization)+'" placeholder="If applicable"></div>'
  +'</div>'
  +'<label class="hero-enroll-consent" for="cwc-agree"><input id="cwc-agree" type="checkbox" required '+(record.consent?'checked':'')+'><span>I agree to share my name, optional organization, chapter performance and assessment results with the program instructor through the reporting service. I will not include personal details about children, families, or staff in my responses.</span></label>'
- +'<div class="hero-enroll-bottom"><button type="submit" class="btn primary-light">Start Training →</button><span>Progress stays on this device. Reporting uses an instructor-configured service.</span></div>'
+ +'<div class="hero-enroll-bottom"><button type="submit" class="btn primary-light">Join and continue →</button><span>Progress stays on this device. Reporting uses an instructor-configured service.</span></div>'
  +'<p id="cwc-enroll-error" class="hero-enroll-error" role="alert"></p>'
  +'</form>';
 }
@@ -212,7 +212,7 @@ function certificatePrint(state,foundationReady,casesDone){
  +'<article class="certificate"><div><p class="brand">CARE WITH A COMPASS</p><p class="kicker">THE DIRECTOR&#39;S DESK · SUPERVISORY LEADERSHIP</p></div>'
  +'<div><h1 class="title">Certificate of Completion</h1><div class="kicker">PRESENTED TO</div><div class="named">'+esc(record.name)+'</div>'
  +(record.organization?'<p class="kicker">'+esc(record.organization)+'</p>':'')
- +'<p class="body">For completing the six guided leadership chapters, applied case simulations, the evidence journal, and the final assessment of <em>Care with a Compass: The Director&#39;s Desk</em>.</p></div>'
+ +'<p class="body">For completing the six guided leadership chapters, the Leadership Lab, the evidence journal and the final assessment of <em>Care with a Compass: The Director&#39;s Desk</em>.</p></div>'
  +'<div><div class="sign"><span>'+esc(when)+'<br><small>Date completed</small></span><span>Richard Lawrence Stenlund<br><small>Program creator</small></span></div>'
  +'<p class="disclaimer">This certificate acknowledges completion of an independent educational prototype. It does not establish professional competence, licensing, mandated-reporter certification or accredited continuing-education hours.</p></div>'
  +'</article></body></html>';
