@@ -259,7 +259,7 @@ function caseStage(c,index){
 }
 function casesView(){
  const guest=window.CWC_LEARNER&&!window.CWC_LEARNER.ready();
- return '<iframe id="consequenceLabFrame" class="course-frame" src="consequence-lab.html?v=11.1.0&embedded=1'+(guest?'&preview=1':'')+'" title="Leadership Lab settings and three cases" loading="eager"></iframe>'+
+ return '<iframe id="consequenceLabFrame" class="course-frame" src="consequence-lab.html?v=11.1.0&intro=1&embedded=1'+(guest?'&preview=1':'')+'" title="Leadership Lab settings and three cases" loading="eager"></iframe>'+
  '<div class="actions">'+(guest?'':'<a href="consequence-lab.html?v=11.1.0" target="_blank" rel="noopener noreferrer">Open the lab in a larger window</a>')+'</div>';
 }
 function guidedCasesView(){

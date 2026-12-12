@@ -100,3 +100,48 @@ assert.match(complete.html(),/print-completion-certificate/);
 complete.click('go-assessment');
 assert.match(complete.html(),/data-screen="assessment"/);
 console.log('Home, deep links, enrollment, lab preview, handoffs, return visits and learner resets passed.');
+
+// A returning learner can read the introduction without losing a branch or
+// changing the shuffled answer order. Exercise the actual inline Lab script.
+const labHtml=fs.readFileSync(path.join(__dirname,'../consequence-lab.html'),'utf8');
+const labScript=new vm.Script(labHtml.match(/<script>\s*([\s\S]+?)<\/script>/)[1]);
+const local=new Map();
+function openLab(){
+ const nodes={};
+ const node=id=>nodes[id]??={innerHTML:'',textContent:'',value:'',dataset:{},focus(){},classList:{add(){}}};
+ node('init').elements={namedItem:node};
+ node('type').value='preschool';
+ node('children').value='18';
+ node('staff').value='2';
+ node('infants').value='0';
+ const ctx=vm.createContext({
+  document:{getElementById:node,addEventListener(){},body:node('body')},
+  addEventListener(){},parent:{postMessage(){}},confirm:()=>false,
+  localStorage:{getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},
+  crypto:{getRandomValues:a=>a.fill(1975)},location:{origin:'https://example.test',search:'?embedded=1'},
+  MutationObserver:class{observe(){}},requestAnimationFrame(){},URLSearchParams
+ });
+ ctx.window=ctx;labScript.runInContext(ctx);
+ return {ctx,node,html:()=>node('app').innerHTML};
+}
+const first=openLab();
+assert.match(first.html(),/Who stays with the children/);
+assert.doesNotMatch(first.html(),/Resume case/);
+first.ctx.startFromForm();
+assert.match(first.html(),/Decision 1 of 6/);
+const original=local.get(lab);
+const back=openLab();
+assert.match(back.html(),/Resume case/);
+for(const [type,limit] of Object.entries({preschool:42,toddler:12,school:42,familySmall:8,familyLarge:14})){
+ back.node('type').value=type;
+ back.ctx.startingModelPreview();
+ assert.equal(back.node('labProfile').dataset.setting,type);
+ assert.equal(Number(back.node('children').max),limit);
+ assert.equal(back.node('familyFields').hidden,!type.startsWith('family'));
+}
+back.ctx.startFromForm(); // Cancel the request to replace the saved case.
+assert.equal(local.get(lab),original);
+back.ctx.resumeLab();
+assert.equal(back.html(),first.html());
+assert.equal(local.get(lab),original);
+console.log('Lab intro, five profile previews, replacement cancellation and exact case resume passed.');

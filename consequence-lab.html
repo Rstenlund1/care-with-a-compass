@@ -1919,6 +1919,26 @@ const programProfiles={
  familySmall:{name:'Small family child care home',icon:'home',rule:'homeCapacity',detail:'A provider cares for children in a home. The age mix matters. Model four infants alone, up to six children with no more than three infants, or up to eight under expanded capacity.'},
  familyLarge:{name:'Large family child care home',icon:'family',rule:'homeCapacity',detail:'With an assistant, model up to 12 children including up to four infants, or up to 14 under expanded capacity. Without an assistant, the small home limits apply.'}
 };
+// Opening the lab from the course always starts with orientation. Merely
+// comparing a different setting must never mutate the learner's saved run.
+let showLabIntro=window.parent!==window;
+function resumeLab(){
+ if(refreshStoredSession()||!session)return;
+ showLabIntro=false;
+ render();
+}
+function savedLabCard(){
+ if(!session)return '';
+ const item=session.case,profile=programProfiles[session.type];
+ const title=CASES.find(c=>c.id===item?.id)?.title||'Your session review';
+ const position=item?'Case '+(session.index+1)+' of 3 · '+(item.failed?'Case ended early':'Decision '+decisionNumber(item)+' of 6'+(item.answered?' · Feedback':'')):'All three cases finished';
+ return `<section class="lab-conditions" aria-labelledby="saved-heading">
+ <p class="eyebrow">Saved on this device</p>
+ <h2 id="saved-heading">${ESC(title)}</h2>
+ <div class="lab-launch"><button type="button" class="primary" onclick="resumeLab()">${item?'Resume case':'Review results'} ${setupIcon('arrow',19)}</button>
+ <p class="lab-note"><strong>${ESC(profile?.name||'Leadership Lab')}</strong><br>${ESC(position)}</p></div>
+ </section>`;
+}
 function labSetup(){
  const options=Object.entries(programProfiles).map(([id,p])=>`<option value="${id}">${p.name}</option>`).join('');
  const profiles=Object.values(programProfiles).map(p=>`<li>${setupIcon(p.icon)}<div><strong>${p.name}.</strong> ${p.detail} ${linkSource(p.rule)}</div></li>`).join('');
@@ -1929,7 +1949,9 @@ function labSetup(){
   <p>The chapters guide you through one skill at a time. Here you run the shift. A teacher calls out just as families arrive. Can you open? Who can step in? Choose a setting to see how your options change.</p></div>
   <aside><strong>3 cases · 6 decisions each</strong><p>Your choices shape what happens next. Complete all 18 decisions without a critical safety failure to move on to the evidence journal. Lab points show how you did and stay separate from your final score.</p></aside>
  </section>
- <section class="lab-conditions" aria-labelledby="lab-conditions-title"><h2 id="lab-conditions-title">Choose your starting conditions</h2>
+ ${savedLabCard()}
+ <section class="lab-conditions" aria-labelledby="lab-conditions-title"><h2 id="lab-conditions-title">${session?'Preview a different setup':'Choose your starting conditions'}</h2>
+ ${session?'<p class="lab-note" style="margin-bottom:14px">Explore any setting below. Your saved case stays as it is until you confirm a new session.</p>':''}
  <form id="init" onsubmit="event.preventDefault();startFromForm()">
  <div class="lab-row"><div><label for="type">Where are you supervising?</label>
  <select name="type" id="type" onchange="startingModelPreview()" aria-describedby="labProfile">${options}</select></div>
@@ -1950,7 +1972,7 @@ function labSetup(){
  </div><p id="startInfantsRule" class="lab-note" hidden></p>
  </fieldset>
  <p id="startRatioStatus" role="status" aria-atomic="true"></p><p id="formerr" class="unsafe" role="alert"></p>
- <div class="lab-launch"><button class="primary" type="submit">Start the first case ${setupIcon('arrow',19)}</button>
+ <div class="lab-launch"><button class="primary" type="submit">${session?'Start a new lab':'Start the first case'} ${setupIcon('arrow',19)}</button>
  <p class="lab-note">The lab draws three cases for your group. You can try a staffing shortage here. Check your license and program rules for real staffing decisions.</p></div>
  </form></section>
  <section class="lab-tools" aria-label="Practice resources"><a href="substitute-readiness-checklist.html" target="_blank" rel="noopener">${setupIcon('list',19)} Open or print the substitute readiness checklist</a>
@@ -2007,7 +2029,7 @@ function staffingModelControls(s){
 let enrollmentNeeded=window.parent!==window&&location.origin!=='null'&&new URLSearchParams(location.search).get('preview')==='1';
 window.addEventListener('message',e=>{
  if(e.source!==window.parent||e.origin!==location.origin||e.data?.app!=='cwc-course'||e.data.kind!=='begin-lab'||!enrollmentNeeded)return;
- enrollmentNeeded=false;startFromForm();
+ enrollmentNeeded=false;if(!refreshStoredSession())startFromForm();
 });
 function startFromForm(){
  const f=$('init');if(!f)return;
@@ -2019,6 +2041,8 @@ function startFromForm(){
   $('formerr').textContent=total<1?'Add a child or infant before starting the first case.':'Check the child count, infant mix and number of adults.';return;
  }
  if(enrollmentNeeded){parent.postMessage({app:'cwc-consequence-lab',kind:'register-lab'},location.origin);return;}
+ if(session&&!window.confirm('Replace your saved lab with three new cases? This removes your saved decisions for this lab. Your other course work stays on this device.'))return;
+ showLabIntro=false;
  window.__cwcInitialInfants=infants;prepare(type,total,staff);render();
 }
 function download(){let blob=new Blob([JSON.stringify({version:VERSION,sessionStartedWithVersion:session.version,session:session.seed,created:session.created,configuration:{type:session.type,children:session.startingChildren,staff:session.startingStaff,infants:session.infants||0},results:session.reports},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='care-with-a-compass-v'+VERSION+'-practice-record.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -2044,7 +2068,12 @@ function goToEvidence(event){
 }
 function render(){
  if(window.parent!==window&&location.origin!=='null')parent.postMessage({app:'cwc-consequence-lab',kind:'top'},location.origin);
- let el=$('app');if(!session){el.innerHTML=labSetup();startingModelPreview();return}
+ let el=$('app');
+ if(!session||showLabIntro){
+  el.innerHTML=labSetup();
+  if(session&&programProfiles[session.type])$('type').value=session.type;
+  startingModelPreview();return;
+ }
 let s=c();if(s&&s.failed){el.innerHTML='<section role="alert"><p class="eyebrow">Critical safety failure</p><h2 id="outcome" tabindex="-1">This case ended early</h2><p>'+ESC(s.failureReason)+'</p><p>'+(s.last?.why?'<strong>Why this choice failed:</strong> '+ESC(s.last.why):'')+'</p>'+(s.last?.source?'<p class="source">Review: '+liveReferenceLinks(s,s.last,true)+'</p>':'')+'<p>This case ends here. The points you earned are retained, but this session cannot earn lab completion.</p><button class="primary" onclick="finishFailedCase()">'+(session.index+1===session.order.length?'View session debrief':'Continue to next case')+'</button> <button onclick="reset()">Restart practice</button></section>'+instructions();$('outcome').focus();return}if(!s){const labPassed=session.reports.length===3&&session.reports.every(r=>!r.failed&&Array.isArray(r.log)&&r.log.length===6);if(labPassed&&window.parent!==window&&window.location.origin!=='null')window.parent.postMessage({app:'cwc-consequence-lab',kind:'lab-completed',mode:'unified',completed:labPassed},window.location.origin);let total=session.reports.reduce((x,r)=>x+r.score,0),max=54;el.innerHTML=`<section><p class="eyebrow">Leadership Lab · Review</p><h2 id="outcome" tabindex="-1">Session debrief</h2><p><strong>${labPassed?'Lab completion earned.':'Lab completion not earned. Complete three cases without a critical safety failure to earn credit.'}</strong></p><p><a href="substitute-readiness-checklist.html" target="_blank" rel="noopener">Review and print the Substitute Readiness Checklist</a></p><div class="stats"><div class="stat"><span>Process points</span><b>${total}/${max}</b></div><div class="stat"><span>Decisions answered</span><b>${session.reports.reduce((count,r)=>count+r.log.length,0)}/18</b></div><div class="stat"><span>Starting supervision model</span><b>${familyMode(session.type)?'Family home':'1:'+session.ratio}</b></div></div><p>Points reflect the decisions you made with the facts available at the time. An outside event can complicate a case without costing you points.</p>${session.reports.map((r,i)=>`<div class="card"><h3>${i+1}. ${ESC(r.title)} · ${r.failed?'Critical safety failure':r.score+'/18'}</h3>${r.failed?`<p class="err"><strong>Safety failure:</strong> ${ESC(r.failureReason)}</p>`:''}${r.failed?'':'<p class="small">Case detail: '+ESC(VARIANTS[r.id]?.find(v=>v[0]===r.variant)?.[1]||r.variant)+'</p>'}<p class="small">${countLabel(r.unsafe,'unsafe choice')} · ${countLabel(r.coverageAlerts,'staffing alert')}${r.courseCorrections?' · '+countLabel(r.courseCorrections,'later choice rated defensible or higher','later choices rated defensible or higher'):''}</p><details><summary>Review your choices and scores</summary><ol>${r.log.map(v=>`<li><b>${ESC(v.title)}</b><div>${ESC(v.choice)}${Number.isInteger(v.grade)?' ('+v.grade+'/3 points)':''}</div><div class="small">${ESC(v.why)}</div><div class="source">${stageReferenceLinks(v,r.id==='hospitalHandoff'?hospitalGuidance(SIX_STAGES[v.step-1],session.type):null,true)}</div></li>`).join('')}</ol></details></div>`).join('')}<div class="actions">${labPassed?`<a class="lab-next" href="index.html?page=evidence" target="_top" onclick="goToEvidence(event)">Continue to the evidence journal ${setupIcon('arrow',19)}</a>`:''}<button class="${labPassed?'':'primary'}" onclick="download()">Export anonymous decision record</button><button onclick="reset()">Start another practice session</button></div></section>${instructions()}<footer>Session ${session.seed.toString(16)} · ${ESC(VERSION)} · educational simulation, not medical, legal or licensure advice</footer>`;$('outcome').focus();return}
 let spec=CASES.find(q=>q.id===s.id),sc=s.answered?null:stage(s);if(!s.order&&!s.answered){let rs={rng:session.rng};s.order=shuffled(rs,sc.opts.map((_,i)=>i));session.rng=rs.rng;save()}
 let check=currentCoverage(s),compliant=check.ok;const intakeProjection=s.id==='staffingGap'&&s.intakePending;
