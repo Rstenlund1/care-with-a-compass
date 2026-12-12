@@ -1,14 +1,23 @@
 # Care with a Compass
 
-**Version 11.1.3 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.1.3) · [Leadership Lab](https://rstenlund1.github.io/care-with-a-compass/?page=cases&v=11.1.3) · [Workshop library](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&v=11.1.3)
+**Version 11.2.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.2.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.2.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
-[Can I Pick Up My Child?](https://rstenlund1.github.io/care-with-a-compass/?page=workshops&case=alert&v=11.1.3) separates police directions, program updates and verifying who can take a child home. The discussion note appears in the facilitator guide. Use [the master compass](images/compass-rose.svg) for every instance of the brand, including the course header, Home, workshop header and browser tab. The interface renders it with `CompassIcons.svg("compass", size)`.
+Choose any numbered chapter from Home, or resume your most recent unfinished chapter. All chapters open without enrollment. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach six health and safety topics through lessons, worked examples, hints and three branching scenarios each. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
-The course and workshop headers display the release number under the name. Home shows the next unfinished step. The six lessons and their wrap-up lead to three Leadership Lab cases, an evidence journal and one 100-point final assessment. The lab introduction compares five settings before play. The optional workshops can be taught separately. Standalone workshop links still work.
+Progress saves on this browser. Each of the 18 health and safety scenarios has its own saved decisions and feedback. Previous topic links and saved scenarios still work. The chapter engines share one navigation system. Use [the master compass](images/compass-rose.svg) for branding throughout the course.
 
-Home keeps progress. Start Over resets the course and planner while keeping enrollment and workshop practice. Switch Learner clears both sets of local records. Both resets require confirmation. Existing learner records continue to use the same storage keys.
+Home and All chapters keep progress. Start Over clears all chapters, scenarios, the final assessment, planner and pending reports while keeping enrollment. Switch Learner also removes enrollment. Both resets require confirmation. Chapter reports remain opt-in. No state continuing education, licensing or drill credit is awarded.
 
-Run `node tests/course-navigation.cjs`, `node tests/workshop-state.cjs` and `node tests/workshops-v11.cjs` from the repository root to check navigation, saved practice and scenario logic.
+Run these checks from the repository root.
+
+```
+node tests/course-navigation.cjs
+node tests/foundation-resume.cjs
+node tests/workshop-state.cjs
+node tests/workshops-v11.cjs
+```
+
+## Release history
 
 ## Workshop pilot
 

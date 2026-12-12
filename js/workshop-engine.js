@@ -1,4 +1,4 @@
-/* Care with a Compass 11.1.3. The simulation is deterministic within an attempt.
+/* Care with a Compass 11.2.0. The simulation is deterministic within an attempt.
    The opening roster, branch schedule and presentation order are renewed on replay.
    No randomness is used to decide which response is sound. */
 (function(root){
@@ -9,9 +9,31 @@ const types={
  I:['Infant center',4,'101416.5',12],F:['Small family child care home',6,'102416.5',8],
  L:['Large family child care home',12,'102416.5',14]
 };
-const settings={quake:'an accessibility walk with the next shift',fire:'a call to verify a relocation site',power:'a check of the backup supplies',pickup:'a pickup-list review',ride:'a check of the next trip’s seating chart',alert:'a family communication review',meal:'a food substitution review',med:'a check of the medication forms',sick:'a review of the illness log',sleep:'a review of the sleep records',cry:'a relief-staff briefing',tell:'a review of staff training dates',water:'a pool barrier inspection',lot:'a check of the arrival route',spill:'a spill-kit inventory',lice:'an admission policy review',bugs:'a meeting with the pest professional',rodent:'a food storage inspection'};
+// In each handoff, the person leaving would be out of sight of the children.
+// The task can wait. The facts about coverage, not the task, drive the decision.
+const settings={
+ quake:'The team wants to walk the new route from the rear exit to the outdoor meeting spot.',
+ fire:'A driver is at the curb to check where the group could board the evacuation bus.',
+ power:'The spare water containers are in a detached shed. Someone needs to check the supply there.',
+ pickup:'A parent wants to discuss a change to the pickup list in private.',
+ ride:'The trip driver has brought the van to the parking lot for a check of the child seats.',
+ alert:'A parent wants to talk privately about a message they received during the pickup delay.',
+ meal:'A new product has arrived. The cook wants someone to check the label with her in the kitchen before she accepts the delivery.',
+ med:'A parent wants to discuss a change to their child’s medication record in private.',
+ sick:'A parent has questions about their child’s illness report and asks to speak privately.',
+ sleep:'A parent asks to go over their baby’s sleep record in private.',
+ cry:'A caregiver who asked for relief yesterday wants a private conversation about how the team responded.',
+ tell:'The director has scheduled a private conversation about support for a staff member after a report. The required report has already been made.',
+ water:'The pool service technician wants to demonstrate the repaired gate latch in the back yard. The pool area is secured.',
+ lot:'A delivery driver is waiting outside to walk the proposed unloading route with a teacher.',
+ spill:'The cleanup is finished. A delivery of replacement supplies needs to be checked against the inventory in the locked supply room.',
+ lice:'A parent asks to talk in private about the head lice notice their child brought home.',
+ bugs:'A pest professional is waiting in the empty nap room to point out where the sample was found.',
+ rodent:'A maintenance worker wants to show a teacher the repaired opening behind the shelves in the pantry.'
+};
+const privateMeetings=new Set(['pickup','alert','med','sick','sleep','cry','tell','lice']);
 function random(seed){let x=seed>>>0||3737;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
-function shuffle(a,r){const b=a.slice();for(let i=b.length-1;i;i--){let j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function shuffle(a,r){const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function fresh(){return globalThis.crypto?.getRandomValues?.(new Uint32Array(1))[0]||Math.floor(Math.random()*4294967295)||17}
 function bounds(id,t){
  const infant=['sleep','cry'].includes(id), home='FL'.includes(t);
@@ -47,18 +69,28 @@ function staffing(s){
  const {n,a,t,i}=s.p,home='FL'.includes(t),[label,ratio,sec]=types[t];
  const task=settings[s.id];
  const removable=a>1&&check(s.id,{...s.p,a:a-1}).ok;
- const staff=home?(a===1?'the licensee':(a===2?'the assistant':'one assistant')):'one teacher';
- const release=a===1?"Step away briefly to do the task while the children continue the activity on their own.":`Release ${staff} after a face-to-face handoff and a count with those staying.`;
- const hold='Keep the current team together until qualified relief arrives or attendance falls.';
- const change=removable?'The adults staying can cover every child in the same room. All remaining qualifications and site conditions are met.':'No relief has arrived. The team has no special staffing exception.';
- const after=`${n} ${t==='I'?'infants':'children'} would be with ${a-1} eligible ${a===2?'adult':'adults'}.`;
+ const role=home?(a===1?'the licensee':(a===2?'the assistant':'one assistant')):'one teacher';
+ const meeting=privateMeetings.has(s.id);
+ const location=home?'a separate room down the hall':'the office';
+ const reason=meeting?'The only private space is '+location+', out of sight of the children.':'You can’t see the children from there.';
+ const subject=t==='I'?'infants':'children';
+ const group=home?n+' children'+(i?', including '+i+' under age two':' aged two or older'):n+' '+(t==='S'?'':'awake ')+subject+' in one room';
+ const awake=home?' All the children are awake.':'';
+ const adults=home?(a===1?'The licensee is the only adult supervising':a===2?'The licensee and one assistant are supervising':'The licensee and '+(a-1)+' assistants are supervising'):(a===1?'One teacher is supervising':['','','Two','Three','Four','Five','Six','Seven','Eight'][a]+' teachers are supervising');
+ const departure=home?(a===1?'the licensee':'an assistant'):'a teacher';
+ const left=a===1?'No adult would be left to supervise.':(a===2?'One adult':(a-1)+' adults')+' would remain with '+n+' '+subject+'.';
+ const condition=home&&a>1?' The licensee will stay with the children.':'';
+ const action=s.id==='sleep'?'meet with the parent now':'step out now';
+ const q=`${task} ${reason} ${adults} ${group}.${awake}${condition} No extra staff are available. Can ${departure} ${action}?`;
+ const release=`Release ${role} once ${a===2?'the other adult counts the children and agrees':'the adults staying behind count the children and agree'} to take over.`;
+ const hold=a===1?'Keep supervising. Wait until a qualified person takes over or all the children have gone home.':'Keep everyone with the group until qualified help arrives or attendance drops enough to free someone.';
+ const calculation=home?'':' With '+n+' awake '+subject+', this example calls for '+Math.ceil(n/ratio)+(n<=ratio?' qualified teacher.':' qualified teachers.');
  const refs=[[`California Title 22 · §${sec}, ${label.toLowerCase()}`,'https://www.law.cornell.edu/regulations/california/22-CCR-'+sec],
  [home?'Home supervision · §102417':'Center supervision · §101229','https://www.law.cornell.edu/regulations/california/22-CCR-'+(home?'102417':'101229')]];
- return {q:`On another day back at the program, the same group is awake indoors. You need ${staff} away from the group for ${task}. ${change} What is the earliest safe way to begin?`,
- hint:home?'Remove one adult on paper. Does the remaining team meet this age mix, with the licensee still present?':'Recalculate with one fewer qualified teacher. Who actually accepts supervision?',
- choices:removable?[[release,after+' The model permits this after the confirmed transfer. Keep the group in sight.'],[hold,after+' Waiting protects supervision, but under these stated conditions the confirmed handoff can happen now.'],['Send the adult to the task as soon as the staffing sheet shows enough coverage.','A headcount on paper cannot transfer responsibility. Verify who has accepted each child.']]:
- [[hold,after+' This would leave the group below the modeled minimum. Delay the separate task.'],['Schedule the task for the expected arrival time of the next adult and keep supervising for now.','Supervision continues for now. Verify the relief adult’s eligibility and actual arrival before leaving.'],[release,after+' A verbal handoff cannot supply missing coverage. This would leave children without the required supervision.']],
- refs:[],extraLinks:refs,stop:removable?[]:[2],middle:removable?2:1};
+ return {q,
+ hint:home?'Count the children under two. Who will supervise the group if one adult steps out?':'Count only the teachers who would still be in the room. Who will take over responsibility for the children?',
+ choices:removable?[[release,left+calculation+' That covers the group. Agree on who is watching each child before anyone leaves.'],[hold,left+' Waiting is safe, but the team already has enough coverage for a confirmed handoff.'],['Let the adult step out once the schedule shows enough staff, then check in when they return.','The schedule can’t tell you who is actually watching each child. Count the children and confirm the handoff first.']]:
+ [[hold,left+calculation+' That would leave the group without enough supervision. The '+(meeting?'conversation':'task')+' can wait.'],['Arrange for help at a specific time and plan to leave at that time.','Scheduling help is a start. Check that the relief person is qualified, present and ready to take over before leaving.'],[a===1?'Give the children a quiet activity and step out for just a minute.':'Ask the adults staying to watch everyone and step out for just a minute.',left+' A brief absence still leaves the children without enough supervision.']],refs:[],extraLinks:refs,stop:removable?[]:[2],middle:removable?2:1};
 }
 function scene(s){
  const c=cases[s.id],n=s.log.length,prev=s.log[n-1];

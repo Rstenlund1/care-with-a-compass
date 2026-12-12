@@ -21,13 +21,20 @@ function boot(search='', records={}) {
  function fire(type,ev){for(const fn of events[type]||[])fn(ev)}
  function node(id){
   return nodes[id]??={innerHTML:'',dataset:{},style:{},classList:{toggle(){}},
-   contentWindow:{postMessage(m){messages.push(m)}},focus(){},setAttribute(){},
+   contentWindow:{postMessage(m){messages.push(m)}},focus(){this.focused=true},
+   scrollIntoView(){this.scrolled=true},setAttribute(attr,v){this[attr]=v},
    addEventListener(){},querySelector(){return null},showModal(){this.open=true},close(){this.open=false}};
  }
- const location = {search,origin:'https://example.test'};
+ const location = {origin:'https://example.test'};
+ const replace=(_a,_b,url)=>{
+  const parts=new URL(url,location.origin);
+  location.search=parts.search;
+  location.hash=parts.hash;
+ };
+ replace(null,null,search);
  const context = {console,location,URLSearchParams,localStorage:store,sessionStorage:store,
-  scrollTo(){},confirm:()=>true,requestAnimationFrame(){},setTimeout(){},crypto:global.crypto,
-  addEventListener:listen,history:{replaceState(a,b,v){location.search=v}},
+  scrollTo(){},confirm:()=>true,requestAnimationFrame(fn){fn()},setTimeout(){},crypto:global.crypto,
+  addEventListener:listen,history:{replaceState:replace,pushState:replace},
   document:{getElementById:node,querySelector:s=>node(s.replace(/^#/,'')),querySelectorAll:()=>[],addEventListener:listen,body:node('body')}};
  context.window=context;
  vm.createContext(context);
@@ -35,13 +42,16 @@ function boot(search='', records={}) {
   const file=path.join(__dirname,'../js',name+'.js');
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
  }
- return {node,context,data,messages,html:()=>node('app').innerHTML,
-  click(action,page){fire('click',{target:{closest:s=>s==='button[data-action]'?{dataset:{action,page}}:null}})},
-  from(frame,app,kind,origin=location.origin){fire('message',{origin,source:node(frame).contentWindow,data:{app,kind}})}};
+ return {node,context,data,messages,fire,location,html:()=>node('app').innerHTML,
+  click(action,page,chapter){fire('click',{target:{closest:s=>s==='button[data-action]'?{dataset:{action,page,chapter}}:null}})},
+  pop(url){replace(null,null,url);fire('popstate',{})},
+  from(frame,app,kind,params={},origin=location.origin){fire('message',{origin,source:node(frame).contentWindow,data:{app,kind,...params}})}};
 }
 const guest = boot('',{[course]:{page:'chapters'}});
 assert.match(guest.html(),/id="welcome-title">Care with a Compass/);
-assert.doesNotMatch(guest.html(),/chaptersFrame|Staff Culture/i);
+assert.doesNotMatch(guest.html(),/chaptersFrame|workshopFrame|workshop library|workshop-library|step-link/i);
+assert.match(guest.html(),/0 of 12 complete/);
+assert.match(guest.html(),/Start Chapter 1/);
 // Match the visible release to the page metadata on both entry points.
 const entry=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const release=entry.match(/name="application-version" content="([0-9.]+)"/)[1];
@@ -64,37 +74,189 @@ for(const file of ['index','chapters','consequence-lab','workshops','substitute-
  assert.equal(html.match(/<link rel="icon"[^>]*href="([^"]+)"/)[1],iconSrc);
  if(file==='workshops')assert.equal(html.match(/class="brand"[^>]*><img [^>]*src="([^"]+)"/)[1],iconSrc);
 }
-assert.equal(guest.html().match(/class="step-link/g).length,4);
-assert.equal(guest.html().match(/class="topic-icon /g).length,6);
-assert(guest.html().indexOf('id="workshop-library"')>guest.html().indexOf('class="path-steps"'));
+// The six topic titles and legacy links must follow the actual catalog order.
+const topicContext={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../js/workshop-cases.js'),'utf8'),topicContext);
+const topics=topicContext.window.CWC_WORKSHOPS;
+assert.equal(topics.length,6);
+function chapterButtons(page){
+ const buttons=[...page.html().matchAll(/<button\b[^>]*data-action="chapter"[^>]*data-chapter="(\d+)"[^>]*>/g)];
+ assert.deepEqual(buttons.map(m=>Number(m[1])),Array.from({length:12},(_,i)=>i+1));
+ assert(buttons.every(m=>!m[0].includes('disabled')));
+}
+function iframe(page){
+ const match=page.html().match(/<iframe\b[^>]*src="([^"]+)"/);
+ assert(match,'Expected an embedded lesson');
+ return new URL(match[1].replaceAll('&amp;','&'),page.location.origin);
+}
+function atChapter(page,n){
+ assert(!page.node('course-signup').open,'Accessing chapter '+n+' required enrollment');
+ assert.match(page.html(),/data-screen="chapters"/);
+ const frame=iframe(page);
+ if(n<=6){
+  assert.equal(frame.pathname,'/chapters.html');
+  assert.equal(frame.searchParams.get('chapter'),String(n));
+ }else{
+  assert.equal(frame.pathname,'/workshops.html');
+  assert.equal(frame.searchParams.get('class'),topics[n-7].key);
+ }
+ assert.match(page.html(),/data-action="all-chapters"/);
+}
+chapterButtons(guest);
+const menu=guest.html().match(/<nav id="mainNav"[^>]*>(.*?)<\/nav>/s)[1];
+assert.doesNotMatch(menu,/workshop|evidence journal|leadership lab/i);
+assert.match(menu,/All chapters/);
+assert.match(menu,/Final assessment/);
 assert.deepEqual([...guest.html().matchAll(/class="utility-button[^"]*" data-action="([^"]+)"/g)].map(m=>m[1]),['home','start-over','switch-learner']);
 guest.click('start-training');
+atChapter(guest,1);
+guest.click('all-chapters');
+assert.equal(guest.location.hash,'#chapters');
+assert(guest.node('chapters').scrolled&&guest.node('chapters').focused);
+for(const n of [12,3,8,5,10,1,11,2,9,4,7,6]){
+ chapterButtons(guest);
+ guest.click('chapter',null,String(n));
+ atChapter(guest,n);
+ assert.equal(new URLSearchParams(guest.location.search).get('chapter'),String(n));
+ atChapter(boot('?chapter='+n),n);
+ guest.click('all-chapters');
+}
+assert(!guest.data.has(learner));
+assert(!guest.data.has(chapters)&&!guest.data.has(workshops)&&!guest.data.has(lab));
+assert.match(guest.html(),/0 of 12 complete/);
+guest.click('go-assessment');
 assert(guest.node('course-signup').open);
 guest.click('close-registration');
-guest.click('nav','cases');
-assert.match(guest.html(),/embedded=1&preview=1/);
-guest.from('consequenceLabFrame','cwc-consequence-lab','register-lab','https://other.test');
-assert(!guest.node('course-signup').open);
-guest.from('consequenceLabFrame','cwc-consequence-lab','register-lab');
-assert(guest.node('course-signup').open);
-guest.click('close-registration');
-guest.click('home');
 guest.click('nav','staff');
 assert.match(guest.html(),/budget/);
-assert.match(boot('?page=workshops&class=pests').html(),/workshops\.html\?[^"]*class=pests/);
-assert.match(boot('?chapter=5').html(),/chapters\.html\?[^"]*chapter=5/);
+// A guest deliberately requesting a report can enroll and return to the same
+// chapter. No chapter report is queued merely by navigating or enrolling.
+const opted=boot('?chapter=3',{[chapters]:{chapter:3,done:[3]}});
+const request={payload:{chapter:3}};
+opted.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request,'https://other.test');
+assert(!opted.node('course-signup').open);
+opted.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request);
+assert(opted.node('course-signup').open);
+opted.node('cwc-name').value=profile.name;
+opted.node('cwc-agree').checked=true;
+opted.fire('submit',{target:{id:'cwc-learner-form'},preventDefault(){}});
+atChapter(opted,3);
+assert.deepEqual(JSON.parse(opted.data.get(learner)).reports,[]);
+const earlySix=boot('',{[chapters]:{chapter:6,done:[6],phase:'chapter-submit'},[course]:{lastChapter:6}});
+earlySix.click('start-training');
+atChapter(earlySix,1);
+earlySix.click('all-chapters');
+earlySix.click('chapter',null,6);
+atChapter(earlySix,6);
+assert(!iframe(earlySix).searchParams.has('wrap'));
+for(const url of ['#chapters','?page=chapters','?page=workshops','?page=workshops&class=unknown']){
+ const index=boot(url);
+ chapterButtons(index);
+ assert(index.node('chapters').scrolled);
+}
+for(const url of ['?chapter=-1','?chapter=13','?chapter=3.5','?chapter=bogus'])chapterButtons(boot(url));
+for(const [i,topic] of topics.entries()){
+ atChapter(boot('?page=workshops&class='+topic.key),i+7);
+ for(const c of topic.items){
+  const linked=boot('?page=workshops&case='+c.id);
+  atChapter(linked,i+7);
+  assert.equal(iframe(linked).searchParams.get('case'),c.id);
+ }
+}
+const polluted=iframe(boot('?chapter=12&case=alert&stage=unknown&inject=value'));
+for(const name of ['case','stage','inject'])assert(!polluted.searchParams.has(name));
 
-const returning = boot('',{[learner]:profile,[chapters]:{chapter:1,done:[1],phase:'chapter-submit'},
- [workshops]:{run:{id:'quake',mode:'end'},queue:['power'],completed:[]}});
-assert.match(returning.html(),/Continue with Chapter 2/);
-assert.match(returning.html(),/Continue your workshop/);
+// Embedded chapter changes update reload, forward and Back destinations.
+const nav=boot('?chapter=1');
+const base=(kind,params,origin)=>nav.from('chaptersFrame','care-with-a-compass',kind,params,origin);
+base('chapter-active',{chapter:2,phase:'question'},'https://other.test');
+assert.equal(nav.location.search,'?chapter=1');
+base('chapter-active',{chapter:2,phase:'question'});
+assert.equal(nav.location.search,'?chapter=2&resume=1');
+assert.equal(JSON.parse(nav.data.get(course)).lastChapter,2);
+assert.match(nav.node('chapter-links').outerHTML,/go-evidence/);
+nav.data.set(chapters,JSON.stringify({done:[1,2]}));
+base('chapter-progress');
+assert.match(nav.node('cwc-progress-text').textContent,/1 of 12 complete/);
+base('open-evidence');
+assert.match(nav.html(),/data-screen="evidence"/);
+assert(!nav.node('course-signup').open);
+nav.click('view-lesson');
+atChapter(nav,2);
+nav.click('go-evidence');
+nav.click('complete-lesson');
+for(const item of nav.context.CWC_V92_DATA.evidence){
+ nav.fire('change',{target:{dataset:{change:'evidence',id:item.id},value:item.answer}});
+}
+nav.click('review-evidence');
+assert.equal(JSON.parse(nav.data.get(course)).evidenceReviewed,true);
+assert.match(nav.html(),/2 of 12 complete/);
+nav.click('journey-next');
+atChapter(nav,3);
+nav.pop('?page=overview#chapters');
+chapterButtons(nav);
+nav.pop('?chapter=6');
+atChapter(nav,6);
+base('open-lab');
+assert.match(nav.html(),/id="consequenceLabFrame"/);
+assert.doesNotMatch(nav.html(),/preview=1/);
+assert(!nav.node('course-signup').open);
+nav.from('consequenceLabFrame','cwc-consequence-lab','next-chapter',{},'https://other.test');
+assert.match(nav.html(),/id="consequenceLabFrame"/);
+nav.from('consequenceLabFrame','cwc-consequence-lab','next-chapter');
+atChapter(nav,7);
+const field=(kind,params,origin)=>nav.from('workshopFrame','cwc-workshop',kind,params,origin);
+field('route',{query:'class=disaster&stage=guide'});
+assert.equal(nav.location.search,'?chapter=7&stage=guide');
+field('route',{query:'class=disaster&stage=scenarios&case=quake&resume=1'});
+const browserReload=boot(nav.location.search);
+atChapter(browserReload,7);
+assert.equal(iframe(browserReload).searchParams.get('case'),'quake');
+assert.equal(iframe(browserReload).searchParams.get('resume'),'1');
+field('next',{chapter:7},'https://other.test');
+field('next',{chapter:8});
+atChapter(nav,7);
+for(let n=7;n<12;n++){
+ field('next',{chapter:n});
+ atChapter(nav,n+1);
+}
+field('next',{chapter:12});
+assert(nav.node('course-signup').open);
+nav.click('close-registration');
+field('chapters');
+chapterButtons(nav);
+assert.equal(nav.location.hash,'#chapters');
+
+// The home action should pick up the most recent unfinished activity, and
+// choosing a different chapter must not change any previously saved attempt.
+const draft={id:'quake',mode:'feedback',log:[{grade:2}],seed:7654};
+const legacy={run:draft,queue:['power'],completed:[]};
+const returning=boot('',{[learner]:profile,[chapters]:{chapter:1,done:[1],phase:'chapter-submit'},
+ [workshops]:legacy});
+assert.match(returning.html(),/Resume Chapter 7/);
 returning.click('start-training');
-assert.match(returning.html(),/chapters\.html\?[^"]*resume=1/);
-returning.from('chaptersFrame','care-with-a-compass','open-lab');
-assert.match(returning.html(),/id="consequenceLabFrame"/);
-assert.doesNotMatch(returning.html(),/preview=1/);
-returning.from('consequenceLabFrame','cwc-consequence-lab','open-journal');
-assert.match(returning.html(),/data-screen="evidence"/);
+atChapter(returning,7);
+assert.equal(iframe(returning).searchParams.get('case'),'quake');
+const legacyLink=boot('?page=workshops&resume=1',{[workshops]:legacy});
+atChapter(legacyLink,7);
+assert.equal(iframe(legacyLink).searchParams.get('resume'),'1');
+const multi={...legacy,runs:{quake:draft,bugs:{id:'bugs',mode:'play',log:[]}},
+ lastCase:{disaster:'quake',pests:'bugs'},stages:{disaster:'scenarios',pests:'scenarios'},lastKey:'pests'};
+const mixed=boot('',{[workshops]:multi,[chapters]:{chapter:4,phase:'answered',done:[1]},[course]:{lastChapter:4}});
+assert.match(mixed.html(),/Resume Chapter 4/);
+mixed.click('start-training');
+atChapter(mixed,4);
+assert.equal(iframe(mixed).searchParams.get('resume'),'1');
+for(const [n,id] of [[12,'bugs'],[7,'quake'],[12,'bugs']]){
+ mixed.click('all-chapters');
+ mixed.click('chapter',null,n);
+ atChapter(mixed,n);
+ assert.equal(iframe(mixed).searchParams.get('case'),id);
+ assert.equal(iframe(mixed).searchParams.get('resume'),'1');
+ mixed.click('home');
+ assert(mixed.html().includes('Resume Chapter '+n));
+}
+assert.equal(mixed.data.get(workshops),JSON.stringify(multi));
 returning.click('home');
 returning.context.confirm=()=>false;
 returning.click('start-over');
@@ -102,26 +264,52 @@ returning.click('switch-learner');
 assert(returning.data.has(chapters)&&returning.data.has(learner)&&returning.data.has(workshops));
 returning.context.confirm=()=>true;
 returning.click('start-over');
-assert(!returning.data.has(chapters)&&returning.data.has(learner)&&returning.data.has(workshops));
+assert(!returning.data.has(chapters)&&returning.data.has(learner)&&!returning.data.has(workshops));
+returning.data.set(workshops,JSON.stringify(legacy));
 returning.click('switch-learner');
 assert(!returning.data.has(workshops)&&!returning.data.has(learner));
-const progress = {[learner]:profile,[chapters]:finishedLessons};
-assert.match(boot('',progress).html(),/Continue to the Leadership Lab/);
+
+// Original leadership credit survives the upgrade. New chapter completion
+// depends on all three scenarios, independent of the final assessment.
+const progress={[learner]:profile,[chapters]:{done:[1,2,3,4,5,6]}};
+let review=boot('',progress);
+assert.match(review.html(),/4 of 12 complete/);
+review.click('start-training');
+assert.match(review.html(),/data-screen="evidence"/);
+progress[course]={evidenceReviewed:true};
+review=boot('',progress);
+review.click('start-training');
+assert.equal(iframe(review).searchParams.get('wrap'),'1');
+progress[chapters]=finishedLessons;
+review=boot('',progress);
+assert.match(review.html(),/5 of 12 complete/);
+review.click('start-training');
+assert.match(review.html(),/id="consequenceLabFrame"/);
 progress[lab]=finishedLab;
 const replay=boot('',progress);
-assert.match(replay.html(),/Continue to the evidence journal/);
+assert.match(replay.html(),/6 of 12 complete/);
 replay.data.delete(lab);
 replay.click('home');
-assert.match(replay.html(),/Continue to the evidence journal/);
-progress[course]={evidenceReviewed:true};
-assert.match(boot('',progress).html(),/Continue to the final assessment/);
+assert.match(replay.html(),/6 of 12 complete/);
+assert.match(replay.html(),/Start Chapter 7/);
 progress[course].assessment={submitted:true};
 const complete=boot('',progress);
-assert.match(complete.html(),/4 of 4 steps complete/);
+assert.match(complete.html(),/6 of 12 complete/);
 assert.match(complete.html(),/print-completion-certificate/);
 complete.click('go-assessment');
 assert.match(complete.html(),/data-screen="assessment"/);
-console.log('Home, deep links, enrollment, lab preview, handoffs, return visits and learner resets passed.');
+const past={};
+for(const topic of topics){
+ for(const c of topic.items)past[c.id]={done:true};
+}
+progress[workshops]={past};
+const all=boot('',progress);
+assert.match(all.html(),/12 of 12 complete/);
+assert.match(all.html(),/View my results/);
+assert.match(all.html(),/print-completion-certificate/);
+past.bugs.done=false;
+assert.match(boot('',progress).html(),/11 of 12 complete/);
+console.log('All 12 chapter buttons, legacy links, resume, browser history, handoffs, progress, certificate and learner resets passed.');
 
 // A returning learner can read the introduction without losing a branch or
 // changing the shuffled answer order. Exercise the actual inline Lab script.

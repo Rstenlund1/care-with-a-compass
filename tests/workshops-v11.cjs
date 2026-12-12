@@ -138,6 +138,13 @@ function testRosters(c,t) {
     const d=scene(s);
     assert.equal(d.k,'staffing');
     assert(!d.q.includes('undefined'));
+    assert.match(d.q,/out of sight|can’t see the children/);
+    assert.doesNotMatch(d.q,/on another day back|all remaining qualifications|need one teacher away/i);
+    if(id==='sleep'){
+      assert.match(d.q,/parent.*sleep record in private/);
+      assert(d.q.includes(t==='I'?'the office':'a separate room'));
+      assert.match(d.q,/meet with the parent now/);
+    }
     d.links.forEach(validateLink);
     assert.equal(d.stop.includes(2),a-1<need);
     assert.equal(d.middle,a-1<need?1:2);
