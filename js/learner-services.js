@@ -2,56 +2,31 @@
    Public website code never contains an email password or private API key. */
 (function(global){
 "use strict";
-const STORAGE="cwc-learner-record-v1";
-const VERSION="11.3.1";
+const access=global.CWC_ACCESS;
+if(!access?.active())return;
+const STORAGE=access.key("cwc-learner-record-v1");
+const VERSION="11.4.0";
 const MAX_REPORTS=100;
 function baseline(){return {name:"",organization:"",consent:false,sessionId:"",registeredAt:"",completedAt:"",reports:[]};}
 function read(){try{const o=JSON.parse(localStorage.getItem(STORAGE)||"null");return o&&typeof o==="object"?{...baseline(),...o,reports:Array.isArray(o.reports)?o.reports.slice(-MAX_REPORTS).map(r=>r.kind==="chapter"&&!String(r.key||"").includes("-detailed-")&&r.status!=="sent"?{...r,status:"superseded"}:r):[]}:baseline();}catch(e){return baseline();}}
 let record=read(),sendingPromise=null;
-function write(){try{localStorage.setItem(STORAGE,JSON.stringify(record));}catch(e){/* A browser that blocks storage cannot preserve course reports. */}}
+function write(){if(!access.active())return;try{localStorage.setItem(STORAGE,JSON.stringify(record));}catch(e){/* A browser that blocks storage cannot preserve course reports. */}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function ready(){return record.consent===true&&record.name.trim().length>=2;}
+function ready(){return access.active()&&typeof record.name==="string"&&record.name.trim().length>=2;}
 function endpoint(){return String(global.CWC_REPORT_ENDPOINT||"").trim();}
 function configured(){return /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint());}
-function enrollHero(){
- return '<form id="cwc-learner-form" class="hero-enroll-form" aria-label="Start your training">'
- +'<div class="hero-enroll-heading"><strong>Join the leadership course</strong><span>Use the name you want on your certificate when you complete the course.</span></div>'
- +'<div class="hero-enroll-fields">'
- +'<div class="hero-form-field"><label for="cwc-name">Your full name <span aria-hidden="true">*</span></label>'
- +'<input id="cwc-name" name="cwc-name" type="text" required minlength="2" maxlength="80" autocomplete="name" value="'+esc(record.name)+'" placeholder="First and last name"></div>'
- +'<div class="hero-form-field"><label for="cwc-organization">Company or center <span>(optional)</span></label>'
- +'<input id="cwc-organization" name="cwc-organization" type="text" maxlength="100" value="'+esc(record.organization)+'" placeholder="If applicable"></div>'
- +'</div>'
- +'<label class="hero-enroll-consent" for="cwc-agree"><input id="cwc-agree" type="checkbox" required '+(record.consent?'checked':'')+'><span>I agree to share my name, optional organization, chapter performance and assessment results with the program instructor through the reporting service. I will not include personal details about children, families, or staff in my responses.</span></label>'
- +'<div class="hero-enroll-bottom"><button type="submit" class="btn primary-light">Join and continue →</button><span>Progress stays on this device. Reporting uses an instructor-configured service.</span></div>'
- +'<p id="cwc-enroll-error" class="hero-enroll-error" role="alert"></p>'
- +'</form>';
-}
-function enroll(){
- const name=String(document.getElementById("cwc-name")?.value||"").trim().replace(/\s+/g," ").slice(0,80);
- const organization=String(document.getElementById("cwc-organization")?.value||"").trim().slice(0,100);
- const consent=!!document.getElementById("cwc-agree")?.checked;
- const error=document.getElementById("cwc-enroll-error");
- if(name.length<2||!consent){if(error)error.textContent="Enter your name and acknowledge the reporting notice before continuing.";return false;}
- const changed=record.name!==name;
- record.name=name;record.organization=organization;record.consent=true;
- if(!record.sessionId||changed){record.sessionId="cw"+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
- record.registeredAt=record.registeredAt||new Date().toISOString();
- write();if(configured())void flush();
- return true;
-}
 function notice(){
  if(!ready())return "";
  const left=record.reports.filter(x=>x.status==="pending").length;
  return '<div class="learner-status"><strong>Participant:</strong> '+esc(record.name)+(record.organization?" · "+esc(record.organization):"")
- +(configured()?(left?' · '+left+' report(s) awaiting delivery':' · Instructor reporting connected'):' · Email reporting awaits instructor setup')
+ +(configured()&&record.consent?(left?' · '+left+' report(s) awaiting delivery':' · Instructor reporting connected'):' · Progress saved in this browser')
  +'</div>';
 }
 function reportText(detail){
  return Object.entries(detail||{}).map(([k,v])=>k+": "+(Array.isArray(v)?v.join("; "):String(v??""))).join("\n").slice(0,14000);
 }
 function queue(kind,key,title,detail,autoSend=true){
- if(!ready()||record.reports.some(r=>r.key===key))return false;
+ if(!ready()||(kind!=="chapter"&&!record.consent)||record.reports.some(r=>r.key===key))return false;
  record.reports.push({kind,key,title:String(title).slice(0,100),detail,createdAt:new Date().toISOString(),status:"pending"});
  record.reports=record.reports.slice(-MAX_REPORTS);write();
  if(configured()&&autoSend)void flush();return true;
@@ -95,15 +70,17 @@ function reportError(ch){
  return r?.status==="sent"?"":String(r?.error||"").slice(0,350);
 }
 function flush(targetKey=null){
- if(!ready()||!configured())return Promise.resolve();
+ if(!ready()||!configured()||(!record.consent&&!targetKey))return Promise.resolve();
  if(sendingPromise)return sendingPromise.then(()=>flush(targetKey));
  // Defer queue processing to a microtask. The promise must be assigned before
  // the empty-queue path can finish, or future submissions may recurse forever.
  sendingPromise=Promise.resolve().then(async()=>{
+  if(!ready())return;
   const list=(targetKey
    ?record.reports.filter(x=>x.key===targetKey&&x.status!=="sent"&&x.status!=="superseded")
    :record.reports.filter(x=>x.status==="pending"&&x.kind!=="chapter")).slice(0,20);
   for(const item of list){
+   if(!ready()||!record.reports.includes(item))break;
    try{
     const detail=item.detail||{};
     const compact={...detail};
@@ -221,7 +198,6 @@ function certificatePrint(state,foundationReady,casesDone){
  tab.document.open();tab.document.write(html);tab.document.close();return true;
 }
 function resetProgress(){record.reports=[];record.completedAt="";record.sessionId="cw"+Date.now().toString(36)+Math.random().toString(36).slice(2,9);write();}
-function forgetLearner(){try{localStorage.removeItem(STORAGE);}catch(e){}record=baseline();}
-global.CWC_LEARNER={ready,enrollHero,enroll,notice,queue,flush,reportError,resetProgress,forgetLearner,chapterCompleted,submitChapter,assessmentSubmitted,facilitatorReviewed,certificateEligible,certificateAction,certificatePrint,profile:()=>({...record})};
-if(configured()&&ready())global.addEventListener("load",()=>void flush());
+global.CWC_LEARNER={ready,notice,queue,flush,reportError,resetProgress,chapterCompleted,submitChapter,assessmentSubmitted,facilitatorReviewed,certificateEligible,certificateAction,certificatePrint,profile:()=>({...record})};
+if(configured()&&ready()&&record.consent)global.addEventListener("load",()=>void flush());
 })(window);

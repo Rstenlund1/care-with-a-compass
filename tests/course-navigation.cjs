@@ -9,14 +9,16 @@ const chapters = 'care-with-a-compass-supervisor-v72-72q';
 const lab = 'cwc-consequence-lab-v10.9.1';
 const workshops = 'cwc-workshops-11';
 const learner = 'cwc-learner-record-v1';
-const profile = {name:'Test Learner',consent:true,reports:[]};
+const profile = {name:'Test Learner',sessionId:'demo-1',consent:false,reports:[]};
 const finishedLessons = {done:[1,2,3,4,5,6],capstone:{completed:true}};
 const finishedLab = {index:3,case:null,reports:Array.from({length:3},()=>({log:Array(6).fill({}),failed:false}))};
 
+// These navigation tests start after sign-in. The real access layer has
+// separate tests for login, migration and learner-specific storage keys.
 function boot(search='', records={}) {
- const data = new Map(Object.entries(records).map(([k,v])=>[k,JSON.stringify(v)]));
+ const data = new Map(Object.entries({[learner]:profile,...records}).map(([k,v])=>[k,JSON.stringify(v)]));
  const store = {getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
- const nodes = {}, events = {}, messages=[];
+ const nodes = {}, events = {}, messages=[], switches=[];
  function listen(type,fn){(events[type]??=[]).push(fn)}
  function fire(type,ev){for(const fn of events[type]||[])fn(ev)}
  function node(id){
@@ -33,6 +35,7 @@ function boot(search='', records={}) {
  };
  replace(null,null,search);
  const context = {console,location,URLSearchParams,localStorage:store,sessionStorage:store,
+  CWC_ACCESS:{active:()=>true,key:k=>k,switchLearner(){switches.push('switch-learner')}},
   scrollTo(){},confirm:()=>true,requestAnimationFrame(fn){fn()},setTimeout(){},crypto:global.crypto,
   addEventListener:listen,history:{replaceState:replace,pushState:replace},
   document:{getElementById:node,querySelector:s=>node(s.replace(/^#/,'')),querySelectorAll:()=>[],addEventListener:listen,body:node('body')}};
@@ -42,29 +45,29 @@ function boot(search='', records={}) {
   const file=path.join(__dirname,'../js',name+'.js');
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
  }
- return {node,context,data,messages,fire,location,html:()=>node('app').innerHTML,
+ return {node,context,data,messages,switches,fire,location,html:()=>node('app').innerHTML,
   click(action,page,chapter){fire('click',{target:{closest:s=>s==='button[data-action]'?{dataset:{action,page,chapter,unit:chapter}}:null}})},
   pop(url){replace(null,null,url);fire('popstate',{})},
   from(frame,app,kind,params={},origin=location.origin){fire('message',{origin,source:node(frame).contentWindow,data:{app,kind,...params}})}};
 }
-const guest = boot('',{[course]:{page:'chapters'}});
-assert.match(guest.html(),/id="welcome-title">Care with a Compass/);
-assert.doesNotMatch(guest.html(),/chaptersFrame|workshopFrame|workshop library|workshop-library|step-link/i);
-assert.match(guest.html(),/0 of 12 complete/);
-assert.match(guest.html(),/Start Chapter 1/);
+const dashboard = boot('',{[course]:{page:'chapters'}});
+assert.match(dashboard.html(),/id="welcome-title">Care with a Compass/);
+assert.doesNotMatch(dashboard.html(),/chaptersFrame|workshopFrame|workshop library|workshop-library|step-link/i);
+assert.match(dashboard.html(),/0 of 12 complete/);
+assert.match(dashboard.html(),/Start Chapter 1/);
 // Match the visible release to the page metadata on both entry points.
 const entry=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const release=entry.match(/name="application-version" content="([0-9.]+)"/)[1];
 const releaseLabel='<span class="release-label">Version '+release+'</span>';
-assert(guest.html().split('<nav id="mainNav"')[0].includes(releaseLabel));
-assert(guest.context.document.title.endsWith(' v'+release));
-assert(guest.html().includes('Care with a Compass · v'+release+' ·'));
+assert(dashboard.html().split('<nav id="mainNav"')[0].includes(releaseLabel));
+assert(dashboard.context.document.title.endsWith(' v'+release));
+assert(dashboard.html().includes('Care with a Compass · v'+release+' ·'));
 assert(fs.readFileSync(path.join(__dirname,'../workshops.html'),'utf8').includes(releaseLabel));
-// Only the two copies of the master compass are images on Home. Topics use line icons.
+// Both decorative marks use one compass background. Chapter cards keep their line icons.
 const iconFile='images/compass-rose.svg';
-const marks=[...guest.html().matchAll(/class="(brand-emblem|welcome-art)"[^>]*><img [^>]*src="([^"]+)"/g)];
+const marks=[...dashboard.html().matchAll(/class="(brand-emblem|welcome-art)"[^>]*><span [^>]*url\(([^)]+)\)/g)];
 assert.deepEqual(marks.map(m=>m[1]),['brand-emblem','welcome-art']);
-assert.equal((guest.html().match(/<img\b/g)||[]).length,2);
+assert.doesNotMatch(dashboard.html(),/<img\b/);
 const iconSrc=marks[0][2];
 assert.equal(iconSrc.split('?')[0],iconFile);
 assert.equal(marks[1][2],iconSrc);
@@ -72,7 +75,11 @@ assert(fs.existsSync(path.join(__dirname,'..',iconFile)));
 for(const file of ['index','chapters','consequence-lab','workshops','substitute-readiness-checklist']){
  const html=fs.readFileSync(path.join(__dirname,'..',file+'.html'),'utf8');
  assert.equal(html.match(/<link rel="icon"[^>]*href="([^"]+)"/)[1],iconSrc);
- if(file==='workshops')assert.equal(html.match(/class="brand"[^>]*><img [^>]*src="([^"]+)"/)[1],iconSrc);
+ if(file==='workshops')assert(html.match(/class="brand"[^>]*>.*?<\/a>/s)[0].includes(iconSrc));
+ if(file==='workshops'||file==='chapters'){
+  assert(html.includes('js/chapter-images.js'));
+  assert(html.indexOf('js/chapter-images.js')<html.indexOf('js/chapter-ui.js'));
+ }
 }
 // The six topic titles and legacy links must follow the actual catalog order.
 const topicContext={window:{}};
@@ -90,7 +97,7 @@ function iframe(page){
  return new URL(match[1].replaceAll('&amp;','&'),page.location.origin);
 }
 function atChapter(page,n){
- assert(!page.node('course-signup').open,'Accessing chapter '+n+' required enrollment');
+ assert.doesNotMatch(page.html(),/course-signup|cwc-learner-form/);
  assert.match(page.html(),/data-screen="chapters"/);
  const frame=iframe(page);
  if(n<=6){
@@ -102,8 +109,8 @@ function atChapter(page,n){
  }
  assert.match(page.html(),/data-action="all-chapters"/);
 }
-chapterButtons(guest);
-const menu=guest.html().match(/<nav id="mainNav"[^>]*>(.*?)<\/nav>/s)[1];
+chapterButtons(dashboard);
+const menu=dashboard.html().match(/<nav id="mainNav"[^>]*>(.*?)<\/nav>/s)[1];
 assert.doesNotMatch(menu,/workshop|evidence journal|leadership lab/i);
 assert.match(menu,/All chapters/);
 assert.match(menu,/Final assessment/);
@@ -112,7 +119,7 @@ assert.match(menu,/id="chapter-list" aria-labelledby="chapter-toggle" hidden/);
 const jumps=[...menu.matchAll(/data-action="jump-chapter" data-unit="(\d+)"\s+aria-label="Chapter \d+, ([^"]+)"/g)];
 assert.equal(jumps.length,12);
 assert.deepEqual(jumps.map(m=>Number(m[1])),Array.from({length:12},(_,i)=>i+1));
-// Look up a source as a guest, from each lesson, and on a direct visit.
+// Look up a source from each lesson and on a direct visit.
 assert.match(menu,/data-page="references"[^>]*>.*?References/s);
 const directory=boot('?page=references');
 const index=directory.context.CWC_REFERENCES;
@@ -151,7 +158,7 @@ assert(refInput.focused&&refSelect.value===''&&refInput.value==='');
 assert.equal((results().match(/<li>/g)||[]).length,20);
 directory.click('more-sources');
 assert.equal((results().match(/<li>/g)||[]).length,40);
-console.log('PASS • References opens from all 12 chapters and supports guest access, filters, search, clear, paging and Back.');
+console.log('PASS • References opens from all 12 chapters and supports direct access, filters, search, clear, paging and Back.');
 
 
 const drawer=boot('');
@@ -161,7 +168,7 @@ assert.equal(drawer.node('chapter-list').hidden,false);
 assert.equal(drawer.node('chapter-toggle')['aria-expanded'],'true');
 assert.equal(drawer.html(),initialMarkup);assert.equal(drawer.location.search,initialURL);
 for(const [,n,title] of jumps){
- assert(guest.html().includes('<strong>'+title+'</strong>'));
+ assert(dashboard.html().includes('<strong>'+title+'</strong>'));
  drawer.click('jump-chapter',null,n);atChapter(drawer,Number(n));
  const list=drawer.html().split('<ol id="chapter-list"')[1].split('</ol>')[0];
  assert(list.includes('aria-label="Chapter '+n+', '+title+'" aria-current="page"'));
@@ -174,41 +181,54 @@ for(const [,n,title] of jumps){
 drawer.fire('keydown',{key:'Escape',target:{closest:()=>true},preventDefault(){}});
 assert(drawer.node('chapter-toggle').focused&&drawer.node('chapter-list').hidden);
 console.log('PASS • Sidebar expands in place, opens 12 named chapters, marks the active item and returns focus on Escape.');
-assert.deepEqual([...guest.html().matchAll(/class="utility-button[^"]*" data-action="([^"]+)"/g)].map(m=>m[1]),['home','start-over','switch-learner']);
-guest.click('start-training');
-atChapter(guest,1);
-guest.click('all-chapters');
-assert.equal(guest.location.hash,'#chapters');
-assert(guest.node('chapters').scrolled&&guest.node('chapters').focused);
+assert.deepEqual([...dashboard.html().matchAll(/class="utility-button[^"]*" data-action="([^"]+)"/g)].map(m=>m[1]),['home','start-over','switch-learner']);
+dashboard.click('start-training');
+atChapter(dashboard,1);
+dashboard.click('all-chapters');
+assert.equal(dashboard.location.hash,'#chapters');
+assert(dashboard.node('chapters').scrolled&&dashboard.node('chapters').focused);
 for(const n of [12,3,8,5,10,1,11,2,9,4,7,6]){
- chapterButtons(guest);
- guest.click('chapter',null,String(n));
- atChapter(guest,n);
- assert.equal(new URLSearchParams(guest.location.search).get('chapter'),String(n));
+ chapterButtons(dashboard);
+ dashboard.click('chapter',null,String(n));
+ atChapter(dashboard,n);
+ assert.equal(new URLSearchParams(dashboard.location.search).get('chapter'),String(n));
  atChapter(boot('?chapter='+n),n);
- guest.click('all-chapters');
+ dashboard.click('all-chapters');
 }
-assert(!guest.data.has(learner));
-assert(!guest.data.has(chapters)&&!guest.data.has(workshops)&&!guest.data.has(lab));
-assert.match(guest.html(),/0 of 12 complete/);
-guest.click('go-assessment');
-assert(guest.node('course-signup').open);
-guest.click('close-registration');
-guest.click('nav','staff');
-assert.match(guest.html(),/budget/);
-// A guest deliberately requesting a report can enroll and return to the same
-// chapter. No chapter report is queued merely by navigating or enrolling.
-const opted=boot('?chapter=3',{[chapters]:{chapter:3,done:[3]}});
+assert.equal(dashboard.context.CWC_LEARNER.ready(),true);
+assert.equal(JSON.parse(dashboard.data.get(learner)).name,profile.name);
+assert(!dashboard.data.has(chapters)&&!dashboard.data.has(workshops)&&!dashboard.data.has(lab));
+assert.match(dashboard.html(),/0 of 12 complete/);
+dashboard.click('go-assessment');
+assert.match(dashboard.html(),/data-screen="assessment"/);
+dashboard.click('nav','staff');
+assert.match(dashboard.html(),/budget/);
+// Instructor reporting is separate from sign-in. The tests use no endpoint,
+// so even approved reports remain in the learner-specific local queue.
 const request={payload:{chapter:3}};
+const lessonRecord={[chapters]:{chapter:3,done:[3]}};
+const localOnly=boot('?chapter=3',lessonRecord);
+assert.equal(localOnly.context.CWC_LEARNER.ready(),true);
+localOnly.context.confirm=()=>false;
+localOnly.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request);
+atChapter(localOnly,3);
+assert.deepEqual(JSON.parse(localOnly.data.get(learner)).reports,[]);
+assert.equal(JSON.parse(localOnly.data.get(learner)).consent,false);
+assert.equal(localOnly.messages.at(-1).status,'ready');
+localOnly.context.confirm=()=>true;
+localOnly.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request);
+assert.equal(localOnly.context.CWC_LEARNER.profile().consent,false);
+assert.equal(localOnly.context.CWC_LEARNER.assessmentSubmitted({}),false);
+assert.equal(localOnly.context.CWC_LEARNER.facilitatorReviewed({}),false);
+assert.deepEqual(JSON.parse(localOnly.data.get(learner)).reports.map(r=>r.kind),['chapter']);
+const opted=boot('?chapter=3',{...lessonRecord,[learner]:{...profile,consent:true}});
+opted.context.confirm=()=>assert.fail('The learner already opted in to reporting');
 opted.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request,'https://other.test');
-assert(!opted.node('course-signup').open);
-opted.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request);
-assert(opted.node('course-signup').open);
-opted.node('cwc-name').value=profile.name;
-opted.node('cwc-agree').checked=true;
-opted.fire('submit',{target:{id:'cwc-learner-form'},preventDefault(){}});
-atChapter(opted,3);
+opted.from('workshopFrame','care-with-a-compass','chapter-submit-request',request);
 assert.deepEqual(JSON.parse(opted.data.get(learner)).reports,[]);
+opted.from('chaptersFrame','care-with-a-compass','chapter-submit-request',request);
+atChapter(opted,3);
+assert.deepEqual(JSON.parse(opted.data.get(learner)).reports.map(r=>r.key),['chapter-3-detailed-v1']);
 const earlySix=boot('',{[chapters]:{chapter:6,done:[6],phase:'chapter-submit'},[course]:{lastChapter:6}});
 earlySix.click('start-training');
 atChapter(earlySix,1);
@@ -247,7 +267,6 @@ base('chapter-progress');
 assert.match(nav.node('cwc-progress-text').textContent,/1 of 12 complete/);
 base('open-evidence');
 assert.match(nav.html(),/data-screen="evidence"/);
-assert(!nav.node('course-signup').open);
 nav.click('view-lesson');
 atChapter(nav,2);
 nav.click('go-evidence');
@@ -267,7 +286,6 @@ atChapter(nav,6);
 base('open-lab');
 assert.match(nav.html(),/id="consequenceLabFrame"/);
 assert.doesNotMatch(nav.html(),/preview=1/);
-assert(!nav.node('course-signup').open);
 nav.from('consequenceLabFrame','cwc-consequence-lab','next-chapter',{},'https://other.test');
 assert.match(nav.html(),/id="consequenceLabFrame"/);
 nav.from('consequenceLabFrame','cwc-consequence-lab','next-chapter');
@@ -288,8 +306,9 @@ for(let n=7;n<12;n++){
  atChapter(nav,n+1);
 }
 field('next',{chapter:12});
-assert(nav.node('course-signup').open);
-nav.click('close-registration');
+assert.match(nav.html(),/data-screen="assessment"/);
+nav.pop('?chapter=12');
+atChapter(nav,12);
 field('chapters');
 chapterButtons(nav);
 assert.equal(nav.location.hash,'#chapters');
@@ -329,16 +348,35 @@ assert.equal(iframe(mixed).searchParams.get('case'),'bugs');
 assert.equal(iframe(mixed).searchParams.get('resume'),'1');
 assert.equal(mixed.data.get(workshops),JSON.stringify(multi));
 returning.click('home');
+// Start Over is the sole destructive control. Switch Learner signs out
+// immediately and leaves every record intact, even if work is pending.
+const beforeReset=new Map(returning.data);
 returning.context.confirm=()=>false;
 returning.click('start-over');
-returning.click('switch-learner');
-assert(returning.data.has(chapters)&&returning.data.has(learner)&&returning.data.has(workshops));
+assert.deepEqual(returning.data,beforeReset);
 returning.context.confirm=()=>true;
 returning.click('start-over');
 assert(!returning.data.has(chapters)&&returning.data.has(learner)&&!returning.data.has(workshops));
-returning.data.set(workshops,JSON.stringify(legacy));
-returning.click('switch-learner');
-assert(!returning.data.has(workshops)&&!returning.data.has(learner));
+assert.equal(JSON.parse(returning.data.get(learner)).name,profile.name);
+assert.deepEqual(returning.switches,[]);
+const switchPage=boot('?chapter=7',{
+ [learner]:{...profile,reports:[{kind:'assessment',status:'pending'}]},
+ [course]:{evidenceReviewed:true,assessment:{transfer:'Incomplete plan'}},
+ [chapters]:finishedLessons,[workshops]:legacy,[lab]:finishedLab,
+ 'cwc-budget-planner-v1':{touched:true}
+});
+assert(Number.isFinite(Date.parse(JSON.parse(switchPage.data.get(course)).opened[7])));
+const log=boot('',{[course]:JSON.parse(switchPage.data.get(course)),[chapters]:{done:[1]}});
+assert.match(log.html(),/My progress log/);
+assert.match(log.html(),/1\. Staff culture and supervision<\/th><td>Complete/);
+assert.match(log.html(),/7\. Natural disasters<\/th><td>Opened<\/td><td><time datetime=/);
+assert.match(log.html(),/12\. Lice and other pests<\/th><td>Not started/);
+assert.match(log.html(),/1 of 12 complete/);
+const beforeSwitch=new Map(switchPage.data);
+switchPage.context.confirm=()=>assert.fail('Switching learners should not prompt for a reset');
+switchPage.click('switch-learner');
+assert.deepEqual(switchPage.switches,['switch-learner']);
+assert.deepEqual(switchPage.data,beforeSwitch);
 
 // Original leadership credit survives the upgrade. New chapter completion
 // depends on all three scenarios, independent of the final assessment.
@@ -380,15 +418,15 @@ assert.match(all.html(),/View my results/);
 assert.match(all.html(),/print-completion-certificate/);
 past.bugs.done=false;
 assert.match(boot('',progress).html(),/11 of 12 complete/);
-console.log('All 12 chapter buttons, legacy links, resume, browser history, handoffs, progress, certificate and learner resets passed.');
+console.log('All 12 chapter buttons, legacy links, resume, browser history, handoffs, progress, certificate, learner switching and Start Over passed.');
 
 // A returning learner can read the introduction without losing a branch or
 // changing the shuffled answer order. Exercise the actual inline Lab script.
 const labHtml=fs.readFileSync(path.join(__dirname,'../consequence-lab.html'),'utf8');
 const labScript=new vm.Script(labHtml.match(/<script>\s*([\s\S]+?)<\/script>/)[1]);
 const local=new Map();
-function openLab(){
- const nodes={};
+function openLab(access={active:()=>true,key:k=>k},embedded=true){
+ const nodes={},io=[];
  const node=id=>nodes[id]??={innerHTML:'',textContent:'',value:'',dataset:{},focus(){},classList:{add(){}}};
  node('init').elements={namedItem:node};
  node('type').value='preschool';
@@ -396,14 +434,19 @@ function openLab(){
  node('staff').value='2';
  node('infants').value='0';
  const ctx=vm.createContext({
+  CWC_ACCESS:access,
   document:{getElementById:node,addEventListener(){},body:node('body')},
   addEventListener(){},parent:{postMessage(){}},confirm:()=>false,
-  localStorage:{getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},
-  crypto:{getRandomValues:a=>a.fill(1975)},location:{origin:'https://example.test',search:'?embedded=1'},
+  localStorage:{getItem(k){io.push(k);return local.get(k)||null},
+   setItem(k,v){io.push(k);local.set(k,v)},removeItem(k){io.push(k);local.delete(k)}},
+  crypto:{getRandomValues:a=>a.fill(1975)},location:{origin:'https://example.test',search:embedded?'?embedded=1':''},
   MutationObserver:class{observe(){}},requestAnimationFrame(){},URLSearchParams
  });
- ctx.window=ctx;labScript.runInContext(ctx);
- return {ctx,node,html:()=>node('app').innerHTML};
+ ctx.window=ctx;
+ if(!embedded)ctx.parent=ctx;
+ if(!access)delete ctx.CWC_ACCESS;
+ labScript.runInContext(ctx);
+ return {ctx,node,io,html:()=>node('app').innerHTML};
 }
 const first=openLab();
 assert.match(first.html(),/Who stays with the children/);
@@ -411,6 +454,17 @@ assert.doesNotMatch(first.html(),/Resume case/);
 first.ctx.startFromForm();
 assert.match(first.html(),/Decision 1 of 6/);
 const original=local.get(lab);
+// Even with a saved case on the device, a closed or unavailable session
+// must never display or read it, including when the Lab is opened directly.
+for(const access of [null,{active:()=>false,key:k=>k}])for(const embedded of [true,false]){
+ const locked=openLab(access,embedded);
+ assert.equal(locked.html(),'');
+ assert.deepEqual(locked.io,[]);
+}
+assert.equal(local.get(lab),original);
+const otherLab=openLab({active:()=>true,key:k=>'other/'+k});
+assert.doesNotMatch(otherLab.html(),/Resume case/);
+assert(otherLab.io.length>0&&otherLab.io.every(k=>k==='other/'+lab));
 const back=openLab();
 assert.match(back.html(),/Resume case/);
 for(const [type,limit] of Object.entries({preschool:42,toddler:12,school:42,familySmall:8,familyLarge:14})){

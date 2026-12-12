@@ -1,16 +1,17 @@
 # Care with a Compass
 
-**Version 11.3.1 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.1) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.1#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.4.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.4.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.4.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
-Choose any numbered chapter from Home, or resume your most recent unfinished chapter. All chapters open without enrollment. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
+Sign in with a learner name and six-digit course PIN. First-time learners create a profile. From Home, choose any chapter or resume your most recent unfinished chapter. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
-Progress saves on this browser. Each of the 18 health and safety scenarios has its own saved decisions and feedback. Previous topic links and saved scenarios still work. The chapter engines share one navigation system. Use [the master compass](images/compass-rose.svg) for branding throughout the course.
+Each learner’s progress saves separately in this browser. Open My progress log below the chapter grid to see chapter status and dates. Each of the 18 health and safety scenarios has its own saved decisions and feedback. Previous topic links and saved scenarios still work. The chapter engines share one navigation system. Use [the master compass](images/compass-rose.svg) for branding throughout the course.
 
-Home and All chapters keep progress. Start Over clears all chapters, scenarios, the final assessment, planner and pending reports while keeping enrollment. Switch Learner also removes enrollment. Both resets require confirmation. Chapter reports remain opt-in. No state continuing education, licensing or drill credit is awarded.
+Switch Learner signs out and returns to sign-in without erasing progress. Start Over asks for confirmation and clears only the active learner’s course work, planner and unsent reports. Instructor sharing is optional. Chapter reports require a send action. No state continuing education, licensing or drill credit is awarded.
 
 After editing source links or chapter citations, run `node scripts/build-references.cjs` to regenerate the directory. Then run these checks from the repository root.
 
 ```
+node tests/learner-access.cjs
 node tests/course-navigation.cjs
 node tests/foundation-resume.cjs
 node tests/workshop-state.cjs
@@ -18,6 +19,14 @@ node tests/workshops-v11.cjs
 ```
 
 ## Release history
+
+### 11.4.0 · Learner profiles and illustrated lessons
+
+Sign-in applies to bookmarked chapters, practice activities, assessments and the Lab. Existing saved work can be imported once when creating a profile in the same browser. Only select that option for your own work. If the old record has a name, use that name. Sign in again when starting a new browser session.
+
+This static pilot uses a local PIN check and separate browser records. There is no central student database, verified account identity, PIN recovery or cross-device sync. Clearing site data removes profiles and progress. This design is for a course demo. Course assets remain public, and anyone with direct access to browser storage may be able to read records. Use a unique course PIN and avoid entering sensitive information. Optional reports use the existing instructor-configured Formspree connection.
+
+Each of the 12 lessons includes a banner and two in-text photos. These AI-generated scenes are illustrations. Each photo has a description and a visible teaching caption. The repeated compass artwork is decorative and accompanies text. The in-scenario reading review stays compact.
 
 ### 11.3.1 · Chapter overviews, navigation and references
 

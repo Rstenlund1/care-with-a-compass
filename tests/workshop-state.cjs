@@ -4,27 +4,32 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const scripts=['chapter-ui','workshop-cases','workshop-engine','field-content','field-lessons','workshops'].map(file=>new vm.Script(fs.readFileSync(path.join(__dirname,'..','js',file+'.js'),'utf8'),{filename:file+'.js'}));
+const checkLessonImages=require('./lesson-images.js');
+const scripts=['chapter-images','chapter-ui','workshop-cases','workshop-engine','field-content','field-lessons','workshops'].map(file=>new vm.Script(fs.readFileSync(path.join(__dirname,'..','js',file+'.js'),'utf8'),{filename:file+'.js'}));
+const release=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/name="application-version" content="([0-9.]+)"/)[1];
 const key='cwc-workshops-11',saved=new Map();
 const state=()=>JSON.parse(saved.get(key));
-function tab(search='',blocked=false,embedded=true){
- const events={},nodes={},messages=[],files=[];
+function tab(search='',blocked=false,embedded=true,access={active:()=>true,key:k=>k}){
+ const events={},nodes={},messages=[],files=[],io=[];
  const node=id=>nodes[id]??={innerHTML:'',textContent:'',focus(){},querySelector(){return null},querySelectorAll(){return []},addEventListener(k,f){events[k]=f}};
  const ctx=vm.createContext({
+  CWC_ACCESS:access,
   document:{addEventListener(){},getElementById:node,createElement(){return {click(){files.push([this.download,this.href])}}}},
   URLSearchParams,location:{search,origin:'http://localhost'},history:{replaceState(_a,_b,url){ctx.location.search=url.slice(url.indexOf('?'))}},
   addEventListener(k,f){events[k]=f},scrollTo(){},parent:{postMessage(m,origin){assert.equal(origin,ctx.location.origin);messages.push(m)}},
-  localStorage:{getItem:k=>saved.get(k)??null,setItem(k,v){if(blocked)throw Error('Quota');saved.set(k,v)}},
+  localStorage:{getItem(k){io.push(k);return saved.get(k)??null},setItem(k,v){io.push(k);if(blocked)throw Error('Quota');saved.set(k,v)}},
   CompassIcons:{svg:k=>'<svg data-icon="'+k+'"></svg>'},confirm:()=>assert.fail('Case navigation should not ask to replace work'),setTimeout(){},
   URL:{createObjectURL:b=>b.text},Blob:class{constructor(parts){this.text=parts.join('')}}
  });
- ctx.window=ctx;if(!embedded)ctx.parent=ctx;scripts.forEach(s=>s.runInContext(ctx));
+ ctx.window=ctx;if(!embedded)ctx.parent=ctx;
+ if(!access)delete ctx.CWC_ACCESS;
+ scripts.forEach(s=>s.runInContext(ctx));
  function html(){return node('work').innerHTML}
  function click(act,value=''){
   assert(html().includes('data-act="'+act+'"'),act+' is missing');
   events.click({target:{closest:()=>({dataset:{act,value:String(value)}})}});
  }
- return {ctx,html,click,events,messages,files,node};
+ return {ctx,html,click,events,messages,files,node,io};
 }
 function finish(p,id,loseHistory=false){
  for(let i=0;i<6;i++){
@@ -44,7 +49,7 @@ function finish(p,id,loseHistory=false){
 }
 function download(p,act,name,n){
  p.click(act);const [filename,text]=p.files.at(-1),data=JSON.parse(text);
- assert.equal(filename,name);assert.equal(data.version,'11.3.1');
+ assert.equal(filename,name);assert.equal(data.version,release);
  assert.equal(data.attempts.length,n);
  assert.equal(new Set(data.attempts.map(a=>a.title)).size,n);
  assert(data.attempts.every(a=>a.score===18));
@@ -68,6 +73,18 @@ p.click('chapters');assert.equal(p.messages.at(-1).kind,'chapters');
 p.click('class');
 p=finish(p,state().run.id,true);
 const {run,queue}=state();
+// Neither a standalone link nor a chapter iframe may access a saved case
+// when there is no session or the access script could not load.
+for(const access of [null,{active:()=>false,key:k=>k}])for(const embedded of [true,false]){
+ const locked=tab('?class=disaster&stage=scenarios&resume=1',false,embedded,access);
+ assert.equal(locked.html(),'');
+ assert.deepEqual(locked.io,[]);
+ assert.deepEqual(locked.messages,[]);
+ assert.equal(locked.events.click,undefined);
+}
+const otherLearner=tab('?class=disaster&stage=scenarios&resume=1',false,true,{active:()=>true,key:k=>'other/'+k});
+assert(otherLearner.io.length>0&&otherLearner.io.every(k=>k==='other/'+key));
+assert.match(otherLearner.html(),/0 of 3 complete/);
 assert.equal(queue.length,2);
 p=tab('?resume=1');assert.equal(route(p),'class=disaster&stage=scenarios&case='+queue[0]+'&resume=1');
 p=tab(p.ctx.location.search);assert.equal(state().run.id,queue[0]);
@@ -182,6 +199,7 @@ saved.clear();
 for(const [index,g] of Array.from(p.ctx.CWC_WORKSHOPS).entries()){
  p=tab('?class='+g.key);
  assert.match(p.html(),new RegExp('Chapter '+(index+7)));
+ checkLessonImages(p.html(),index+7);
  assert.match(p.html(),/class="eyebrow">Lesson/);
  assert.match(p.html(),/<h2>/);assert.match(p.html(),/https:\/\//);
  assert.match(p.html(),/Director's field guide/);
@@ -282,7 +300,10 @@ for(const g of pickup.ctx.CWC_WORKSHOPS){
  assert(lesson.indexOf('class="director-guide"')<lesson.indexOf('class="lesson-next"'));
  assert(!lesson.includes('data-act="pick"'));
  const review=tab('?case='+g.items[0].id).html().split('id="chapter-review"')[1];
- assert(review.includes(article));
+ // In-practice lesson review keeps all teaching text and sources in order
+ // while omitting the figures that appear in the full lesson.
+ assert.doesNotMatch(review,/<figure\b/);
+ assert(review.includes(article.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/g,'')));
  assert(review.includes('class="director-guide"'));
  overviews++;
  for(const t of l.topics){

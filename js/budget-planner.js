@@ -1,7 +1,8 @@
 (function(){
 "use strict";
 /* Optional simple-center calculator. Monthly USD; food and meal-program funds are excluded. */
-const KEY="cwc-budget-planner-v1";
+if(!window.CWC_ACCESS?.active())return;
+const KEY=window.CWC_ACCESS.key("cwc-budget-planner-v1");
 /* Estimated median full-time center preschool weekly prices by county.
  * Source: https://paybytown.com/childcare/california/ (October 2026).
  * Based on DOL NDCP 2022 county data and publisher's 23.3% 2026 adjustment.

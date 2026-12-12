@@ -75,9 +75,10 @@ function guide(ch,entries,renderBody=null){
 function heading(stage,title,subtitle=''){
  return `<div class="eyebrow">${esc(stage)}</div><h1 id="focushead">${esc(title)}</h1>${subtitle?'<p class="lede">'+esc(subtitle)+'</p>':''}`;
 }
-function lesson({stage,title,subtitle,hero='',progress,quick='',content,action,sources}){
- return heading(stage,title,subtitle)+hero+progress+quick+
-  '<section class="card lesson">'+content+glossaryBox+'</section>'+action+sources;
+function lesson({chapter,stage,title,subtitle,progress,quick='',content,action,sources}){
+ const photos=window.CompassPhotos?.illustrate(chapter,content)||{banner:'',content};
+ return heading(stage,title,subtitle)+photos.banner+progress+quick+
+  '<section class="card lesson">'+photos.content+glossaryBox+'</section>'+action+sources;
 }
 function nextStep({kicker,title,copy,button}){
  return `<section class="lesson-next" aria-label="Next chapter step"><div><p class="lesson-next-kicker">${esc(kicker)}</p><h2>${esc(title)}</h2><p>${esc(copy)}</p></div>${button}</section>`;

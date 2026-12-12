@@ -1,9 +1,10 @@
 /* Embedded-course bridge: learner-controlled chapter submission, never automatic. */
 (function(global){
 "use strict";
-if(global.parent===global)return;
-const STORAGE="care-with-a-compass-supervisor-v72-72q";
+if(!global.CWC_ACCESS?.active()||global.parent===global)return;
+const STORAGE=global.CWC_ACCESS.key("care-with-a-compass-supervisor-v72-72q");
 function read(){
+ if(!global.CWC_ACCESS.active())return {};
  try{return JSON.parse(localStorage.getItem(STORAGE)||sessionStorage.getItem(STORAGE)||"null")||{};}catch(e){return {};}
 }
 function responseDescription(question,code){
@@ -55,6 +56,7 @@ function summary(ch){
   firstTryGaps,outstandingGaps,missedQuestions,questionResults};
 }
 function notifyProgress(){
+ if(!global.CWC_ACCESS.active())return;
  const state=read();
  try{
   global.parent.postMessage({app:"care-with-a-compass",kind:"chapter-progress",
@@ -63,7 +65,7 @@ function notifyProgress(){
  }catch(e){}
 }
 global.addEventListener("message",e=>{
- if(e.origin!==global.location.origin||e.source!==global.parent)return;
+ if(!global.CWC_ACCESS.active()||e.origin!==global.location.origin||e.source!==global.parent)return;
  const message=e.data;
  if(message?.app!=="care-with-a-compass"||message.kind!=="chapter-submit-status")return;
  const ch=Number(message.chapter);

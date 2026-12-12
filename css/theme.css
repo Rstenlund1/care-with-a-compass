@@ -310,3 +310,41 @@ body.site-chapters #focushead:focus{outline:none!important}
 @media(max-width:940px){.ref-filters{grid-template-columns:minmax(0,1fr);gap:13px}}
 @media(max-width:560px){.ref-list a{font-size:15px}.ref-filters select{padding-inline:6px}}
 
+
+/* The brand icon repeats the adjacent name and is decorative. */
+.compass-mark{height:var(--mark-size);width:var(--mark-size);background-position:center;background-repeat:no-repeat;background-size:contain}
+.welcome-art .compass-mark{aspect-ratio:1;height:auto}
+@supports not (aspect-ratio:1){.welcome-art .compass-mark{height:100%}}
+.site-program .sidebar-bottom strong{overflow-wrap:anywhere}
+
+/* Keep each teaching image with its caption and leave room for the prose. */
+.site-chapters .teaching-photo{box-sizing:border-box;break-inside:avoid;margin:0;overflow:hidden}
+.site-chapters .teaching-photo img{display:block;width:100%;height:auto;max-height:none;max-width:100%;margin:0;border-radius:12px;object-fit:cover}
+.site-chapters .teaching-photo figcaption{display:block;color:#50475b;font:450 14px/1.45 var(--text-face);text-align:left;margin:9px 1px 0}
+.site-chapters .photo-banner{width:100%;max-width:1016px;margin:18px auto 20px}
+.site-chapters .photo-banner img{max-height:326px;object-position:50% 44%;border-radius:15px}
+.site-chapters .photo-banner figcaption{font-size:15px;font-weight:590;color:var(--plum);display:flex;align-items:baseline;justify-content:space-between;gap:15px}
+.site-chapters .photo-banner figcaption small{flex-shrink:0;font-size:12px;font-weight:450;color:var(--sub)}
+.site-chapters .card.lesson>.teaching-photo{clear:both;width:min(36%,304px);margin-block:6px 18px}
+.site-chapters .card.lesson>.photo-first{float:right;margin-left:26px;margin-right:max(0px,calc((100% - 880px) / 2))}
+.site-chapters .card.lesson>.photo-second{float:left;margin-right:26px;margin-left:max(0px,calc((100% - 880px) / 2))}
+.site-chapters .card.lesson>.teaching-photo~:is(.v8-worked-example,.deeper-lesson,.director-guide,.lens,details,.note,.lesson-question){clear:both}
+.site-chapters .card.lesson:after{display:block;content:"";clear:both}
+@media(max-width:680px){
+ .site-chapters .card.lesson>.teaching-photo{float:none;margin:21px auto 24px;width:100%;max-width:436px}
+ .site-chapters .photo-banner{margin-block:14px}
+ .site-chapters .photo-banner figcaption{display:block;font-size:14px}
+ .site-chapters .photo-banner figcaption small{display:block;margin-top:4px}
+}
+@media print{.site-chapters .teaching-photo img{display:block!important}}
+
+.site-program .learner-log{margin-top:22px}
+.learner-log table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
+.learner-log table caption{text-align:left;font-size:18px;font-weight:660;margin:0 0 10px}
+.learner-log th,.learner-log td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);padding:10px 8px;overflow-wrap:anywhere}
+.learner-log th:first-child{width:43%}
+.learner-log th:nth-child(2){width:23%}
+.learner-log th[scope=row]{font-weight:570}
+.learner-log thead th{background:var(--tint);color:var(--plum)}
+.learner-log p{overflow-wrap:anywhere}
+@media(max-width:580px){.learner-log table{font-size:13px}.learner-log th,.learner-log td{padding:8px 4px}.learner-log th:first-child{width:38%}.learner-log th:nth-child(2){width:27%}}

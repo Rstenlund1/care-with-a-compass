@@ -1,17 +1,18 @@
 (function DirectorDeskApp(){
 /* North star, ROT13: Evpuneq Ynjerapr Fgrayhaq · left here for anyone who looks closely. */
 "use strict";
+const access=window.CWC_ACCESS;
+if(!access?.active()||!window.CWC_LEARNER?.ready())return;
 const D=window.CWC_V92_DATA;
-if(D)D.version="11.3.1";
+if(D)D.version="11.4.0";
 const L=window.CWC_V94_LESSONS||{modules:{},glossary:{}};
 const R=window.CWC_V96_REFERENCES||{sources:{},stages:{},lab:{}};
 if(!D){document.body.innerHTML="<p>The scenario data could not be loaded.</p>";return;}
-const KEY="cwc-v92-directors-day-state";
-const LAB_STORAGE="cwc-consequence-lab-v10.9.1"; // Compatible six-decision sessions survive the content revision.
-const CHAPTER_STORAGE="care-with-a-compass-supervisor-v72-72q";
+const KEY=access.key("cwc-v92-directors-day-state");
+const LAB_STORAGE=access.key("cwc-consequence-lab-v10.9.1"); // Compatible six-decision sessions survive the content revision.
+const CHAPTER_STORAGE=access.key("care-with-a-compass-supervisor-v72-72q");
 let facilitatorDemoUnlocked=false; // Display-only reviewer workflow. This is not identity verification.
 const pages=["overview","references","chapters","cases","evidence","assessment","facilitator","staff"];
-const publicPages=["overview","references","chapters","staff","cases","evidence"];
 const navLabels={references:"References",overview:"Course home",chapters:"Chapters",cases:"Leadership Lab",staff:"Tuition planner",evidence:"Evidence journal",assessment:"Final assessment",facilitator:"Facilitator review"};
 function initial(){return {page:"overview",caseId:"pickup",variants:{pickup:"afternoon",hospital:"midday",staff:"open"},caseWork:{},evidence:{},evidenceReviewed:false,staffing:{plan:"minimum",disruption:"none",wage:23,attendance:1,qualifiedTeachers:1,window:"during",staffWeeklyHours:40,activeTab:"coverage"},simulationMode:"random",completedSimulations:{guided:false,random:false},assessment:{diagnostic:{},capstone:{},transfer:"",name:"",submitted:false,facilitatorScore:null,facilitatorNote:"",reviewer:""},menu:false,introSeen:{},sequence:{staffCompleted:false,staffTouched:false},orderSeed:Math.floor(Math.random()*2147483647)};}
 function restore(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"null");if(!raw||typeof raw!=="object")return initial();const z=initial();return {...z,...raw,variants:{...z.variants,...raw.variants},caseWork:raw.caseWork||{},completedSimulations:{...z.completedSimulations,...raw.completedSimulations},orderSeed:Number.isFinite(raw.orderSeed)?raw.orderSeed:z.orderSeed,introSeen:raw.introSeen||{},sequence:{...z.sequence,...raw.sequence},evidence:raw.evidence||{},staffing:{...z.staffing,...raw.staffing,...(!raw.sequence?.staffTouched?{attendance:1,disruption:"none"}:{})},assessment:{...z.assessment,...raw.assessment,diagnostic:raw.assessment?.diagnostic||{},capstone:raw.assessment?.capstone||{}}};}catch(e){return initial();}}
@@ -20,7 +21,7 @@ let state=restore();
 state.page="overview";
 const $=sel=>document.querySelector(sel);
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){const n=$("#storageNote");if(n)n.textContent="Local progress could not be saved on this device.";}}
+function save(){if(!access.active())return;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){const n=$("#storageNote");if(n)n.textContent="Local progress could not be saved on this device.";}}
 function termHtml(raw){
  const source=esc(raw);
  const words=Object.keys(L.glossary||{}).sort((a,b)=>b.length-a.length);
@@ -115,7 +116,7 @@ function label(title,body){return `<div class="kicker">${esc(title)}</div>${body
 function iconCard(value,name,small=""){return `<div class="metric"><strong>${esc(value)}</strong><span>${esc(name)}</span>${small?`<small>${esc(small)}</small>`:""}</div>`;}
 const glyph=window.CompassIcons.svg;
 // A single table of contents for both lesson engines. Keep old topic links working.
-const FIELD_STORAGE='cwc-workshops-11';
+const FIELD_STORAGE=access.key('cwc-workshops-11');
 const units=[
  ['users','Staff culture and supervision','Coach a teacher and resolve a conflict.'],
  ['journal','Reporting and family equity','Handle allegations and document what you know.'],
@@ -297,18 +298,27 @@ function chapterCard(row,next){
    <strong>${title}</strong><span class="chapter-teaser">${description}</span></span>
   ${glyph(done?'check':'chevron',17)}</button></li>`;
 }
-function registration(){
- return window.CWC_LEARNER?.ready()?'':`<dialog id="course-signup" aria-label="Course enrollment"><button type="button" class="xclose" data-action="close-registration" aria-label="Close enrollment">×</button>${window.CWC_LEARNER?.enrollHero()||''}<p>You can explore all 12 chapters without enrolling. <a href="index.html#chapters">All chapters</a></p></dialog>`;
+// The dashboard reads actual completion from each lesson engine. Visiting
+// a page records an opening time only. It can never award credit.
+function learnerLog(h){
+ const learner=window.CWC_LEARNER.profile();
+ const date=raw=>raw&&Number.isFinite(Date.parse(raw))?
+  '<time datetime="'+esc(raw)+'">'+esc(new Date(raw).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}))+'</time>':'';
+ const row=(label,entry,status)=>`<tr><th scope="row">${esc(label)}</th><td>${esc(status)}</td><td>${date(entry)||'No date recorded'}</td></tr>`;
+ const chapters=h.rows.map(r=>{
+  const opened=state.opened?.[r.n];
+  const status=r.done?'Complete':r.detail||(r.started?'In progress':opened?'Opened':'Not started');
+  return row(r.n+'. '+r.title,opened,status);
+ }).join('');
+ const a=state.assessment;
+ const finalStatus=a.submitted?'Submitted':a.transfer||Object.keys(a.diagnostic||{}).length||Object.keys(a.capstone||{}).length?'In progress':state.opened?.assessment?'Opened':'Not started';
+ return `<details class="course-about learner-log"><summary>My progress log</summary>
+  <p>Signed in as <strong>${esc(learner.name)}</strong>. This record stays in this browser. Opening a lesson does not count toward completion.</p>
+  <table><caption>Course progress</caption><thead><tr><th scope="col">Activity</th><th scope="col">Status</th><th scope="col">Last opened</th></tr></thead>
+  <tbody>${chapters}${row('Final assessment',state.opened?.assessment,finalStatus)}</tbody></table>
+ </details>`;
 }
-let registerTarget='',reportChapter=0;
-function register(page){
- registerTarget=page||'';
- const dlg=$('#course-signup');
- if(!dlg||dlg.open)return;
- const back=document.activeElement;
- dlg.addEventListener('close',()=>{if(back?.isConnected)back.focus({preventScroll:true})},{once:true});
- dlg.showModal();$('#cwc-name')?.focus();
-}
+
 function overview(){
  const h=homeStatus();
  const certificate=window.CWC_LEARNER?.certificateAction(state,courseReady(),allCasesDone())||'';
@@ -334,6 +344,7 @@ function overview(){
     ${glyph('arrow',19)}</button>
   ${certificate?'<div class="actions">'+certificate+'</div>':''}
  </section>
+ ${learnerLog(h)}
  <details class="course-about"><summary>About the course and its sources</summary>
  <p>Created by Richard Lawrence Stenlund for EDACE 830 at Kansas State University. Choose any chapter and work at your own pace. The leadership certificate covers Chapters 1–6, including the evidence journal and Leadership Lab, and the final assessment. Chapters 7–12 extend that practice to health and safety. Their results stay on this device. This academic project does not confer California licensure or state continuing education credit.</p>
  <section class="training-rationale" aria-labelledby="training-rationale-title"><div class="rationale-eyebrow">Why supervisory preparation matters · EDACE 830</div><h2 id="training-rationale-title">Experience is not the same as preparation.</h2><p>California's Child Development Permit pathways recognize education and professional experience, and some require administration or adult-supervision coursework. Those qualifications are important, but they do not automatically demonstrate the judgment needed when child safety, staff supervision, family concerns, and licensing obligations collide (California Department of Social Services, n.d.).</p><p>Drawing on Katz's (1974) technical, human, and conceptual leadership skills, and on adult learning through application and reflection (Daffron & Caffarella, 2021; Knowles et al., 2015), <em>Care with a Compass</em> moves beyond knowing what a leader should do. Learners evaluate evidence, make consequential choices, confront unexpected developments, and consider how to transfer those lessons to their own programs.</p><p class="rationale-bottom"><strong>The goal is not simply to find the right answer. It is to make a responsible decision, then know how to lead when the next problem begins.</strong></p></section>
@@ -363,7 +374,7 @@ function caseStage(c,index){
 }
 function casesView(){
  return `<iframe id="consequenceLabFrame" class="course-frame" src="consequence-lab.html?v=${D.version}&amp;intro=1&amp;embedded=1" title="Leadership Lab settings and three cases" loading="eager"></iframe>
- <div class="actions"><a href="consequence-lab.html?v=${D.version}" target="_blank" rel="noopener noreferrer">Open the lab in a larger window</a></div>`;
+ <div class="actions"><a href="consequence-lab.html?v=${D.version}" target="_top">Open the lab full screen</a></div>`;
 }
 function guidedCasesView(){
  const c=getCase(state.caseId),w=work(c.id),finished=w.step>=c.stages.length,variant=selectedVariant(c);
@@ -440,19 +451,17 @@ function assessmentView(){
   const last=assessmentStage(D.assessment.stages.length-1,a.capstone),o=optionFor(last,a.capstone[last.title]);
   cap=`<div class="capstone-sequence" id="capstone-active"><span class="eyebrow">ALL FIVE STAGES COMPLETED</span><h4>Your decision trail is ready for submission</h4><p>${esc(o?.consequence||"")}</p><p>Review your choices below. Scoring and critical safety indicators remain hidden until submission. You may revise a stage, which will reset the later stages because their conditions depend on that decision.</p></div>${past}`;
  }
- return `<div class="section-top"><div><div class="kicker">Final assessment</div><h2>Can you handle an unfamiliar case?</h2><p>This is the only activity that contributes to your 100-point score. Complete all three parts, then submit for review.</p></div><span class="pill neutral">100 points</span></div><div class="actions lesson-revisit">${hButton("review-lesson","Review the assessment lesson","outline")}</div><div class="note"><strong>Assessment integrity:</strong> This is a locally scored pilot prototype. A real cohort would require equivalent reassessment forms, specialist review of answer keys, trained second readers, and controlled assessment administration.</div><section class="panel"><h3>Part A · Diagnostic reasoning</h3><p>Five cases, two separate judgments each, 20 points total. At least four correct judgments are required for each objective.</p>${diag}</section><section class="panel"><h3>Part B · Five-stage case</h3><p>Work through five decisions worth 70 points in total. Your choices shape what happens next. You’ll see scores and feedback after you submit.</p>${cap}</section><section class="panel"><h3>Part C · Workplace transfer plan</h3><p>Describe one realistic workplace change, the resource or barrier involved, and observable evidence that implementation occurred. A facilitator must award 0–10 points.</p><p class="assessment-participant"><strong>Participant:</strong> ${esc(window.CWC_LEARNER?.profile()?.name||"Name required at enrollment")}</p><label for="assessTransfer">Your 30-day plan (at least 40 characters)</label><textarea id="assessTransfer" data-change="assess-transfer" rows="5" placeholder="In my workplace I would ...">${esc(a.transfer)}</textarea><p id="assessTransferCount" class="muted tiny" role="status">${a.transfer.trim().length}/40 characters minimum</p><div class="actions">${hButton("submit-assessment","Submit and continue to facilitator review →","primary",assessmentReady()?"":"disabled")}</div><p class="muted tiny">Changes save on this device. Submitting sends a results summary to the instructor through the reporting service you agreed to at enrollment.</p></section>`;
+ return `<div class="section-top"><div><div class="kicker">Final assessment</div><h2>Can you handle an unfamiliar case?</h2><p>This is the only activity that contributes to your 100-point score. Complete all three parts, then submit for review.</p></div><span class="pill neutral">100 points</span></div><div class="actions lesson-revisit">${hButton("review-lesson","Review the assessment lesson","outline")}</div><div class="note"><strong>Assessment integrity:</strong> This is a locally scored pilot prototype. A real cohort would require equivalent reassessment forms, specialist review of answer keys, trained second readers, and controlled assessment administration.</div><section class="panel"><h3>Part A · Diagnostic reasoning</h3><p>Five cases, two separate judgments each, 20 points total. At least four correct judgments are required for each objective.</p>${diag}</section><section class="panel"><h3>Part B · Five-stage case</h3><p>Work through five decisions worth 70 points in total. Your choices shape what happens next. You’ll see scores and feedback after you submit.</p>${cap}</section><section class="panel"><h3>Part C · Workplace transfer plan</h3><p>Describe one realistic workplace change, the resource or barrier involved, and observable evidence that implementation occurred. A facilitator must award 0–10 points.</p><p class="assessment-participant"><strong>Participant:</strong> ${esc(window.CWC_LEARNER?.profile()?.name||"Name required at enrollment")}</p><label for="assessTransfer">Your 30-day plan (at least 40 characters)</label><textarea id="assessTransfer" data-change="assess-transfer" rows="5" placeholder="In my workplace I would ...">${esc(a.transfer)}</textarea><p id="assessTransferCount" class="muted tiny" role="status">${a.transfer.trim().length}/40 characters minimum</p><div class="actions">${hButton("submit-assessment","Submit and continue to facilitator review →","primary",assessmentReady()?"":"disabled")}</div><p class="muted tiny">${window.CWC_LEARNER.profile().consent?'Submitting shares a results summary with your instructor through Formspree.':'Your assessment saves in this browser. Instructor reporting is off.'}</p></section>`;
 }
 function facilitatorView(){
  const a=state.assessment,r=assessScores();
  if(!a.submitted)return `<div class="section-top"><div><div class="kicker">For instructors</div><h2>How the facilitator evaluates transfer.</h2><p>This is a read-only preview of the human-scored component. A completed assessment is required before scoring or exporting a learner record.</p></div></div><div class="panel"><h3>Transfer-plan scoring rubric</h3><p>${termHtml("The 30-day workplace transfer plan is worth 10 points and requires a human facilitator assessment rather than automatic software grading.")}</p><div class="rubric">${[["0–2","No actionable change or specific evidence"],["3–5","Action identified but obstacles or verification are weak"],["6–8","Feasible action, obstacle, and reasonable observable evidence"],["9–10","Specific ownership, feasible resources, measurable evidence, and follow-up"]].map(([score,desc])=>`<div><strong>${score}</strong><span>${desc}</span></div>`).join("")}</div><div class="callout"><strong>Three proposed mastery requirements</strong><p>At least 90/100 overall, at least four of five correct diagnostic judgments for each of two objectives, and no unresolved critical safety errors. Learner responses and facilitator feedback appear here after assessment submission.</p></div><p class="tiny muted">Previewing this page does not submit an assessment, assign a score, or award competency recognition.</p></div>`;
  if(!facilitatorDemoUnlocked)return `<div class="section-top"><div><div class="kicker">Facilitator review · Demonstration only</div><h2>Independent scoring requires a real facilitator.</h2><p>Your assessment has been saved. The final 10 points are designed for independent human review, which this public prototype cannot authenticate.</p></div></div><div class="panel"><h3>Submitted 30-day workplace plan</h3><p class="prewrap">${esc(a.transfer)}</p><h3>How the facilitator will score it</h3><div class="rubric">${[["0–2","No actionable change or specific evidence"],["3–5","Action identified but obstacles or verification are weak"],["6–8","Feasible action, obstacle, and reasonable observable evidence"],["9–10","Specific ownership, feasible resources, measurable evidence, and follow-up"]].map(([points,desc])=>`<div><strong>${points}</strong><span>${desc}</span></div>`).join("")}</div><p class="note">For a classroom presentation, you may enable the local facilitator simulation below. It demonstrates scoring mechanics only. It does not establish that a reviewer independently assessed this work or award a verified competency credential.</p><div class="actions">${hButton("enable-facilitator-demo","Enable facilitator scoring simulation","primary")}</div>${a.facilitatorScore!==null?`<p><strong>Previously saved simulated score:</strong> ${r.total}/100. This is not independently authenticated.</p>`:""}</div><div class="actions">${window.CWC_LEARNER?.certificateAction(state,courseReady(),allCasesDone())||""}</div>`;
- return `<div class="section-top"><div><div class="kicker">For instructors · Practice review</div><h2>Review the 30-day plan</h2><p>Review open-ended work, identify missed critical indicators, and export a locally generated record.</p></div></div><div class="layout-main"><section class="panel"><h3>Submitted learner response</h3><p><strong>Participant:</strong> ${esc(a.name||"Anonymous local participant")}</p><div class="callout"><strong>30-day implementation plan</strong><p class="prewrap">${esc(a.transfer)}</p></div><h4>Facilitator's anchored rubric</h4><div class="rubric">${[["0–2","No actionable change or specific evidence"],["3–5","Action identified but obstacles or verification are weak"],["6–8","Feasible action, obstacle, and reasonable observable evidence"],["9–10","Specific ownership, feasible resources, measurable evidence, and follow-up"]].map(([score,desc])=>`<div><strong>${score}</strong><span>${desc}</span></div>`).join("")}</div><label for="reviewer">Facilitator initials or review code (optional)</label><input id="reviewer" maxlength="80" value="${esc(a.reviewer||"")}" placeholder="Reviewer code"><label for="transferScore">Transfer-plan score (0–10)</label><input id="transferScore" type="number" min="0" max="10" step="1" value="${a.facilitatorScore===null?"":a.facilitatorScore}" placeholder="Enter score"><label for="reviewNote">Feedback and remediation notes</label><textarea id="reviewNote" rows="4" placeholder="Explain how the plan meets the rubric or needs further work.">${esc(a.facilitatorNote||"")}</textarea><div class="actions">${hButton("save-review","Save facilitator assessment","primary")}</div><div class="note tiny">This screen has no authentication and cannot verify that an independent facilitator actually reviewed the work. It is a demonstration of a human-scored workflow, not an official credentialing system.</div></section><aside class="sidepanel"><h3>Assessment gates</h3><div class="score-list"><div>Part A <strong>${r.partA}/20</strong></div><div>Part B <strong>${r.partB}/70</strong></div><div>Part C <strong>${r.manual===null?"Not reviewed":r.manual+"/10"}</strong></div><div>Total <strong>${r.manual===null?"Pending":r.total+"/100"}</strong></div></div><div class="separator"></div><p>Objective 1: <strong>${r.skillCorrect}/5</strong> (requires 4/5)</p><p>Objective 4: <strong>${r.causeCorrect}/5</strong> (requires 4/5)</p><p>Missed critical safety indicators: <strong>${r.critical}</strong> (requires zero)</p><div class="status-banner ${r.manual===null?"neutral":r.pass?"good":"bad"}">${r.manual===null?"Awaiting scored transfer plan":r.pass?"All pilot gates satisfied":"Remediation / reassessment needed"}</div><h4>Export this record</h4><div class="vertical-actions">${hButton("export-json","Download JSON report")}${hButton("export-csv","Download CSV summary")}${hButton("print","Print this page")}</div><p class="muted tiny">Reports contain learner names and scores only when the instructor-owned email service is configured. No identifying child or family information should be entered.</p></aside></div><div class="actions">${window.CWC_LEARNER?.certificateAction(state,courseReady(),allCasesDone())||""}</div>`;
+ return `<div class="section-top"><div><div class="kicker">For instructors · Practice review</div><h2>Review the 30-day plan</h2><p>Review open-ended work, identify missed critical indicators, and export a locally generated record.</p></div></div><div class="layout-main"><section class="panel"><h3>Submitted learner response</h3><p><strong>Participant:</strong> ${esc(a.name||"Anonymous local participant")}</p><div class="callout"><strong>30-day implementation plan</strong><p class="prewrap">${esc(a.transfer)}</p></div><h4>Facilitator's anchored rubric</h4><div class="rubric">${[["0–2","No actionable change or specific evidence"],["3–5","Action identified but obstacles or verification are weak"],["6–8","Feasible action, obstacle, and reasonable observable evidence"],["9–10","Specific ownership, feasible resources, measurable evidence, and follow-up"]].map(([score,desc])=>`<div><strong>${score}</strong><span>${desc}</span></div>`).join("")}</div><label for="reviewer">Facilitator initials or review code (optional)</label><input id="reviewer" maxlength="80" value="${esc(a.reviewer||"")}" placeholder="Reviewer code"><label for="transferScore">Transfer-plan score (0–10)</label><input id="transferScore" type="number" min="0" max="10" step="1" value="${a.facilitatorScore===null?"":a.facilitatorScore}" placeholder="Enter score"><label for="reviewNote">Feedback and remediation notes</label><textarea id="reviewNote" rows="4" placeholder="Explain how the plan meets the rubric or needs further work.">${esc(a.facilitatorNote||"")}</textarea><div class="actions">${hButton("save-review","Save facilitator assessment","primary")}</div><div class="note tiny">This screen has no authentication and cannot verify that an independent facilitator actually reviewed the work. It is a demonstration of a human-scored workflow, not an official credentialing system.</div></section><aside class="sidepanel"><h3>Assessment gates</h3><div class="score-list"><div>Part A <strong>${r.partA}/20</strong></div><div>Part B <strong>${r.partB}/70</strong></div><div>Part C <strong>${r.manual===null?"Not reviewed":r.manual+"/10"}</strong></div><div>Total <strong>${r.manual===null?"Pending":r.total+"/100"}</strong></div></div><div class="separator"></div><p>Objective 1: <strong>${r.skillCorrect}/5</strong> (requires 4/5)</p><p>Objective 4: <strong>${r.causeCorrect}/5</strong> (requires 4/5)</p><p>Missed critical safety indicators: <strong>${r.critical}</strong> (requires zero)</p><div class="status-banner ${r.manual===null?"neutral":r.pass?"good":"bad"}">${r.manual===null?"Awaiting scored transfer plan":r.pass?"All pilot gates satisfied":"Remediation / reassessment needed"}</div><h4>Export this record</h4><div class="vertical-actions">${hButton("export-json","Download JSON report")}${hButton("export-csv","Download CSV summary")}${hButton("print","Print this page")}</div><p class="muted tiny">Downloads include your name and results. Keep identifying details about children and families out of your responses.</p></aside></div><div class="actions">${window.CWC_LEARNER?.certificateAction(state,courseReady(),allCasesDone())||""}</div>`;
 }
 function render(){
  const app=$('#app');
- const needsEnrollment=window.CWC_LEARNER&&!window.CWC_LEARNER.ready()&&!publicPages.includes(state.page);
- const requested=state.page;
- if(needsEnrollment)state.page='overview';
+ if(!access.active())return;
  const views={overview,references:referencesView,chapters:chaptersView,cases:casesView,staff:staffView,evidence:evidenceView,assessment:assessmentView,facilitator:facilitatorView};
  const progress=overallProgress(),key=moduleKey();
  const content=['evidence','assessment','facilitator'].includes(key)&&L.modules?.[key]&&!state.introSeen[key]?introductoryLesson(key):views[state.page]();
@@ -462,31 +471,30 @@ function render(){
  <div class="course-id"><div class="sidebar-sub">The Director’s Desk</div><span class="release-label">Version ${D.version}</span></div></div>
  <button type="button" class="mobilemenu" data-action="toggle-menu" aria-controls="mainNav" aria-expanded="false">${glyph('menu',18)} Menu</button>
  <nav id="mainNav" aria-label="Course navigation">${nav()}</nav>
- <div class="sidebar-bottom"><small>Created by</small><strong>Richard Lawrence Stenlund</strong><small id="storageNote">Progress saves on this device.</small></div>
+ <div class="sidebar-bottom"><small>Signed in as</small><strong>${esc(window.CWC_LEARNER.profile().name)}</strong><small id="storageNote">Progress saves in this browser.</small></div>
  </aside><div class="workspace">
  <header class="topbar"><div><span class="top-eyebrow">Kansas State University · EDACE 830</span><h1 id="page-title">${esc(screenTitle())}</h1></div>
- <div class="topbar-right"><div class="utility-actions" role="group" aria-label="Training controls"><button type="button" class="utility-button" data-action="home" aria-label="Home, retain my training progress"><span aria-hidden="true">⌂</span> Home</button><button type="button" class="utility-button utility-reset" data-action="start-over" aria-label="Start Over, reset all training progress after confirmation"><span aria-hidden="true">↻</span> Start Over</button><button type="button" class="utility-button" data-action="switch-learner" aria-label="Switch learner and clear this browser's training data"><span aria-hidden="true">⇄</span> Switch Learner</button></div></div>
+ <div class="topbar-right"><div class="utility-actions" role="group" aria-label="Training controls"><button type="button" class="utility-button" data-action="home" aria-label="Home, retain my training progress"><span aria-hidden="true">⌂</span> Home</button><button type="button" class="utility-button utility-reset" data-action="start-over" aria-label="Start Over, reset all training progress after confirmation"><span aria-hidden="true">↻</span> Start Over</button><button type="button" class="utility-button" data-action="switch-learner" aria-label="Switch learner and return to sign-in. Keep progress saved."><span aria-hidden="true">⇄</span> Switch Learner</button></div></div>
  </header>
  ${showProgress?`<div class="course-progress" aria-label="Course progress"><div class="course-progress-label"><strong>Course progress</strong><span id="cwc-progress-text" aria-live="polite">${progress.chapters} of 12 complete</span></div><div class="course-progress-track" role="progressbar" aria-label="Chapters completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><span style="width:${progress.percent}%"></span></div></div>`:''}
  <main id="main" tabindex="-1">${chapterLinks()}${content}</main>${window.CWC_LEARNER?.notice()||""}
  <footer><span>Care with a Compass · v${D.version} · Richard Lawrence Stenlund</span><span>K-State · EDACE 830 · Independent academic project</span></footer>
- </div></div>${registration()}`;
+ </div></div>`;
  document.title=screenTitle()+' | Care with a Compass v'+D.version;
  if(chapterListOpen)revealCurrentChapter();
- if(needsEnrollment)register(requested);
 }
 
 
 function returnHome(){go("overview");}
 function clearTrainingRecords(){
- const keys=[KEY,CHAPTER_STORAGE,LAB_STORAGE,FIELD_STORAGE,"care-with-a-compass-supervisor-v63-60q","cwc-consequence-lab-v10","cwc-consequence-lab-v10.7.19","cwc-consequence-lab-completed","cwc-consequence-lab-guided-v10"];
+ const keys=[KEY,CHAPTER_STORAGE,LAB_STORAGE,FIELD_STORAGE,access.key("care-with-a-compass-supervisor-v63-60q")];
  try{
   for(const store of [localStorage,sessionStorage])for(const key of keys)store.removeItem(key);
   return true;
  }catch(e){window.alert("Could not clear the training records. Check this browser's storage settings before starting another learner.");return false;}
 }
 function startOverTraining(){
- if(!window.confirm("Start over? This clears progress in all 12 chapters, saved scenarios, the final assessment, planner, certificate date and unsent reports. You’ll stay enrolled.")||!clearTrainingRecords())return;
+ if(!window.confirm("Start over? This clears progress in all 12 chapters, saved scenarios, the final assessment, planner, certificate date and unsent reports. You’ll stay signed in. Other learners will keep their work.")||!clearTrainingRecords())return;
  window.CWC_LEARNER?.resetProgress();
  window.CWC_BUDGET?.reset();
  state=initial();facilitatorDemoUnlocked=false;chapterListOpen=false;
@@ -546,7 +554,11 @@ function updateRoute(push=false,hash=''){
 }
 function rememberChapter(){
  const n=activeNumber();
- if(n&&state.lastChapter!==n){state.lastChapter=n;save()}
+ const activity=n||(state.page==='assessment'?'assessment':'');
+ if(!activity)return;
+ if(n)state.lastChapter=n;
+ state.opened={...state.opened,[activity]:new Date().toISOString()};
+ save();
 }
 function showPage(push=true,index=false){
  rememberChapter();save();updateRoute(push,index?'#chapters':'');render();
@@ -586,7 +598,6 @@ function go(page){
  if(page==='chapters')return allChapters();
  if(page==='references'){referenceChapter=String(activeNumber()||'');referenceLimit=20}
  if(!canOpen(page))return;
- if(window.CWC_LEARNER&&!window.CWC_LEARNER.ready()&&!publicPages.includes(page))return register(page);
  if(page==='cases'&&!canOpenCase(state.caseId))state.caseId=D.cases[0].id;
  state.page=page;showPage();
 }
@@ -635,17 +646,9 @@ window.addEventListener('message',e=>{
 function download(name,body,type){const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function report(){
  const a=state.assessment,r=assessScores();
- return {application:"Care with a Compass",version:D.version,generatedAt:new Date().toISOString(),participant:a.name||"Anonymous local participant",scores:{diagnostic:r.partA,capstone:r.partB,transfer:r.manual,total:r.manual===null?null:r.total},mastery:{objective1:r.skillCorrect,objective4:r.causeCorrect,criticalSafetyErrors:r.critical,provisionalStatus:r.manual===null?"facilitator review pending":r.pass?"all pilot gates met":"remediation required"},responses:{diagnostic:a.diagnostic,capstone:a.capstone,transferPlan:a.transfer},facilitator:{reviewer:a.reviewer,notes:a.facilitatorNote,reviewMode:"Unverified local scoring simulation"},warning:"This browser cannot authenticate the scorer, verify first attempts, or issue an accredited/verified competency credential."};
+ return {application:"Care with a Compass",version:D.version,generatedAt:new Date().toISOString(),participant:window.CWC_LEARNER.profile().name,scores:{diagnostic:r.partA,capstone:r.partB,transfer:r.manual,total:r.manual===null?null:r.total},mastery:{objective1:r.skillCorrect,objective4:r.causeCorrect,criticalSafetyErrors:r.critical,provisionalStatus:r.manual===null?"facilitator review pending":r.pass?"all pilot gates met":"remediation required"},responses:{diagnostic:a.diagnostic,capstone:a.capstone,transferPlan:a.transfer},facilitator:{reviewer:a.reviewer,notes:a.facilitatorNote,reviewMode:"Unverified local scoring simulation"},warning:"This browser cannot authenticate the scorer, verify first attempts, or issue an accredited/verified competency credential."};
 }
 function csv(x){return '"'+String(x??"").replace(/"/g,'""')+'"';}
-document.addEventListener("submit",e=>{if(e.target?.id!=="cwc-learner-form")return;e.preventDefault();if(window.CWC_LEARNER?.enroll()){state.assessment.name=window.CWC_LEARNER.profile().name;save();
- if(registerTarget==='report'){
-  $('#course-signup')?.close();
-  const frame=$('#chaptersFrame');
-  frame?.contentWindow?.postMessage({app:"care-with-a-compass",kind:"chapter-submit-status",chapter:reportChapter,status:"ready"},window.location.origin);
-  return;
- }
- if(registerTarget)return go(registerTarget);resumeLinear();}});
 document.addEventListener("click",e=>{
  const btn=e.target.closest("button[data-action]");if(!btn)return;
  const action=btn.dataset.action;
@@ -661,8 +664,6 @@ document.addEventListener("click",e=>{
  if(action==="more-sources")return filterReferences(true);
  if(action==="toggle-chapters")return setChapterList(!chapterListOpen);
  if(action==="jump-chapter")return openChapter(Number(btn.dataset.unit));
- if(action==="open-registration")return register(btn.dataset.page);
- if(action==="close-registration")return $('#course-signup').close();
  if(action==="term"){const wasOpen=btn.getAttribute("aria-expanded")==="true";hideDefinitions();if(!wasOpen)btn.setAttribute("aria-expanded","true");return;}
  if(action==="complete-lesson"){const key=moduleKey();if(!L.modules?.[key])return;state.introSeen[key]=true;save();render();$("#main")?.focus({preventScroll:true});return window.scrollTo(0,0);}
  if(action==="print-completion-certificate")return window.CWC_LEARNER?.certificatePrint(state,courseReady(),allCasesDone());
@@ -674,7 +675,7 @@ document.addEventListener("click",e=>{
  if(action==="wrap")return openWrap();
  if(action==="home")return returnHome();
  if(action==="start-over")return startOverTraining();
- if(action==="switch-learner"){if(!window.confirm("Switch learner? This clears the current learner’s name, progress in all 12 chapters, saved scenarios, final assessment, planner, unsent reports and certificate from this browser. Continue?"))return;if(!clearTrainingRecords())return;window.CWC_LEARNER?.forgetLearner();window.CWC_BUDGET?.reset();state=initial();facilitatorDemoUnlocked=false;chapterListOpen=false;updateRoute();window.scrollTo(0,0);return render();}
+ if(action==="switch-learner")return access.switchLearner();
  if(action==="journey-next")return continueJourney();
  if(action==="review-lesson"){const key=moduleKey();delete state.introSeen[key];save();render();return window.scrollTo(0,0);}
  if(action==="nav")return go(btn.dataset.page);
@@ -705,8 +706,8 @@ document.addEventListener("click",e=>{
   if(!/^(10|[0-9])$/.test(score||"")){window.alert("Enter a whole-number transfer score between 0 and 10.");return;}
   state.assessment.facilitatorScore=Number(score);state.assessment.facilitatorNote=note;state.assessment.reviewer=reviewer;save();window.CWC_LEARNER?.facilitatorReviewed(report());return render();
  }
- if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.3.1_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
- if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.3.1_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
+ if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.4.0_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
+ if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.4.0_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
  if(action==="print")return window.print();
 });
 document.addEventListener("keydown",e=>{
@@ -749,7 +750,7 @@ document.addEventListener("input",e=>{
 });
 window.addEventListener("pageshow",e=>{if(e.persisted&&state.page==="overview")render()});
 window.addEventListener("storage",e=>{
- if(e.key===null||e.key===LAB_STORAGE||e.key===CHAPTER_STORAGE||e.key==="cwc-workshops-11"){if(state.page==="overview"&&!$("#course-signup")?.open)render();else refreshProgress();}
+ if(e.key===null||e.key===LAB_STORAGE||e.key===CHAPTER_STORAGE||e.key===FIELD_STORAGE){if(state.page==="overview")render();else refreshProgress();}
 });
 window.addEventListener("message",e=>{const frame=document.getElementById("consequenceLabFrame");if(!frame||e.source!==frame.contentWindow||e.origin!==window.location.origin||e.data?.app!=="cwc-consequence-lab")return;if(e.data.kind==="lab-completed"){refreshProgress();return;}
  if(e.data.kind==="next-chapter"||e.data.kind==="open-journal")return openChapter(7);
@@ -771,8 +772,10 @@ if(data.kind==="chapter-submit-request"){
  const payload=data.payload||{},ch=Number(payload.chapter);
  const actual=courseProgress().done;
  if(!Number.isInteger(ch)||ch<1||ch>6||actual<1)return;
- if(!window.CWC_LEARNER?.ready()){
-  frame.contentWindow.postMessage({app:"care-with-a-compass",kind:"chapter-submit-status",chapter:ch,status:"ready"},window.location.origin);reportChapter=ch;return register('report');
+ if(!window.CWC_LEARNER.ready())return;
+ if(!window.CWC_LEARNER.profile().consent&&!window.confirm("Send this chapter report to the instructor through Formspree? It includes your learner name, organization if provided, answers and results. This sends only this report.")){
+  frame.contentWindow.postMessage({app:"care-with-a-compass",kind:"chapter-submit-status",chapter:ch,status:"ready"},window.location.origin);
+  return;
  }
  Promise.resolve(window.CWC_LEARNER.submitChapter(payload)).then(status=>{
   if(frame.contentWindow===e.source)frame.contentWindow.postMessage({app:"care-with-a-compass",kind:"chapter-submit-status",chapter:ch,status,error:status==="sent"?"":(window.CWC_LEARNER.reportError(ch)||"")},window.location.origin);

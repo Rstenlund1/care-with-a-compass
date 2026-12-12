@@ -92,7 +92,7 @@ window.CompassDirectorLessons={
       "heading": "Permission to travel and responsibility for supervision",
       "application": [
         "On a field trip, a parent’s permission for the child to travel leaves the center responsible for the child throughout the trip. If a different vehicle arrives, the seating arrangement you approved may no longer work. The trip lead needs authority to delay departure while staff verify the driver, vehicle, available restraints and supervision for the children who are waiting ([[ride:0|Cal. Code Regs., tit. 22, § 101225]]).",
-        "The same distinction matters during {{reunification}}. When police advise that families may return to the area, that answers a question about access. You still have to determine whether staff are ready to resume pickup under the center’s plan, notify families and verify each release. A message that says “the area is open” can leave a parent guessing whether the center is ready for them ([[alert:0|Cal. Health & Safety Code § 1596.868(a)(8)]])."
+        "During {{reunification}}, families need to know when they can actually pick up their children. When police advise that families may return to the area, that answers a question about access. You still have to determine whether staff are ready to resume pickup under the center’s plan, notify families and verify each release. A message that says “the area is open” can leave a parent guessing whether the center is ready for them ([[alert:0|Cal. Health & Safety Code § 1596.868(a)(8)]])."
       ]
     },
     "topics": [

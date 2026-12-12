@@ -2,15 +2,17 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const scripts=['data','branching','question-followups','concepts','chapter-ui','app','chapter-report-bridge'].map(file=>
+const checkLessonImages=require('./lesson-images.js');
+const scripts=['data','branching','question-followups','concepts','chapter-images','chapter-ui','app','chapter-report-bridge'].map(file=>
  new vm.Script(fs.readFileSync(path.join(__dirname,'../js',file+'.js'),'utf8'),{filename:file+'.js'}));
 const storageKey='care-with-a-compass-supervisor-v72-72q',saved=new Map();
 const state=()=>JSON.parse(saved.get(storageKey));
-const storage={getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)};
-function frame(query,embedded=true){
- const nodes={},messages=[];
+function frame(query,embedded=true,access={active:()=>true,key:k=>k}){
+ const nodes={},messages=[],io=[];
+ const storage={getItem(k){io.push(k);return saved.get(k)||null},setItem(k,v){io.push(k);saved.set(k,v)}};
  const node=id=>nodes[id]??={innerHTML:'',value:'',focus(){},scrollIntoView(){},querySelector(){return null},remove(){},insertAdjacentHTML(){}};
  const ctx=vm.createContext({
+  CWC_ACCESS:access,
   URLSearchParams,localStorage:storage,sessionStorage:storage,
   location:{origin:'https://example.test',search:embedded?'?embedded=1&'+query:'?'+query},
   parent:{postMessage(msg,origin){
@@ -24,8 +26,9 @@ function frame(query,embedded=true){
  });
  ctx.window=ctx;
  if(!embedded)ctx.parent=ctx;
+ if(!access)delete ctx.CWC_ACCESS;
  scripts.forEach(script=>script.runInContext(ctx));
- return {ctx,html:()=>node('main').innerHTML,node,messages,
+ return {ctx,io,html:()=>node('main').innerHTML,node,messages,
   active:()=>messages.filter(x=>x.kind==='chapter-active').at(-1)};
 }
 // A pointer into one chapter must not affect another chapter’s randomized branch.
@@ -36,6 +39,7 @@ assert.equal(page.node('nav').innerHTML,'');
 for(let ch=1;ch<=6;ch++){
  page=frame('chapter='+ch);
  assert.equal(page.active().chapter,ch);
+ checkLessonImages(page.html(),ch);
  page.ctx.continueFromLesson();
  assert.equal(page.active().phase,'question');
 }
@@ -50,6 +54,20 @@ saved.clear();
 page=frame('chapter=1');
 vm.runInContext("state.current='C1Q02';state.order=[0,1,2,3,4];showQuestion()",page.ctx);
 page.ctx.toggleMulti('A');
+// Direct URLs and embedded frames must stay idle without an active session,
+// even with a saved question ready to resume. The report bridge stays off.
+for(const access of [null,{active:()=>false,key:k=>k}])for(const embedded of [true,false]){
+ const locked=frame('chapter=1&resume=1',embedded,access);
+ assert.equal(locked.html(),'');
+ assert.equal(locked.ctx.CWC_CHAPTER_REPORT,undefined);
+ assert.deepEqual(locked.io,[]);
+ assert.deepEqual(locked.messages,[]);
+}
+const other={active:()=>true,key:k=>'other/'+k};
+const otherFrame=frame('chapter=1&resume=1',true,other);
+assert.equal(otherFrame.active().phase,'lesson');
+assert(otherFrame.io.length>0&&otherFrame.io.every(k=>k.startsWith('other/')));
+assert.deepEqual(state().selectedMulti,['A']);
 const resumeOne=()=>{
  frame('chapter=5');
  return frame('chapter=1&resume=1');
@@ -129,4 +147,4 @@ page=frame('chapter=2',false);
 assert.match(page.node('nav').innerHTML,/Open Chapter 6/);
 assert.match(page.html(),/Chapter 2 of 12/);
 assert.equal(page.messages.length,0);
-console.log('PASS • Six chapter drafts, partial answers, feedback, follow-ups, lab, reflections, wrap-up and embedded handoffs.');
+console.log('PASS • Six illustrated lessons, signed-out isolation, learner-specific drafts, partial answers, feedback, follow-ups, lab, reflections, wrap-up and embedded handoffs.');

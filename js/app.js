@@ -1,8 +1,10 @@
 /* Instructional design: keep the learner at the center. */
 const DATA=window.LWM_DATA;
 const CONCEPTS=window.COMPASS_CONCEPTS||{};
-const IMG={"welcomeHero":"images/welcomeHero.webp","welcomeSecondary":"images/welcomeSecondary.webp","welcomeTertiary":"images/welcomeTertiary.webp","welcomeQuirky":"images/welcomeQuirky.webp","ch1a":"images/ch1a.webp","ch1b":"images/ch1b.webp","ch2a":"images/ch2a.webp","ch2b":"images/ch2b.webp","ch3a":"images/ch3a.webp","ch3b":"images/ch3b.webp","ch4a":"images/ch4a.webp","ch4b":"images/ch4b.webp","ch5a":"images/ch5a.webp","ch5b":"images/ch5b.webp"};
-const STORAGE='care-with-a-compass-supervisor-v72-72q'; const LEGACY='care-with-a-compass-supervisor-v63-60q'; const MAX_DECISIONS=20;
+const chapterAccess=window.CWC_ACCESS;
+const STORAGE=chapterAccess?.active()?chapterAccess.key('care-with-a-compass-supervisor-v72-72q'):null;
+const LEGACY=STORAGE?chapterAccess.key('care-with-a-compass-supervisor-v63-60q'):null;
+const MAX_DECISIONS=20;
 // This engine still owns the first six lessons and their original progress data.
 const CHAPTERS=DATA.lessons.length, Q=DATA.questions;
 const embedded=window.parent!==window;
@@ -11,7 +13,7 @@ function stageName(ch,label){
  return embedded?label:'Chapter '+ch+' of 12 · '+label;
 }
 function sendActivity(kind,details={}){
- if(connected)window.parent.postMessage({app:'care-with-a-compass',kind,...details},location.origin);
+ if(connected&&STORAGE&&chapterAccess.active())window.parent.postMessage({app:'care-with-a-compass',kind,...details},location.origin);
 }
 let announcedActivity='';
 function announceActivity(){
@@ -23,13 +25,13 @@ function announceActivity(){
  announcedActivity=key;
  sendActivity('chapter-active',{chapter,phase,wrap});
 }
-document.addEventListener('visibilitychange',announceActivity);
+if(STORAGE)document.addEventListener('visibilitychange',announceActivity);
 const BRANCHING=window.COMPASS_BRANCHING; if(!BRANCHING||BRANCHING.schemaVersion!=='7.2.0')throw Error('Branching data missing: ensure branch data loads before the application'); const FOLLOWUPS=window.COMPASS_QUESTION_FOLLOWUPS||{};
 let state=null,storageWorks=true;
 const ABC='ABCDE';
 function fresh(){return {chapter:1,phase:'welcome',history:{},pendingGap:{},wrongTags:{},needsWorkshop:{},maxProgress:{},lab:{},current:null,order:[0,1,2,3,4],lastAnswer:null,reflection:{},refReviewed:{},done:[],capstone:{step:0,choices:[],reflection:'',completed:false},certificateName:'',completedAt:null,streak:{},support:{},guided:false,branchPending:null,branchDone:{},seenConcepts:{},currentConcept:null,labSchedule:{},chapterReporting:{pending:null,status:{}}}}
-function load(){try{let a=localStorage.getItem(STORAGE)||sessionStorage.getItem(STORAGE);return a?JSON.parse(a):null}catch(e){try{let a=sessionStorage.getItem(STORAGE)||sessionStorage.getItem(LEGACY);return a?JSON.parse(a):null}catch(_){storageWorks=false;return null}}}
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));storageWorks=true}catch(e){try{sessionStorage.setItem(STORAGE,JSON.stringify(state));storageWorks=true}catch(_){storageWorks=false}}}
+function load(){if(!STORAGE||!chapterAccess.active())return null;try{let a=localStorage.getItem(STORAGE)||sessionStorage.getItem(STORAGE);return a?JSON.parse(a):null}catch(e){try{let a=sessionStorage.getItem(STORAGE)||sessionStorage.getItem(LEGACY);return a?JSON.parse(a):null}catch(_){storageWorks=false;return null}}}
+function save(){if(!STORAGE||!chapterAccess.active())return;try{localStorage.setItem(STORAGE,JSON.stringify(state));storageWorks=true}catch(e){try{sessionStorage.setItem(STORAGE,JSON.stringify(state));storageWorks=true}catch(_){storageWorks=false}}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function chItems(ch){return Q.filter(q=>q.chapter===ch)}
 function history(ch){return state.history[ch]||[]}
@@ -94,7 +96,6 @@ function openLeadershipLab(){
  if(connected)return sendActivity('open-lab');
  window.top.location.href='index.html?page=cases';
 }
-function hydratePhotos(){document.querySelectorAll('img[data-photo]').forEach(img=>{const k=img.getAttribute('data-photo');if(IMG[k]){img.src=IMG[k];img.loading='lazy';img.decoding='async';}})}
 function navigationTools(){return `<nav class="global-navigation" aria-label="Training navigation"><button class="global-home" type="button" onclick="goHome()" aria-label="Return to home page without losing progress">⌂ <span>Home</span></button><button class="global-restart" type="button" onclick="restart()">↻ <span>Start Over</span></button></nav>`}
 function goHome(){state.homeFrom=state.phase;if(window.location.search.includes('embedded=1'))return resume();welcome()}
 function allChaptersComplete(){return Array.from({length:CHAPTERS},(_,i)=>i+1).every(ch=>state.done.includes(ch))}
@@ -114,10 +115,10 @@ function unsentChapterReminder(){
 }
 let lastScreen='';
 function render(content){
+ if(!STORAGE||!chapterAccess.active())return;
  window.closeGloss(false);
  nav();
  document.getElementById('main').innerHTML=(embedded?'':navigationTools())+content+unsentChapterReminder();
- hydratePhotos();
  const h=document.getElementById('focushead');
  if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
  const screen=[state.chapter,state.phase,state.current,state.capstone?.step].join('/');
@@ -132,34 +133,9 @@ function render(content){
 }
 function sourcesHtml(){return `<details><summary>Course readings, California rules and references</summary><p class="meta">Original EDACE 830 supervisor-training demonstration. Class readings and outside references are listed below. Scenarios are fictional composites; requirements depend on license type, jurisdiction, age group and role. This is not legal, clinical or mandated-reporter certification.</p><ul>${DATA.sources.map(x=>`<li>${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a>`:esc(x[0])}</li>`).join('')}</ul></details>`}
 /* Richard Lawrence Stenlund: judge the situation, not the child. */
-const BANNER_SLIDES=[
- {key:'welcomeHero',alt:'Children gathered around a table in an active child care classroom.',caption:'Learning happens in the middle of everyday routines.',position:'center 56%'},
- {key:'welcomeSecondary',alt:'Instructor sharing a guitar lesson with young children in the program.',caption:'Supervisors support the adults who make these experiences possible.',position:'center 46%'},
- {key:'ch3a',alt:'Children and caregivers together on an educational outing at a boardwalk.',caption:'Care extends beyond the classroom. Planning and supervision travel with the group.',position:'center 48%'},
- {key:'welcomeQuirky',alt:'Children watching bubbles fill an indoor play area.',caption:'The ordinary moments matter. So does the leadership behind them.',position:'center 42%'}
-];
-let bannerIndex=0;
-function bannerChange(next){
- const img=document.getElementById('bannerImage'),caption=document.getElementById('bannerCaption');
- if(!img||!caption)return;
- bannerIndex=(next+BANNER_SLIDES.length)%BANNER_SLIDES.length;
- const slide=BANNER_SLIDES[bannerIndex];
- img.src=IMG[slide.key];img.alt=slide.alt;img.style.objectPosition=slide.position;
- caption.textContent=slide.caption;
- document.querySelectorAll('[data-slide-dot]').forEach((b,i)=>{b.setAttribute('aria-current',String(i===bannerIndex));b.setAttribute('aria-label','Show photograph '+(i+1)+' of '+BANNER_SLIDES.length+(i===bannerIndex?', currently selected':''))});
- const status=document.getElementById('bannerStatus');if(status)status.textContent='Photograph '+(bannerIndex+1)+' of '+BANNER_SLIDES.length;
-}
-function bannerKeydown(event){if(event.key==='ArrowRight'){event.preventDefault();bannerChange(bannerIndex+1)}else if(event.key==='ArrowLeft'){event.preventDefault();bannerChange(bannerIndex-1)}}
-function welcome(){state.phase='welcome';bannerIndex=0;render(`
+function welcome(){state.phase='welcome';render(`
 <div class="eyebrow">EDACE 830 · Supervisor leadership · Chapters 1–6</div>
-<section class="opening-banner welcome-v8-banner" aria-roledescription="carousel" aria-label="Photographs from an early childhood program" onkeydown="bannerKeydown(event)">
-<img id="bannerImage" src="${IMG.welcomeHero}" alt="${BANNER_SLIDES[0].alt}" style="object-position:${BANNER_SLIDES[0].position}" decoding="async" fetchpriority="high">
-<div class="banner-tint" aria-hidden="true"></div>
-<div class="banner-copy"><p class="banner-kicker">The Director's Desk</p><h1 id="focushead">Care with a Compass</h1><p class="banner-subhead">The correct answer is sometimes just the beginning.</p></div>
-<div class="banner-controls"><button class="banner-arrow" type="button" onclick="bannerChange(bannerIndex-1)" aria-label="Previous photograph">‹</button><button class="banner-arrow" type="button" onclick="bannerChange(bannerIndex+1)" aria-label="Next photograph">›</button></div>
-</section>
-<div class="banner-meta"><p id="bannerCaption">${BANNER_SLIDES[0].caption}</p><div class="banner-dots" role="group" aria-label="Choose a photograph">${BANNER_SLIDES.map((slide,i)=>`<button type="button" data-slide-dot="${i}" aria-current="${i===0}" aria-label="Show photograph ${i+1} of ${BANNER_SLIDES.length}" onclick="bannerChange(${i})"></button>`).join('')}</div></div>
-<p id="bannerStatus" class="sr-only" aria-live="polite">Photograph 1 of 4</p>
+<h1 id="focushead">Care with a Compass</h1>
 <section class="v8-intro">
 <div class="v8-intro-main"><p class="v8-overline">A different kind of supervisor training</p><h2>Real decisions rarely end with one answer.</h2><p>A child goes missing at pickup. A parent challenges your report. A staff member follows the wrong instruction. You may make the right call and still face another problem the next morning.</p><p>Here, you make the decisions. The situation changes. You see the consequences and decide what to do next.</p>
 <div class="actions v8-start"><button class="action v8-primary" type="button" onclick="resume()">${state.chapter>1||history(state.chapter).length||state.current?'Continue training':'Begin training'} <span aria-hidden="true">→</span></button><button class="action secondary" type="button" onclick="restart()">Start over</button></div>
@@ -310,7 +286,7 @@ function lesson(){
  state.phase='lesson';
  render(window.CompassChapter.lesson({
   stage:stageName(ch,'Lesson'),title:l.title,subtitle:l.subtitle,
-  hero:ch===6?'<figure class="chapter-hero-photo"><img src="images/ch4b.webp" alt="Two young children playing with colorful building tiles in a classroom" loading="eager" decoding="async"><figcaption>Every child deserves to be seen, supported, and treated fairly.</figcaption></figure>':'',
+  chapter:ch,
   progress:progressHtml(ch),
   quick:done||state.practiceDrafts?.[ch]||history(ch).length?`<div class="lesson-quick-start">${done?'<button class="action secondary" type="button" onclick="reflection()">Review your reflection</button>':'<p>You can return to this lesson while you practice.</p>'}<button class="action" type="button" onclick="continueFromLesson()">${practiceLabel(ch)} →</button></div>`:'',
   content:glossary(lessonText(ch))+workedExampleHtml(ch)+deeperLessonHtml(ch)+studyGuideHtml(ch)+lensHtml(ch),
@@ -486,6 +462,7 @@ function updateReportControls(ch){
  if(status)status.textContent=reportLabel(ch);
 }
 function submitChapterResults(ch){
+ if(!STORAGE||!chapterAccess.active())return;
  if(!state.done.includes(ch)||['sending','sent'].includes(state.chapterReporting.status[ch]))return;
  state.chapterReporting.status[ch]="sending";
  save();
@@ -553,7 +530,7 @@ function completedDate(){return state.completedAt?new Intl.DateTimeFormat('en-US
 function certificateMarkup(){const n=(state.certificateName||'').trim(),cls=n.length>43?'very-long':n.length>27?'long':'';return `<article class="certificate-paper" aria-label="Letter-size completion certificate"><div class="certificate-frame"><div><div class="cert-brand">Care with a Compass</div><div class="cert-rule"></div><p class="cert-kicker">Child care supervisor lessons</p><h2 class="cert-title">Certificate of Completion</h2></div><div><p class="cert-recipient-label">Presented to</p><div class="cert-name ${cls}" id="certificate-name-preview">${esc(n||'Your name here')}</div><p class="cert-copy">In recognition of completing the first six lessons and their four-decision wrap-up in</p><div class="cert-program">Care with a Compass</div><p class="cert-copy">Supervisory Judgment, Child Safety and Program Accountability</p><p class="cert-statement">Completed guided practice in staff leadership, child protection, licensing, emergency coordination and program improvement.</p></div><div><div class="cert-rule"></div><div class="cert-date-label">Date of completion</div><div class="cert-date">${esc(completedDate())}</div><p class="cert-footer">All scenarios are fictionalized instructional composites. This certificate records lesson participation only. It carries no licensing, clinical, mandated reporter or continuing education credit.</p></div></div></article>`}
 function certificateView(){if(!allChaptersComplete())return resume();if(!ensureCapstone().completed)return capstone();state.phase='certificate';render(`<div class="eyebrow">Your completion certificate</div><h1 id="focushead">Certificate of completion</h1><p class="lede">Enter the name you would like printed, then preview your 8.5 × 11-inch certificate. Only the certificate will print, not the learning pages or your reflections.</p><div class="card"><label for="certName"><strong>Name to appear on the certificate</strong></label><input id="certName" class="certificate-input" type="text" maxlength="80" autocomplete="name" value="${esc(state.certificateName||'')}" oninput="setCertificateName(this.value)" placeholder="Your full name" style="display:block;width:100%;padding:12px 15px;border:2px solid #807588;border-radius:10px;font:inherit;margin:10px 0"><p class="meta">Completion date: ${esc(completedDate())}. For printing, choose US Letter (8.5 × 11), portrait, and turn on background graphics if your print dialog provides that option.</p><div class="actions"><button class="action" onclick="printCertificate()">Print certificate</button><button class="action secondary" onclick="finish()">Back to completion summary</button></div><p class="meta" id="certNameError" role="status" aria-live="polite"></p></div><div class="certificate-shell" id="certificatePreview">${certificateMarkup()}</div>`)}
 function printCertificate(){if(!ensureCapstone().completed)return;const input=document.getElementById('certName');if(input)setCertificateName(input.value);if(!(state.certificateName||'').trim()){const e=document.getElementById('certNameError');if(e)e.textContent='Enter the name you would like printed first.';input?.focus();return}const host=document.getElementById('certificatePrintHost');if(!host)return;host.innerHTML=certificateMarkup();document.body.classList.add('print-certificate');save();window.print()}
-window.addEventListener('afterprint',()=>document.body.classList.remove('print-certificate'));
+if(STORAGE)window.addEventListener('afterprint',()=>document.body.classList.remove('print-certificate'));
 
 function downloadReflections(){const lines=['Care with a Compass: My director decision notes',''];DATA.lessons.forEach((l,i)=>{lines.push(`${i+1}. ${l.title}`);lines.push(state.reflection[i+1]||'(not recorded)');lines.push('')});lines.push('Chapter wrap-up: What changed in your thinking?');lines.push(state.capstone?.reflection||'(not recorded)');lines.push('');const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Care_with_a_Compass_Director_Reflections.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function finish(){if(!allChaptersComplete())return resume();if(!ensureCapstone().completed){state.phase='capstone';return capstone()};state.phase='finished';if(window.location.search.includes('embedded=1')){render(`<div class="eyebrow">Chapters 1–6 · Wrap-up</div><h1 id="focushead">You finished the chapter wrap-up.</h1><p class="lede">You followed a director through four connected decisions. Now try leading a team through a full shift.</p><div class="card"><h2>What happens next</h2><p>In the Leadership Lab, choose your setting, group size and staffing. Your decisions shape three cases during the shift. Finish all three without a critical safety failure to complete the lab.</p><div class="actions"><button class="action" type="button" onclick="openLeadershipLab()">Continue to the Leadership Lab →</button></div></div><details class="card"><summary>Review your chapter reflections and wrap-up decisions</summary>${DATA.lessons.map((l,i)=>`<div class="journey"><strong>${i+1}. ${esc(l.title)}</strong>${state.reflection[i+1]?`<blockquote>${esc(state.reflection[i+1])}</blockquote>`:''}</div>`).join('')}<div class="decision-trail compact">${capstoneJourney(ensureCapstone())}</div><h3>Wrap-up reflection</h3><blockquote>${esc(state.capstone.reflection)}</blockquote></details>`);return;}render(`<div class="eyebrow">Lessons · Complete</div><h1 id="focushead">Completion and next steps</h1><p class="lede">You have completed the first six lessons and their wrap-up. Review your reflections, practice difficult decisions with a qualified facilitator, and apply the lessons using your child-specific care plans, local policies and applicable licensing rules.</p><div class="card"><h2>Chapter reflections</h2>${DATA.lessons.map((l,i)=>`<div class="journey"><strong>${i+1}. ${esc(l.title)}</strong><span class="small"> · Complete</span>${state.reflection[i+1]?`<blockquote>${esc(state.reflection[i+1])}</blockquote>`:''}</div>`).join('')}<div class="capstone-retrospective"><strong>Your consequence-driven decisions</strong><div class="decision-trail compact">${capstoneJourney(ensureCapstone())}</div><strong>Reflection</strong><blockquote>${esc(state.capstone.reflection||'')}</blockquote></div><p class="note">Bring your reflections to supervised role-play, director coaching and a program improvement meeting.</p><div class="actions"><button class="action secondary" onclick="downloadProgress()">Download learning summary</button><button class="action" onclick="certificateView()">View lesson certificate</button><button class="action secondary" onclick="document.body.classList.remove('print-certificate');window.print()">Print reflections</button><button class="action secondary" onclick="downloadReflections()">Save reflections as text</button><button class="action secondary" onclick="restart()">Restart lessons</button></div></div>${sourcesHtml()}`)}
@@ -576,6 +553,7 @@ function downloadProgress(){
  const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Care_with_a_Compass_Learning_Summary.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
 }
+if(STORAGE&&chapterAccess.active()){
 state=load()||fresh();if(!state.history||!state.done)state=fresh();
 // Retain earlier five-chapter progress, but require the newly added sixth chapter.
 if(Array.isArray(state.done)&&!state.done.includes(6)&&["finished","certificate","capstone"].includes(state.phase)){state.chapter=6;state.phase="lesson";state.current=null;state.lastAnswer=null;state.completedAt=null;}state.needsWorkshop??={};state.maxProgress??={};state.lab??={};state.reflection??={};state.refReviewed??={};state.capstone??={step:0,choices:[],reflection:'',completed:false};state.certificateName??='';state.completedAt??=null;state.wrongTags??={};state.pendingGap??={};state.selectedMulti??=[];state.streak??={};state.support??={};state.guided??=false;state.branchDone??={};state.branchPending??=null;state.seenConcepts??={};state.currentConcept??=null;state.labSchedule??={};state.chapterReporting??={pending:null,status:{}};
@@ -591,3 +569,4 @@ else if(Number.isInteger(queryChapter)&&queryChapter>=1&&queryChapter<=CHAPTERS)
 else if(chapterParams.get('resume')==='1'&&(state.done.includes(state.chapter)||allChaptersComplete()))continueChapterSequence();
 else if(state.phase==='chapter-submit'&&state.chapterReporting.pending&&state.done.includes(state.chapterReporting.pending))chapterSubmissionView();
 else if(state.phase==='certificate'&&allChaptersComplete()){if(window.location.search.includes('embedded=1'))finish();else certificateView();}else if(state.phase==='capstone'&&allChaptersComplete())capstone();else if(state.phase==='lab')trainingLab();else if(state.phase==='followup')branchQuestion();else if(state.phase==='finished'&&allChaptersComplete())finish();else if(state.phase==='lesson')lesson();else if(state.phase==='question'||state.phase==='answered')showQuestion();else if(state.phase==='reflection')reflection();else if(window.location.search.includes('embedded=1'))resume();else welcome();
+}

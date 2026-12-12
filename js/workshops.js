@@ -1,7 +1,9 @@
 (()=>{
 'use strict';
-const VERSION='11.3.1';
-const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K='cwc-workshops-11';
+const access=window.CWC_ACCESS;
+if(!access?.active())return;
+const VERSION='11.4.0';
+const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K=access.key('cwc-workshops-11');
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const btn=(a,t,cl='',v='')=>`<button class="${cl}" data-act="${a}" data-value="${esc(v)}">${t}</button>`;
 const refs=ls=>`<div class="refs">${ls.map(([label,url])=>url.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:'').join('')}</div>`;
@@ -70,7 +72,7 @@ function restore(old){
  return data;
 }
 function load(){
- if(!canSave)return false;
+ if(!access.active()||!canSave)return false;
  let text;
  try{text=localStorage.getItem(K)}catch{noSave();return false}
  if(text===snapshot)return false;
@@ -85,6 +87,7 @@ function noSave(){
  document.getElementById('save-note').textContent='Saving is unavailable. Export your review before leaving.';
 }
 function store(changedAttempt=false){
+ if(!access.active())return;
  if(canSave)try{
   const text=JSON.stringify(db);
   if(text!==snapshot)localStorage.setItem(K,text);
@@ -92,7 +95,7 @@ function store(changedAttempt=false){
  }catch{noSave()}
  if(changedAttempt)unsaved=true;
 }
-window.addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue=true}});
+window.addEventListener('beforeunload',e=>{if(unsaved&&access.active()){e.preventDefault();e.returnValue=true}});
 function markStage(){
  db.lastKey=key();db.stages[key()]=stage;
 }
@@ -146,7 +149,7 @@ function showChapter(remember=true){
  const action=done&&!resume?onward():btn('class',label+' →','action lesson-next-button');
  const quick=hasPractice?`<div class="lesson-quick-start"><p>${resume?'You paused during “'+esc(E.cases[next].title)+'.”':done?'You can review each scenario below.':'Return to this lesson at any time during practice.'}</p>${action}</div>`:'';
  const html=UI.lesson({
-  stage:stageLabel('Lesson'),title:g.title,subtitle:l.subtitle,progress:progress(),quick,
+  chapter:ch,stage:stageLabel('Lesson'),title:g.title,subtitle:l.subtitle,progress:progress(),quick,
   content:Lessons.content(g),
   action:UI.nextStep({
    kicker:done?'LESSON COMPLETE':'CHAPTER PRACTICE',
@@ -321,6 +324,7 @@ function exportRecord(wholeClass){
  if(!Object.values(db.reflections).some(r=>r.text)&&!Object.values(db.runs).some(s=>s.mode!=='end'||!records.some(r=>r.id===s.id&&r.seed===s.seed)))unsaved=false;
 }
 function sync(){
+ if(!access.active())return true;
  const before=JSON.stringify(current());
  if(!load())return false;
  if(!snapshot){showChapter(false);return true}
@@ -392,6 +396,7 @@ host.addEventListener('click',e=>{
  if(a==='print'){for(const d of host.querySelectorAll('details'))d.open=true;return window.print()}
 });
 function init(){
+ if(!access.active())return;
  load();
  const q=new URLSearchParams(location.search),id=q.get('case'),k=q.get('class');
  if(validId(id))return openCase(id);
