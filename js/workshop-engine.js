@@ -1,4 +1,4 @@
-/* Care with a Compass 11.2.0. The simulation is deterministic within an attempt.
+/* Care with a Compass 11.3.0. The simulation is deterministic within an attempt.
    The opening roster, branch schedule and presentation order are renewed on replay.
    No randomness is used to decide which response is sound. */
 (function(root){
@@ -23,7 +23,7 @@ const settings={
  sick:'A parent has questions about their child’s illness report and asks to speak privately.',
  sleep:'A parent asks to go over their baby’s sleep record in private.',
  cry:'A caregiver who asked for relief yesterday wants a private conversation about how the team responded.',
- tell:'The director has scheduled a private conversation about support for a staff member after a report. The required report has already been made.',
+ tell:'You’ve arranged a private check-in with a staff member who made a required report. The report is complete.',
  water:'The pool service technician wants to demonstrate the repaired gate latch in the back yard. The pool area is secured.',
  lot:'A delivery driver is waiting outside to walk the proposed unloading route with a teacher.',
  spill:'The cleanup is finished. A delivery of replacement supplies needs to be checked against the inventory in the locked supply room.',
@@ -81,7 +81,8 @@ function staffing(s){
  const left=a===1?'No adult would be left to supervise.':(a===2?'One adult':(a-1)+' adults')+' would remain with '+n+' '+subject+'.';
  const condition=home&&a>1?' The licensee will stay with the children.':'';
  const action=s.id==='sleep'?'meet with the parent now':'step out now';
- const q=`${task} ${reason} ${adults} ${group}.${awake}${condition} No extra staff are available. Can ${departure} ${action}?`;
+ const request=home&&a===1?'Can you '+action+'?':'Can you approve '+departure+'’s request to '+action+'?';
+ const q=`On a later shift, the program is operating normally. ${task} ${reason} ${adults} ${group}.${awake}${condition} No extra staff are available. ${request}`;
  const release=`Release ${role} once ${a===2?'the other adult counts the children and agrees':'the adults staying behind count the children and agree'} to take over.`;
  const hold=a===1?'Keep supervising. Wait until a qualified person takes over or all the children have gone home.':'Keep everyone with the group until qualified help arrives or attendance drops enough to free someone.';
  const calculation=home?'':' With '+n+' awake '+subject+', this example calls for '+Math.ceil(n/ratio)+(n<=ratio?' qualified teacher.':' qualified teachers.');

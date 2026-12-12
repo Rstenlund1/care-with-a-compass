@@ -148,32 +148,43 @@ body.site-chapters #focushead:focus{outline:none!important}
 .site-lab .stats .stat{background:#f7f4fb}
 .site-lab .stat b{font:680 21px/1.25 var(--text-face)}
 .site-lab header{background:var(--deep);border-bottom:none}
-/* Topic lessons, guided examples and scenario practice share one chapter. */
-.field-heading{margin-bottom:22px}
-.field-title h1{font:normal clamp(28px,3.1vw,40px)/1.14 var(--display-face);letter-spacing:-.025em;margin:0 0 18px}
-.field-heading .field-back{margin-bottom:10px}
-.embedded .field-back,.embedded .field-title .label{display:none}
+/* Both chapter frames share lesson, question and field guide styles. */
+.site-workshops.embedded .standalone-links{display:none}
 .site-workshops.embedded .read{max-width:100%}
-.site-workshops .field-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;gap:4px;background:#ede8f3;border-radius:12px}
-.site-workshops .field-stages button{color:#5c4974;border:1px solid transparent;background:transparent;padding:11px 7px;text-align:center;font-weight:650;line-height:1.3;font-size:15px;min-height:44px;border-radius:9px}
-.site-workshops .field-stages button:hover{background:#ffffffab}
-.site-workshops .field-stages button[aria-current]{background:var(--plum);color:white}
-.site-workshops .facilitator-link{margin-top:24px;font-size:14px}
-.site-workshops .panel .review p{margin-bottom:0}
-.site-workshops .panel .review h3{margin:0 0 7px}
-.site-workshops .panel p{max-width:76ch}
-.site-workshops .panel .advice p{margin:10px 0 0}
-.site-workshops .field-heading+.panel h2{line-height:1.25}
+.site-workshops .lesson-topic{margin:24px 0 0}
+.site-workshops .lesson-topic + .lesson-topic{margin-top:32px}
+.site-workshops .card .lesson-opening{padding:0;margin:0 0 22px;font-size:inherit}
+.site-workshops .lesson-topic h2{margin:0 0 12px}
+.site-workshops .lesson-topic a,.site-workshops .scenario-references a{color:var(--purple);text-decoration:underline;overflow-wrap:anywhere}
+.site-workshops .scenario-references a{display:inline}
+.site-workshops .card .scenario-references .refs{display:block;margin:6px 0 0}
+.site-workshops .scenario-references a+a::before{content:" · ";display:inline-block;white-space:pre;color:var(--muted)}
+.site-workshops .chapterprogress{margin-bottom:18px}
+.site-workshops .card .tag + h2{margin-top:12px}
+.site-workshops .card .choices + .meta{margin:15px 0 0}
+.site-workshops .top .brand{font:650 11px/1.3 var(--text-face);letter-spacing:.15em}
+.site-workshops .top .brand b{font:700 16px/1.3 var(--text-face)}
+.site-workshops .card .decision-question{font-size:1.1em;line-height:1.55}
+.site-workshops .card .choice{width:100%;text-align:left}
+.site-workshops .card .tag{max-width:100%;white-space:normal}
+.site-workshops .decision-hint,.site-workshops #config{margin:12px 0}
+.site-workshops .focused-review[open]{background:white;border-color:#d6c2e7}
+.site-workshops .card .lesson{overflow:visible}
+.site-workshops .tile{width:100%;text-align:left}
+.site-workshops #reflection{display:block;width:100%;margin-top:9px}
+.site-workshops .facilitator-link button{font-size:14px}
 .site-workshops .tip p:last-child{margin-bottom:0}
-.site-workshops .read>.actions{margin-bottom:10px}
-.site-workshops .tile{width:100%}
+.site-workshops #work{margin-inline:auto;min-height:0}
+.site-workshops:not(.embedded) #work{max-width:1080px}
+.site-workshops .card .feedback.review{margin-top:16px;padding:18px;border-top:1px solid #efdadb}
+.site-workshops .card .feedback .row h3{margin:0}
 @media(max-width:550px){
- .field-heading{margin-bottom:16px}
- .site-workshops .field-stages{grid-template-columns:.88fr 1.3fr 1fr;gap:2px}
- .site-workshops .field-stages button{font-size:13px;padding:9px 3px}
  .site-workshops .panel h2{font-size:21px}
+ .site-workshops .tile{gap:10px;padding:12px}
+ .site-workshops .tile strong{font-size:16px}
+ .site-workshops #config select{width:100%}
 }
-@media print{.site-workshops .field-stages,.chapter-links{display:none}}
+@media print{.chapter-links,.standalone-links,.facilitator-link{display:none}}
 .site-workshops button.flat{min-height:40px}
 .site-workshops.embedded header,.site-workshops.embedded footer span:not(#save-note){display:none}
 .site-workshops.embedded .wrap{width:100%;max-width:none}

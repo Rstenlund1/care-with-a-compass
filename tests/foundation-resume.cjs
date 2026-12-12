@@ -2,7 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const scripts=['data','branching','question-followups','concepts','app','chapter-report-bridge'].map(file=>
+const scripts=['data','branching','question-followups','concepts','chapter-ui','app','chapter-report-bridge'].map(file=>
  new vm.Script(fs.readFileSync(path.join(__dirname,'../js',file+'.js'),'utf8'),{filename:file+'.js'}));
 const storageKey='care-with-a-compass-supervisor-v72-72q',saved=new Map();
 const state=()=>JSON.parse(saved.get(storageKey));

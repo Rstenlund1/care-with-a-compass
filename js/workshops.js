@@ -1,26 +1,27 @@
 (()=>{
 'use strict';
-const VERSION='11.2.0';
+const VERSION='11.3.0';
 const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K='cwc-workshops-11';
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const btn=(a,t,cl='',v='')=>`<button class="${cl}" data-act="${a}" data-value="${esc(v)}">${t}</button>`;
-const refs=ls=>`<div class="refs">${ls.map(([label,url])=>url.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:'').join('')}</div>`;
+const refs=ls=>`<div class="refs">${ls.map(([label,url])=>url.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:'').join('')}</div>`;
 const fold=(name,body,css='box',open=false)=>`<details class="${css}" ${open?'open':''}><summary>${name}</summary>${body}</details>`;
 const page=(content,wide=false)=>{
  const message=notice||(!canSave?'Saving is unavailable. Keep this tab open and download your review before leaving.':'');
+ window.closeGloss(false);
  host.innerHTML=(message?'<p role="status" class="strip">'+esc(message)+'</p>':'')+(wide?content:'<div class="read">'+content+'</div>');
- notice='';host.focus({preventScroll:true});window.scrollTo(0,0);
+ notice='';
+ const head=host.querySelector('#focushead');
+ if(head)head.tabIndex=-1;
+ (head||host).focus({preventScroll:true});window.scrollTo(0,0);
  if(window.parent&&window.parent!==window&&location.origin!=='null')window.parent.postMessage({app:'cwc-workshop',kind:'top'},location.origin);
 };
-const labels=['First response','A new detail','Reassess','Change one fact','Follow through','Apply it at work'];
 const roster=p=>`${E.types[p.t][0]} · ${p.n} ${p.t==='I'?'infants':'children'}${'FL'.includes(p.t)?' ('+p.i+' under two)':''} · ${p.a} ${p.a===1?'adult':'adults'}`;
-const steps={lesson:'Lesson',guide:'Guided practice',scenarios:'Scenarios'};
 const validId=id=>typeof id==='string'&&Object.hasOwn(E.cases,id);
-const isStage=value=>Object.hasOwn(steps,value);
 const chapter=()=>catalog[group],key=()=>chapter().key;
 const chapterOf=id=>catalog[E.cases[id].group].key;
 const embedded=window.parent&&window.parent!==window&&location.origin!=='null';
-const empty=()=>({past:{},recent:{},runs:{},stages:{},lastCase:{},lastKey:null,queues:{},completedByKey:{},run:null,queue:[],completed:[]});
+const empty=()=>({past:{},recent:{},runs:{},stages:{},lastCase:{},lastKey:null,queues:{},completedByKey:{},reflections:{},run:null,queue:[],completed:[]});
 let db=empty(),group=0,tmp,view='chapter',stage='lesson',currentId=null;
 let snapshot=null,canSave=true,unsaved=false,notice='';
 const current=()=>db.runs[currentId];
@@ -36,11 +37,12 @@ const validRun=s=>s&&validId(s.id)&&s.p&&E.cases[s.id].profiles.includes(s.p.t)&
 // Recover those exact branches and the earlier completion flags on first read.
 function restore(old){
  const data=empty();
- for(const field of ['past','recent','stages','lastCase']){
+ for(const field of ['past','recent','stages','lastCase','reflections']){
   if(old[field]&&typeof old[field]==='object'&&!Array.isArray(old[field]))data[field]=old[field];
  }
  const legacy=!old.runs;
  for(const g of catalog){
+  if(data.stages[g.key]==='guide')data.stages[g.key]='lesson';
   const belongs=id=>validId(id)&&chapterOf(id)===g.key;
   const records=legacy?old.completed:old.completedByKey?.[g.key];
   const finished=Array.isArray(records)?records.filter(r=>validRun(r)&&r.mode==='end'&&belongs(r.id)):[];
@@ -111,42 +113,54 @@ function leave(kind){
  if(embedded)return window.parent.postMessage({app:'cwc-workshop',kind,chapter:group+7},location.origin);
  location.href=kind==='chapters'?'index.html#chapters':group===5?'index.html?page=assessment':'index.html?chapter='+(group+8);
 }
-const onward=()=>btn('next-chapter',group<5?'Chapter '+(group+8)+' · '+esc(catalog[group+1].title)+' →':'Continue to final assessment →','primary');
+const onward=()=>btn('next-chapter',group<5?'Chapter '+(group+8)+' · '+esc(catalog[group+1].title)+' →':'Continue to final assessment →','action lesson-next-button');
 function nextId(){
  const ids=chapter().items.map(c=>c.id),last=db.lastCase[key()];
  return ids.find(id=>id===last&&pending(id))||ids.find(pending)||
   (db.queues[key()]||[]).find(id=>!complete(id))||ids.find(id=>!complete(id));
 }
-function scenarios(){
- const done=count(),next=nextId();
- const go=done===3?onward():next&&pending(next)?
-  btn('choose','Resume '+esc(E.cases[next].title)+' →','primary',next):
-  btn('class',done?'Continue scenarios →':'Start scenarios →','primary');
- return `<div class="row"><h2>Practice your decisions</h2><span class="dim">${done} of 3 complete</span></div>
- <p>Each scenario has six decisions. Your choices change what happens next. If a safety concern ends a scenario early, review the feedback and try again.</p>
- <div class="list">${chapter().items.map((c,i)=>{
-   const s=db.runs[c.id],status=pending(c.id)?(s.mode==='feedback'?'Resume feedback for decision '+s.log.length:'Resume at decision '+(s.log.length+1)):s?.log.at(-1)?.stop?'Review safety stop':complete(c.id)?(s?'Review':'Complete'):'Start';
-   return `<button class="tile" data-act="choose" data-value="${c.id}"><i>0${i+1}</i><span><span class="label">${esc(c.topic)} · ${status}</span><strong>${esc(c.title)}</strong><small>${esc(c.hook)}</small></span><b aria-hidden="true">›</b></button>`;
- }).join('')}</div>
- ${canSave?'<p class="fine">Each scenario saves separately. You can pause one and come back to it later on this device.</p>':''}
- <div class="actions">${go}${btn('stage','Back to guided practice','flat','guide')}</div>`;
+const UI=window.CompassChapter,Lessons=window.CompassFieldLessons;
+const number=()=>group+7,lessonData=()=>window.CompassDirectorLessons[key()];
+const stageLabel=name=>window.parent===window?'Chapter '+number()+' of 12 · '+name:name;
+function progress(){
+ const decisions=chapter().items.reduce((n,c)=>n+(complete(c.id)?6:Math.min(5,db.runs[c.id]?.log.length||0)),0);
+ const hint=count()+' of 3 scenarios complete';
+ return UI.progress(number(),Math.round(100*decisions/18),hint,false,view==='run');
 }
-function showChapter(target,remember=true){
- stage=isStage(target)?target:'lesson';view='chapter';currentId=null;
+function scenarioList(){
+ return fold('Choose or revisit a scenario · '+count()+' of 3 complete',
+  '<div class="list">'+chapter().items.map((c,i)=>{
+   const s=db.runs[c.id],status=pending(c.id)?(s.mode==='feedback'?'Resume feedback for decision '+s.log.length:'Resume at decision '+(s.log.length+1)):s?.log.at(-1)?.stop?'Review safety stop':complete(c.id)?(s?'Review':'Complete'):'Start';
+   return `<button class="tile" data-act="choose" data-value="${c.id}"><i>0${i+1}</i><span><span class="label">${esc(c.topic)} · ${status}</span><strong>${esc(c.title)}</strong></span><b aria-hidden="true">›</b></button>`;
+  }).join('')+'</div>'+(canSave?'<p class="meta">Each scenario saves separately on this device.</p>':''),'scenario-index');
+}
+function showChapter(remember=true){
+ // Older bookmarks for the guidance step now open the complete lesson.
+ stage='lesson';view='chapter';currentId=null;
  if(remember){markStage();store()}
  route();
- const g=chapter();
- document.title='Chapter '+(group+7)+' · '+g.title+' | Care with a Compass v'+VERSION;
- const heading=`<div class="field-heading">
- ${btn('chapters','← All chapters','flat field-back')}
- <div class="field-title"><span class="label">Chapter ${group+7}</span><h1>${esc(g.title)}</h1></div>
- <nav class="field-stages" aria-label="Chapter activities">${Object.entries(steps).map(([k,label])=>`<button data-act="stage" data-value="${k}"${stage===k?' aria-current="step"':''}>${label}</button>`).join('')}</nav></div>`;
- const body=stage==='scenarios'?scenarios():window.CompassFieldLessons.render(g.key,stage,g)+
-  '<div class="actions">'+(stage==='lesson'?btn('stage','Guided practice →','primary','guide'):btn('stage','Choose a scenario →','primary','scenarios')+btn('stage','Back to lesson','flat','lesson'))+'</div>';
- page(heading+body+btn('guide','Facilitator guide','flat facilitator-link'));
+ const g=chapter(),ch=number(),l=lessonData(),next=nextId(),done=count()===3;
+ document.title='Chapter '+ch+' · '+g.title+' | Care with a Compass v'+VERSION;
+ const hasPractice=g.items.some(c=>db.runs[c.id]),resume=next&&pending(next);
+ const label=(hasPractice?'Resume':'Start')+' Chapter '+ch+' practice';
+ const action=done&&!resume?onward():btn('class',label+' →','action lesson-next-button');
+ const quick=hasPractice?`<div class="lesson-quick-start"><p>${resume?'You paused during “'+esc(E.cases[next].title)+'.”':done?'You can review each scenario below.':'Return to this lesson at any time during practice.'}</p>${action}</div>`:'';
+ const html=UI.lesson({
+  stage:stageLabel('Lesson'),title:g.title,subtitle:l.subtitle,progress:progress(),quick,
+  content:Lessons.content(g),
+  action:UI.nextStep({
+   kicker:done?'LESSON COMPLETE':'CHAPTER PRACTICE',
+   title:done?'You’ve completed all three scenarios.':'Put your judgment to work',
+   copy:done?'Revisit your decisions or try a different path.':'Lead your team through three scenarios with six decisions each. Your choices change what happens next.',
+   button:action
+  }),
+  sources:scenarioList()+Lessons.sources(g)
+ });
+ page('<div class="standalone-links">'+btn('chapters','← All chapters','flat')+'</div>'+html+
+  '<div class="facilitator-link">'+btn('guide','Facilitator notes for this chapter','flat')+'</div>',true);
 }
 function guide(){
- view='guide';const x=catalog[group];
+ view='facilitator';const x=catalog[group];
  page(`<div class="row">${btn('home','← Back to chapter','flat')}${btn('print','Print guide')}</div>
  <span class="label">Facilitator guide · ${x.title}</span><h1>Teach this chapter</h1>
  <div class="panel"><h2>What participants will practice</h2><p>${x.desc}</p><p>Use fictional names and a redacted plan. Have one person lead, another check the source and a third listen for a missing handoff. Rotate the roles. Give participants a moment to choose privately before discussing.</p>
@@ -167,118 +181,174 @@ function openCase(id){
 }
 function nextCase(){
  const id=nextId();
- if(!id)return showChapter('scenarios');
+ if(!id)return showChapter();
  if(db.runs[id]?.mode==='end'&&!complete(id))return setup(id,db.runs[id].p.t);
  openCase(id);
 }
+// Start in the first decision. Roster controls are optional and remain
+// editable until a response is recorded. Keep a valid saved roster on disk.
 function setup(id,t){
- const c=E.cases[id];
- group=c.group;view='setup';currentId=id;stage='scenarios';
- markStage();store();route('&case='+id);
- document.title=c.title+' | Care with a Compass v'+VERSION;
- const seed=E.fresh(),p=E.profile(id,t||c.profiles[0],seed),b=E.bounds(id,p.t);
- let previous=db.past[id]?.p;
- if(previous&&p.n===previous.n&&p.t===previous.t){const alt={...p,n:p.n===b.max?p.n-1:p.n+1};if(alt.t==='I')alt.i=alt.n;if(E.check(id,alt).ok)Object.assign(p,alt);else if(p.a<8)p.a++}
- tmp={id,p,seed};
- function slider(k,name,lo,hi){return `<label class="slider"><span>${name} <output id="val${k}">${p[k]}</output></span><input type="range" min="${lo}" max="${hi}" value="${p[k]}" data-field="${k}"></label>`}
- page(`<div class="row">${btn('home','← Scenarios','flat')}<span class="dim">6 decisions</span></div>
- <span class="label">${c.topic}</span><h1>${esc(c.title)}</h1>
- <section class="panel"><p class="situation">${esc(c.hook)}</p><p class="dim">You’re the lead caregiver in this fictional case. Choose what you would do with the information you have. You’ll see the reasoning and sources after each decision.</p>
- <div class="strip"><span id="roster">${roster(p)}</span></div>
- <p id="expanded" class="fine" hidden>This practice assumes qualifying school-age children and all required notices and permissions for expanded capacity.</p>
- <details id="config"><summary>Adjust the setting and staffing</summary><label>Program type<select id="site">${[...c.profiles].map(k=>`<option ${k===p.t?'selected':''} value="${k}">${E.types[k][0]}</option>`).join('')}</select></label><p class="fine">This case uses only the settings that fit its ages and licensing rules. The model assumes qualified staff. In a home, the licensee is present.</p>
- <div class="values">${slider('n',p.t==='I'?'Infants':'Total children',b.min,b.max)}${slider('a','Eligible adults',b.minStaff,8)}${b.home?slider('i','Under two',b.minInf,4):''}</div><p class="notice" id="status" role="status"></p>
- ${refs([['Staffing rule · §'+E.types[p.t][2],'https://www.law.cornell.edu/regulations/california/22-CCR-'+E.types[p.t][2]]])}</details>
- <div class="actions"><button class="primary" id="begin" data-act="begin">Start scenario &nbsp; →</button>${db.runs[id]?btn('review','View last attempt'):''}</div></section>
- ${fold('Review the lesson before you start','<p>'+esc(c.principle)+'</p>'+refs(c.links))}<p class="fine">You can use hints at any point. A critical safety error ends the case early. Follow your site’s current procedures and official directions in a real emergency.</p>`);
- update();
-}
-function update(){
- const {id,p}=tmp;if(p.t==='I')p.i=p.n;
- const v=E.check(id,p),status=document.getElementById('status');
- const message=(v.ok?'':v.need?'Increase the number of adults or reduce attendance. ':'')+v.reason;
- if(status.textContent!==message)status.textContent=message;
- document.getElementById('expanded').hidden=!(v.ok&&'FL'.includes(p.t)&&(p.n>12||p.n>6&&v.need===1));
- status.className='notice'+(v.ok?'':' bad');document.getElementById('begin').disabled=!v.ok;
- document.getElementById('roster').textContent=roster(p);
-}
-function start(){
- const {id,p,seed}=tmp;
- // A second tab may have begun this scenario during setup.
+ const c=E.cases[id];group=c.group;
  if(pending(id))return openCase(id);
+ const seed=E.fresh(),p=E.profile(id,t||c.profiles[0],seed),b=E.bounds(id,p.t);
+ const previous=db.past[id]?.p;
+ if(previous&&p.n===previous.n&&p.t===previous.t){
+  const alt={...p,n:p.n===b.max?p.n-1:p.n+1};if(alt.t==='I')alt.i=alt.n;
+  if(E.check(id,alt).ok)Object.assign(p,alt);else if(p.a<8)p.a++;
+ }
  const s=E.make(id,p,db.recent[id],seed);
  if([0,1].includes(db.past[id]?.outcome))s.outcome=1-db.past[id].outcome;
+ const earlier=db.runs[id];
+ if(earlier&&support(earlier).active)s.needsReview=true;
  db.recent[id]=s.mask;db.past[id]={...db.past[id],p,outcome:s.outcome};
- // Only shuffle new work. Switching cases cannot remove a pending branch.
  const todo=chapter().items.map(c=>c.id).filter(v=>v!==id&&!complete(v));
  const queue=(db.queues[key()]||[]).filter(v=>todo.includes(v));
  const fresh=todo.filter(v=>!queue.includes(v));
  db.queues[key()]=queue.concat(fresh.length>1?E.shuffle(fresh,E.random(seed)):fresh);
  saveAttempt(s);display();
 }
+function settings(s){
+ const {id}=s,p=tmp.p,b=E.bounds(id,p.t),c=E.cases[id];
+ function slider(k,name,lo,hi){
+  return `<label class="slider"><span>${name} <output id="val${k}">${p[k]}</output></span><input type="range" min="${lo}" max="${hi}" value="${p[k]}" data-field="${k}"></label>`;
+ }
+ return `<details id="config"><summary>Adjust the setting and staffing</summary><label>Program type<select id="site">${[...c.profiles].map(k=>`<option ${k===p.t?'selected':''} value="${k}">${E.types[k][0]}</option>`).join('')}</select></label>
+ <p class="meta">You direct the center. If you choose a family child care home, you lead as the licensee. This scenario assumes qualified staff and shows only settings that fit the case.</p>
+ <div class="values">${slider('n',p.t==='I'?'Infants':'Total children',b.min,b.max)}${slider('a','Eligible adults',b.minStaff,8)}${b.home?slider('i','Under two',b.minInf,4):''}</div>
+ <p class="notice" id="status" role="status"></p>
+ <p id="expanded" class="meta" hidden>Expanded capacity assumes qualifying school-age children and all required notices and permissions.</p>
+ ${refs([['Staffing rule · §'+E.types[p.t][2],'https://www.law.cornell.edu/regulations/california/22-CCR-'+E.types[p.t][2]]])}</details>`;
+}
+function update(changed=false){
+ const s=current();if(!s||s.log.length||s.mode!=='play')return;
+ const {id,p}=tmp;if(p.t==='I')p.i=p.n;
+ const v=E.check(id,p),status=document.getElementById('status');
+ status.textContent=(v.ok?'':v.need?'Increase the number of adults or reduce attendance. ':'')+v.reason;
+ document.getElementById('expanded').hidden=!(v.ok&&'FL'.includes(p.t)&&(p.n>12||p.n>6&&v.need===1));
+ status.className='notice'+(v.ok?'':' bad');
+ for(const el of host.querySelectorAll('[data-act="pick"]'))el.disabled=!v.ok;
+ document.getElementById('roster').textContent=roster(p);
+ if(changed&&v.ok){s.p={...p};(db.past[id]??={}).p=s.p;saveAttempt(s)}
+}
+function support(s){
+ // Reconstruct the same coaching after reload. Two misses bring back
+ // the lesson. Two sound decisions fade the extra prompts.
+ let active=!!s.needsReview,misses=0,sound=0;
+ for(const entry of s.log){
+  if(entry.stop||entry.grade<2){
+   sound=0;misses++;if(entry.stop||misses>=2)active=true;
+  }else{misses=0;if(++sound>=2)active=false}
+ }
+ return {active,nudge:misses>0||active};
+}
+function reviewLesson(){
+ return UI.review(Lessons.content(chapter()))+UI.glossaryBox;
+}
+function relatedLesson(c,d){
+ return `<details open class="v8-worked-example focused-review"><summary>Review this part of the lesson</summary><div class="lesson">${Lessons.reminder(chapter(),c.id,(d.k||d.key)==='staffing',d.links)}</div></details>`;
+}
 function display(){
- const s=current();if(!s)return showChapter('scenarios',false);
+ const s=current();if(!s)return showChapter(false);
  view='run';group=E.cases[s.id].group;stage='scenarios';route('&case='+s.id+'&resume=1');
- const c=E.cases[s.id],n=s.log.length,ans=s.mode==='feedback',last=s.log.at(-1),end=s.mode==='end';
+ const c=E.cases[s.id],n=s.log.length,ans=s.mode==='feedback',last=s.log.at(-1),end=s.mode==='end',help=support(s);
  document.title=c.title+' | Care with a Compass v'+VERSION;
- const back=`<div class="row">${btn('home','← Scenarios','flat')}<span class="dim">${esc(roster(s.p))}</span></div>`;
+ const back=btn('home','← Back to Chapter '+number(),'flat');
  if(end)return review(s,c,back);
  const step=ans?n-1:n;
- const intro=back+`<div class="steps" aria-hidden="true">${labels.map((_,i)=>`<span class="${i<n?'done':i===n?'current':''}"></span>`).join('')}</div><span class="label">Decision ${step+1} of 6 &nbsp; / &nbsp; ${ans?'Feedback':labels[step]}</span><h1>${esc(c.title)}</h1>`;
+ const intro=UI.heading(stageLabel('Practice scenario'),chapter().title)+progress();
+ const tag=`<span class="tag">${'FL'.includes(s.p.t)?'You are the licensee':'You are the director'}</span><span class="tag">Decision ${step+1} of 6</span>
+ <span class="tag" id="roster">${esc(roster(s.p))}</span>`;
  if(ans){
-  const result=last.stop?'Safety stop':last.grade===3?'Sound decision':last.grade===2?'Safe, with a trade-off':last.grade===1?'Partly effective':'Reconsider this choice';
-  page(intro+`<section class="panel flag ${last.stop?'fail':last.grade===3?'ok':''}"><div class="row"><h2>${result}</h2><strong>${last.grade} / 3</strong></div>
-  <div class="quote">${esc(last.selected)}</div><p>${esc(last.why)}</p>
-  ${last.grade!==3?`<div class="tip"><h3>A stronger response</h3>${esc(last.better)}</div>`:''}
-  ${last.stop?'<p class="bad">This choice ends the scenario. Review the safety issue before trying again.</p>':''}
-  ${btn('next',(n===6||last.stop)?'Review this case →':'Next decision →','primary')}
-  <div class="review"><b>What supports this decision</b>${refs(last.links)}
-  ${fold('Compare the other responses',last.alternatives.map(([t,w])=>`<p><strong>${esc(t)}</strong><br>${esc(w)}</p>`).join(''),'advice')}</div></section>`);
-  return
+  const result=last.stop?'Safety stop':last.grade===3?'A well-supported decision':last.grade===2?'Defensible, with conditions':last.grade===1?'Partly effective':'Consider the consequences';
+  page(intro+`<section class="card">${tag}<h2>${esc(c.title)}</h2>
+  <div class="feedback ${last.grade<2?'review':last.grade===2?'acceptable':''}" role="status">
+  <div class="row"><h3>${result}</h3><strong>${last.grade} / 3</strong></div>
+  <p><strong>Your decision</strong></p><p>${esc(last.selected)}</p><p>${esc(last.why)}</p>
+  ${last.grade!==3?'<h3>A stronger response</h3><p>'+esc(last.better)+'</p>':''}
+  ${last.stop?'<p class="bad">This safety issue ends the scenario. Review the lesson before trying again.</p>':''}
+  <div class="scenario-references"><strong>What supports this decision</strong>${refs(last.links)}</div></div>
+  ${help.active&&(last.grade<2||last.stop)?relatedLesson(c,last):''}
+  ${fold('Compare the other responses',last.alternatives.map(([t,w])=>`<p><strong>${esc(t)}</strong><br>${esc(w)}</p>`).join(''),'advice')}
+  <div class="actions">${btn('next',(n===6||last.stop)?'Review this case →':'Next decision →','action')}</div>
+  </section>`+reviewLesson()+back,true);
+  return;
  }
- const d=E.scene(s),guided=last&&last.grade<2;
- page(intro+`<section class="panel">${d.lead?'<p class="lead">'+esc(d.lead)+'</p>':''}<p class="situation">${esc(d.q)}</p>
- <div class="answers">${d.order.map((ix,j)=>btn('pick','<span aria-hidden="true">'+String.fromCharCode(65+j)+'</span>'+esc(d.choices[ix][0]),'',j)).join('')}</div>
- ${fold(guided?'Coaching for this step':'Need a hint?',esc(d.hint),'advice',guided)}
- </section>${fold('Case lesson and sources','<p>'+esc(c.principle)+'</p>'+refs(c.links))}
- <p class="fine">Your choices shape the next scene. Hints won’t lower your score.${canSave?' Resume any time on this device.':''}</p>`);
+ tmp={id:s.id,p:{...s.p}};
+ const d=E.scene(s),hint=fold(help.nudge?'Before you choose':'Need a hint?',`<p>${esc(d.hint)}</p>`,'v8-guide decision-hint',help.nudge);
+ page(intro+`<section class="card">${tag}
+ <h2>${esc(c.title)}</h2>${d.lead?'<p>'+esc(d.lead)+'</p>':''}
+ <p class="decision-question"><strong>${esc(d.q)}</strong></p>
+ ${!n?settings(s):''}
+ ${help.active?(d.k==='staffing'?relatedLesson(c,d):'<aside class="concept-card"><strong>Think about your next decision</strong><p>'+esc(lessonData().topics.find(t=>t.id===s.id).check)+'</p></aside>'):''}
+ ${hint}
+ <div class="choices">${d.order.map((ix,j)=>btn('pick','<span class="letter">'+String.fromCharCode(65+j)+'</span><span>'+esc(d.choices[ix][0])+'</span>','choice',j)).join('')}</div>
+ <p class="meta">Your choices change what happens next. Using a hint or reviewing the lesson won’t lower your score.</p>
+ </section>`+reviewLesson()+back,true);
+ if(!n)update();
+}
+function reflectionHtml(){
+ const saved=db.reflections[key()]||{},l=lessonData();
+ return `<section class="card"><h2>Put it into supervisory practice</h2><p>${esc(l.reflection)}</p>
+ <label for="reflection">Your plan or opening words</label>
+ <textarea id="reflection" rows="4" maxlength="3000" placeholder="Use a fictional example. Leave out names and private details.">${esc(saved.text||'')}</textarea>
+ <div class="actions">${btn('compare','Compare with an example','action secondary')}</div>
+ <div class="note" tabindex="-1" id="reflection-example" ${saved.compared?'':'hidden'}><strong>One director’s approach</strong><p>${esc(l.sample)}</p></div></section>`;
 }
 function review(s,c,back){
  const stop=s.log.at(-1).stop,weak=s.log.find(v=>v.grade<3);
- page(back+`<span class="label">${stop?'Safety stop':'Case review'} · ${s.log.length} of 6 decisions</span>
- <h1>${esc(c.title)}</h1><section class="panel">
+ page(UI.heading(stageLabel(stop?'Safety stop':'Case review'),c.title)+progress()+`<section class="card">
+ <span class="tag">${s.log.length} of 6 decisions</span>
  <div class="row"><h2>${E.total(s)} / 18 points</h2><span class="dim">${s.log.filter(v=>v.grade===3).length} strongest choices</span></div>
  <p>${esc(stop?s.log.at(-1).why:c.principle)}</p>
  ${weak&&!stop?'<div class="tip"><h3>Try this on a replay</h3>'+esc(weak.better)+'</div>':''}
  <h3>${stop?'Before you try again':'What happens next?'}</h3><p>${esc(stop?c.prompt:c.closing[(s.outcome+s.log.filter(v=>v.grade<3).length)%2])}</p>
  <h3>Back at your site</h3><p>${esc(c.output)}</p>
- <div class="actions">${count()===3?onward():stop?'':btn('following','Next scenario →','primary')}${btn('again',stop?'Try again with new facts':'Replay with new facts',stop&&count()<3?'primary':'')}${btn('home','View scenarios','flat')}</div></section>
+ ${stop||support(s).active?relatedLesson(c,s.log.at(-1)):''}
+ </section>
+ ${count()===3&&!stop?reflectionHtml():''}
+ <div class="actions">${stop?'':count()===3?onward():btn('following','Next scenario →','action')}${btn('again',stop?'Try again with new facts':'Replay with new facts',stop?'action':'action secondary')}${back}</div>
+ ${reviewLesson()}
  ${completed().length>1?'<section class="panel"><h2>Chapter progress</h2>'+completed().map(r=>'<p>'+esc(E.cases[r.id].title)+' · '+E.total(r)+'/18'+(r.log.at(-1).stop?' · Safety stop':'')+'</p>').join('')+'</section>':''}
  ${fold('Review each decision',s.log.map((v,i)=>`<div class="review"><span class="label">Decision ${i+1} · ${v.grade}/3</span><p>${esc(v.question)}</p><div class="quote">${esc(v.selected)}</div><p>${esc(v.why)}</p>${v.grade===3?'':'<p><b>Try instead</b> '+esc(v.better)+'</p>'}${refs(v.links)}</div>`).join(''))}
  <div class="actions">${btn('save','Download this case')}${completed().length>1?btn('save-class','Download chapter record'):''}${btn('print','Print review')}</div>
- <p class="notice">Scores reflect the decisions made with the facts available. A practice record is separate from a certificate, a drill record or proof of state training hours.</p>`)
+ <p class="notice">Scores reflect the decisions made with the facts available. A practice record is separate from a certificate, a drill record or proof of state training hours.</p>`,true)
 }
 function exportRecord(wholeClass){
  const records=wholeClass?completed():[current()];
  const data={program:'Care with a Compass',version:VERSION,purpose:'Anonymous chapter practice only',attempts:records.map(s=>({title:E.cases[s.id].title,score:E.total(s),maximum:18,setting:roster(s.p),seed:s.seed,variation:s.mask,safetyStop:s.log.at(-1).stop,decisions:s.log,siteTask:E.cases[s.id].output}))};
  const a=document.createElement('a');a.download=wholeClass?'Compass-class-'+catalog[group].key+'.json':'Compass-practice-'+current().id+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
- if(!Object.values(db.runs).some(s=>s.mode!=='end'||!records.some(r=>r.id===s.id&&r.seed===s.seed)))unsaved=false;
+ if(!Object.values(db.reflections).some(r=>r.text)&&!Object.values(db.runs).some(s=>s.mode!=='end'||!records.some(r=>r.id===s.id&&r.seed===s.seed)))unsaved=false;
 }
 function sync(){
  const before=JSON.stringify(current());
  if(!load())return false;
- if(!snapshot){showChapter('lesson',false);return true}
- if(before!==JSON.stringify(current())&&['run','setup'].includes(view)){
+ if(!snapshot){showChapter(false);return true}
+ if(before!==JSON.stringify(current())&&view==='run'){
   notice='This scenario changed in another tab. Here is your latest saved step.';
   display();return true;
  }
- if(view==='chapter'&&stage==='scenarios')showChapter(stage,false);
+ if(view==='chapter')showChapter(false);
  return false;
 }
 window.addEventListener('storage',e=>{if(e.key===K||e.key===null)sync()});
-host.addEventListener('input',e=>{let k=e.target.dataset.field;if(!k)return;tmp.p[k]=Number(e.target.value);document.getElementById('val'+k).textContent=tmp.p[k];update()});
-host.addEventListener('change',e=>{if(e.target.id==='site'&&!sync()){setup(tmp.id,e.target.value);document.getElementById('config').open=true;document.getElementById('site').focus()}});
+host.addEventListener('input',e=>{
+ if(e.target.id==='reflection'){
+  const text=e.target.value;
+  if(sync())return;
+  db.reflections[key()]={text,compared:false};store(true);
+  document.getElementById('reflection-example').hidden=true;return;
+ }
+ let k=e.target.dataset.field;if(!k||sync())return;
+ tmp.p[k]=Number(e.target.value);document.getElementById('val'+k).textContent=tmp.p[k];update(true);
+});
+host.addEventListener('change',e=>{
+ if(e.target.id!=='site'||sync())return;
+ const s=current(),t=e.target.value;
+ if(s.log.length||!E.cases[s.id].profiles.includes(t))return;
+ s.p=E.profile(s.id,t,s.seed);(db.past[s.id]??={}).p=s.p;saveAttempt(s);display();
+ document.getElementById('config').open=true;document.getElementById('site').focus();
+});
 host.addEventListener('click',e=>{
  const el=e.target.closest('button[data-act]');if(!el)return;
  const a=el.dataset.act,v=el.dataset.value;
@@ -287,21 +357,28 @@ host.addEventListener('click',e=>{
  // Re-read before any write, including clicks that beat the storage event.
  if(sync())return;
  const s=current();
- if(a==='stage')return showChapter(v);
- if(a==='home')return showChapter(stage);
+ if(a==='compare'){
+  const el=document.getElementById('reflection'),text=el.value;
+  if(!text.trim()){el.focus();return}
+  db.reflections[key()]={text,compared:true};store(true);
+  const note=document.getElementById('reflection-example');note.hidden=false;note.focus();return;
+ }
+ if(a==='home')return showChapter();
  if(a==='choose')return openCase(v);
  if(a==='guide')return guide();
  if(a==='class'){
   const fresh=chapter().items.map(c=>c.id).filter(id=>!complete(id));
-  if(!fresh.length||fresh.some(pending)||(db.queues[key()]||[]).length)return nextCase();
+  if(!fresh.length||chapter().items.some(c=>pending(c.id))||(db.queues[key()]||[]).length)return nextCase();
   if(fresh.length===1)return nextCase();
   return openCase(E.shuffle(fresh,E.random(E.fresh()))[0]);
  }
  if(a==='following')return nextCase();
- if(a==='begin')return start();
  if(a==='again')return setup(s.id,s.p.t);
- if(a==='review')return openCase(currentId);
- if(a==='pick'){if(!E.decide(s,Number(v),!!host.querySelector('.advice[open]')))return;saveAttempt(s);return display()}
+ if(a==='pick'){
+  if(!s||s.mode!=='play'||!s.log.length&&!E.check(s.id,tmp.p).ok)return;
+  if(!E.decide(s,Number(v),!!host.querySelector('.decision-hint[open]')))return;
+  saveAttempt(s);return display();
+ }
  if(a==='next'){
   E.advance(s);
   if(s.mode==='end'){
@@ -320,7 +397,7 @@ function init(){
  if(validId(id))return openCase(id);
  const target=catalog.findIndex(g=>g.key===k);
  group=target<0?0:target;
- if(q.has('resume')){
+ if(q.get('stage')==='scenarios'||q.has('resume')&&!q.get('stage')){
   if(target<0&&db.run)group=E.cases[db.run.id].group;
   const previous=db.lastCase[key()];
   const active=chapter().items.find(c=>pending(c.id));
@@ -331,7 +408,7 @@ function init(){
    return openCase(previous);
   }
  }
- showChapter(q.get('stage')||db.stages[key()]||'lesson');
+ showChapter();
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)init()});init()
 })();

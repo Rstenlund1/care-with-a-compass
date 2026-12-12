@@ -207,7 +207,7 @@ nav.from('consequenceLabFrame','cwc-consequence-lab','next-chapter');
 atChapter(nav,7);
 const field=(kind,params,origin)=>nav.from('workshopFrame','cwc-workshop',kind,params,origin);
 field('route',{query:'class=disaster&stage=guide'});
-assert.equal(nav.location.search,'?chapter=7&stage=guide');
+assert.equal(nav.location.search,'?chapter=7&stage=lesson');
 field('route',{query:'class=disaster&stage=scenarios&case=quake&resume=1'});
 const browserReload=boot(nav.location.search);
 atChapter(browserReload,7);

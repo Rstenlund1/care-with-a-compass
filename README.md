@@ -1,8 +1,8 @@
 # Care with a Compass
 
-**Version 11.2.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.2.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.2.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.3.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
-Choose any numbered chapter from Home, or resume your most recent unfinished chapter. All chapters open without enrollment. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach six health and safety topics through lessons, worked examples, hints and three branching scenarios each. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
+Choose any numbered chapter from Home, or resume your most recent unfinished chapter. All chapters open without enrollment. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
 Progress saves on this browser. Each of the 18 health and safety scenarios has its own saved decisions and feedback. Previous topic links and saved scenarios still work. The chapter engines share one navigation system. Use [the master compass](images/compass-rose.svg) for branding throughout the course.
 
@@ -18,6 +18,13 @@ node tests/workshops-v11.cjs
 ```
 
 ## Release history
+
+### 11.3.0 · Director lessons and practice
+
+All twelve chapters share the lesson layout, glossary controls, progress bar, director’s field guide and inline lesson review. The former guidance step routes to the lesson. Select a scenario under the lesson or let the program pick a new one. The first decision allows an optional adjustment of the program type and staffing. Scenarios start in a center by default.
+
+In Chapters 7–12 an incomplete or unsupported choice opens a prompt on the next decision. Two consecutive misses or a safety stop bring back the relevant lesson section. Two consecutive sound or defensible decisions fade the coaching. Replaying a safety stop retains coaching and changes the case conditions. Completion records remain compatible with 11.2.0. The optional reflection stays in the local browser and is excluded from anonymous exports.
+
 
 ## Workshop pilot
 

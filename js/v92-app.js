@@ -2,7 +2,7 @@
 /* North star, ROT13: Evpuneq Ynjerapr Fgrayhaq · left here for anyone who looks closely. */
 "use strict";
 const D=window.CWC_V92_DATA;
-if(D)D.version="11.2.0";
+if(D)D.version="11.3.0";
 const L=window.CWC_V94_LESSONS||{modules:{},glossary:{}};
 const R=window.CWC_V96_REFERENCES||{sources:{},stages:{},lab:{}};
 if(!D){document.body.innerHTML="<p>The scenario data could not be loaded.</p>";return;}
@@ -123,12 +123,12 @@ const units=[
  ['shield','Emergencies and families','Coordinate care and keep parents informed.'],
  ['lab','Leading your team','Support staff and improve daily routines.'],
  ['family','Fairness and belonging','Recognize bias and lead an inclusive team.'],
- ['disaster','Natural disasters','Earthquakes, wildfire and power outages.',['quake','fire','power']],
- ['safety','Pickup and transport','Safe pickup, reunification and car seats.',['pickup','alert','ride']],
- ['health','Health and nutrition','Allergies, medication and illness.',['meal','med','sick']],
- ['infants','Infant and child protection','Safe sleep, caregiver stress and reporting.',['sleep','cry','tell']],
- ['premises','Safe spaces','Pools, parking lots and hazardous materials.',['water','lot','spill']],
- ['pests','Lice and other pests','Head lice, bed bugs and rodents.',['lice','bugs','rodent']]
+ ['disaster','Natural disasters','Prepare each shift for earthquakes, wildfire and outages.',['quake','fire','power']],
+ ['safety','Pickup and transport','Set release rules and verify trip plans.',['pickup','alert','ride']],
+ ['health','Health and nutrition','Oversee meals, medication and illness response.',['meal','med','sick']],
+ ['infants','Infant and child protection','Plan sleep checks, staff relief and reporting.',['sleep','cry','tell']],
+ ['premises','Safe spaces','Prevent hazards in the yard, parking lot and classroom.',['water','lot','spill']],
+ ['pests','Lice and other pests','Prevent and respond to lice, bed bugs and rodents.',['lice','bugs','rodent']]
 ];
 function readLocal(key){
  try{const o=JSON.parse(localStorage.getItem(key)||sessionStorage.getItem(key)||'{}');return o&&typeof o==='object'?o:{}}catch{return {}}
@@ -157,7 +157,7 @@ function statusList(){
    done=count===ids.length;
    const active=ids.some(id=>f.runs?.[id]&&f.runs[id].mode!=='end'||f.run?.id===id&&f.run.mode!=='end');
    started=!!(active||count||f.stages?.[key]||f.lastCase?.[key]||ids.includes(f.run?.id));
-   if(started&&!done)detail=count||active||f.stages?.[key]==='scenarios'?count+' of 3 scenarios':f.stages?.[key]==='guide'?'Guided practice':'Lesson';
+   if(started&&!done)detail=count||active||f.stages?.[key]==='scenarios'?count+' of 3 scenarios':'Lesson';
   }
   return {n,key,title,description,done,started,activity,detail};
  });
@@ -233,7 +233,7 @@ function overview(){
  </section>
  <section class="path-section" id="chapters" tabindex="-1" aria-labelledby="path-title">
   <div class="home-heading"><h2 id="path-title">Chapters</h2><span class="path-progress">${h.count} of 12 complete</span></div>
-  <p class="home-caption">Start anywhere. Each chapter includes a lesson, guidance and scenarios that change with your decisions.</p>
+  <p class="home-caption">Start anywhere. Read the lesson, then lead your team through scenarios that change with your decisions.</p>
   <ol class="chapter-grid">${h.rows.map(r=>chapterCard(r,h.next?.n===r.n)).join('')}</ol>
   <button type="button" class="chapter-card final-card" data-action="go-assessment"><span class="topic-icon">${glyph('assessment',24)}</span>
     <span class="chapter-copy"><strong>${state.assessment.submitted?'Final assessment results':'Final assessment'}</strong><span class="chapter-teaser">New cases and a 30-day plan. Only this assessment counts toward your 100-point score.</span></span>
@@ -249,7 +249,7 @@ function chaptersView(){
  if(chapterNumber>6){
   return `<iframe id="workshopFrame" class="course-frame" src="workshops.html?v=${D.version}&amp;${esc(fieldRoute)}" title="Chapter ${chapterNumber} · ${esc(units[chapterNumber-1][1])}" loading="eager"></iframe>`;
  }
- return `<div class="chapter-embed-wrap"><iframe id="chaptersFrame" class="chapter-frame" src="chapters.html?embedded=1&amp;v=${D.version}&amp;chapter=${chapterNumber}${resumeChapter?'&amp;resume=1':''}${wrapRequested?'&amp;wrap=1':''}" loading="eager" title="Leadership chapter with guided practice"></iframe></div>`;
+ return `<div class="chapter-embed-wrap"><iframe id="chaptersFrame" class="chapter-frame" src="chapters.html?embedded=1&amp;v=${D.version}&amp;chapter=${chapterNumber}${resumeChapter?'&amp;resume=1':''}${wrapRequested?'&amp;wrap=1':''}" loading="eager" title="Leadership lesson and chapter review"></iframe></div>`;
 }
 function caseConditions(c,w){
  const out={safety:"Under review",coverage:"Under review",family:"Under review",evidence:"Not yet reviewed",finance:"Not reviewed"};
@@ -404,7 +404,7 @@ function fieldQuery(raw,n){
  const input=new URLSearchParams(raw),out=new URLSearchParams();
  out.set('class',units[n-1][0]);
  const stage=input.get('stage'),id=input.get('case');
- if(['lesson','guide','scenarios'].includes(stage))out.set('stage',stage);
+ if(['lesson','guide','scenarios'].includes(stage))out.set('stage',stage==='guide'?'lesson':stage);
  if(fieldForCase(id)===n)out.set('case',id);
  if(input.get('resume')==='1')out.set('resume','1');
  return out.toString();
@@ -591,8 +591,8 @@ document.addEventListener("click",e=>{
   if(!/^(10|[0-9])$/.test(score||"")){window.alert("Enter a whole-number transfer score between 0 and 10.");return;}
   state.assessment.facilitatorScore=Number(score);state.assessment.facilitatorNote=note;state.assessment.reviewer=reviewer;save();window.CWC_LEARNER?.facilitatorReviewed(report());return render();
  }
- if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.2.0_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
- if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.2.0_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
+ if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.3.0_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
+ if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.3.0_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
  if(action==="print")return window.print();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideDefinitions();});
