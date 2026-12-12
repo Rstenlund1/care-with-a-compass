@@ -15,7 +15,8 @@ const create=(user,extra={})=>({...user,create:true,repeat:user.pin,...extra});
 
 function storage(initial=[]){
  const data=new Map(initial);
- return {data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
+ return {data,key:n=>[...data.keys()][n]??null,get length(){return data.size},
+  getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
 }
 function page(local=storage(),tab=storage(),url='index.html',options={}){
  const replacements=[], events={}, style={};
@@ -23,7 +24,8 @@ function page(local=storage(),tab=storage(),url='index.html',options={}){
  const location=new URL(url,'https://example.test/course/');
  location.replace=dest=>replacements.push(dest);
  const ctx={crypto:options.noCrypto?{}:webcrypto,TextEncoder,URLSearchParams,location,
-  document:{addEventListener:on,documentElement:{style}},addEventListener:on,localStorage:local,sessionStorage:tab};
+  document:{addEventListener:on,documentElement:{style},querySelector:()=>({content:'11.4.1'})},
+  addEventListener:on,localStorage:local,sessionStorage:tab};
  ctx.window=ctx;ctx.parent=options.embedded?{}:ctx;
  script.runInNewContext(ctx);
  const access=ctx.CWC_ACCESS;
@@ -54,6 +56,7 @@ async function profiles(){
  assert(a.access.active());assert(a.access.options().existing);
  const r=a.read(learner);
  assert.equal(r.name,alice.name);assert.equal(r.organization,'Green Tree');assert.equal(r.consent,false);
+ assert.equal(r.entryDecision.choice,'Create an account');assert.equal(r.entryDecision.at,r.lastLoginAt);
  assert.equal(r.loginCount,1);assert(Number.isFinite(Date.parse(r.lastLoginAt)));
  const credential=[...disk.data].find(([k])=>k.startsWith('cwc-pin-v1:'));
  assert(credential);assert(!credential[0].includes('Diaz'));
@@ -105,11 +108,126 @@ async function profiles(){
  assert.equal(resumed.access.key(core),firstKey);
  for(const [k,v] of Object.entries(saved))assert.deepEqual(resumed.read(k),v);
  assert.equal(resumed.read(learner).loginCount,2);
+ assert.deepEqual(resumed.read(learner).entryDecision,r.entryDecision);
+ assert.equal(resumed.read(learner).lastEntryDecision.choice,'Sign in');
  assert.equal(resumed.read(learner).sessionId,r.sessionId);
  assert.equal(resumed.read(learner).reports[0].key,'saved');
  assert.equal(resumed.read(learner).completedAt,'2026-01-01');
  assert.equal(resumed.read(learner).consent,false);
  console.log('PASS • Local PIN, switch, two isolated profiles, saved decisions, restored sessions and stale tabs');
+}
+
+async function guests(){
+ const disk=storage([[core,'{"done":[1]}']]),tab=storage();
+ const home=page(disk,tab,'index.html?chapter=3');
+ locked(home);
+ assert.equal(home.access.hasGuests(),false);
+ assert.equal(home.access.options().existing,false);
+ assert.equal(home.access.options().legacy,true);
+ assert.equal(home.access.startGuest('?chapter=12&resume=1&return=https://example.org&name=unused#chapters'),'');
+ assert.deepEqual(home.replacements,['index.html?chapter=12&resume=1#chapters']);
+ const first=page(disk,tab);
+ assert(first.access.isGuest());assert(first.access.active());
+ assert.equal(first.access.options().existing,false);
+ assert.equal(first.access.options().hasGuests,true);
+ assert.equal(first.read(core),null);
+ const intro=first.read(learner),code=intro.guestCode,choice=intro.entryDecision;
+ assert.equal(intro.guest,true);assert.equal(intro.name,'Guest');assert.equal(intro.consent,false);
+ assert.match(code,/^[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}$/);
+ assert.equal(choice.choice,'Continue without an account');
+ assert.equal(choice.chapter,12);assert.equal(choice.version,'11.4.1');
+ assert(Number.isFinite(Date.parse(choice.at)));assert.deepEqual(intro.lastEntryDecision,choice);
+ assert(![...disk.data.keys()].some(k=>k.startsWith('cwc-pin-v1:')));
+ const key=first.access.key(core);
+ const saved={[shell]:{lastChapter:12,assessment:{submitted:true}},[core]:{done:[2,3]},
+  [practice]:{runs:{pests:{step:3}}},[lab]:{index:2},[budget]:{values:{students:8}}};
+ for(const [k,v] of Object.entries(saved))first.write(k,v);
+ const get=disk.getItem;
+ disk.getItem=k=>{assert(![core,shell,learner,practice,lab,budget].includes(k));return get(k)};
+ assert.equal(first.access.options().legacy,false); // Does not inspect old work when upgrading.
+ disk.getItem=get;
+ assert.equal(page(disk,tab).access.key(core),key);
+ assert(first.access.startGuest());assert(first.access.resumeGuest(code));
+ first.access.switchLearner();locked(first);
+ const home2=page(disk,tab,'index.html?chapter=1');
+ disk.getItem=()=>{throw Error('Recovery availability must not read any profile')};
+ assert(home2.access.hasGuests());disk.getItem=get;
+ assert.equal(home2.access.startGuest(''),'');
+ assert.deepEqual(home2.replacements,['index.html']);
+ const second=page(disk,tab);
+ assert(second.access.isGuest());assert.equal(second.read(core),null);
+ assert.notEqual(second.access.key(core),key);assert.notEqual(second.read(learner).guestCode,code);
+ second.access.switchLearner();
+ const account=page(disk,tab);
+ await sign(account,create(ben,{target:'?chapter=4&pin=unused'}),'index.html?chapter=4');
+ const benPage=page(disk,tab);
+ assert(!benPage.access.isGuest());assert.equal(benPage.read(core),null);
+ assert.equal(benPage.read(learner).entryDecision.chapter,4);
+ benPage.write(core,{done:[5]});benPage.access.switchLearner();
+ // New tab, same browser. Recovery cannot expose another learner or use an invalid code.
+ const laterTab=storage(),prompt=page(disk,laterTab,'index.html?chapter=8&pin=unused');
+ assert(prompt.access.resumeGuest('bad'));
+ assert(prompt.access.resumeGuest(code.replace(/^./,s=>s==='A'?'B':'A')));
+ assert.deepEqual(prompt.replacements,[]);locked(prompt);
+ assert.equal(prompt.access.resumeGuest(code.toLowerCase().replace(/-/g,' ')),'');
+ assert.deepEqual(prompt.replacements,['index.html?chapter=8']);
+ const recovered=page(disk,laterTab);
+ assert(recovered.access.isGuest());assert.equal(recovered.access.key(core),key);
+ assert.deepEqual(recovered.read(learner).entryDecision,choice);
+ assert.equal(recovered.read(learner).lastEntryDecision.choice,'Resume guest progress');
+ for(const [k,v] of Object.entries(saved))assert.deepEqual(recovered.read(k),v);
+ assert(await recovered.access.signIn(create(ben))); // Existing credentials cannot be overwritten.
+ assert(await recovered.access.signIn(ben)); // Signing in to a different account requires switching first.
+ assert(await recovered.access.signIn(create(alice,{importOld:true})));
+ assert(recovered.access.isGuest());assert.equal(recovered.read(learner).guestCode,code);
+ await sign(recovered,create(alice,{target:'?chapter=12&resume=1'}),'index.html?chapter=12&resume=1');
+ const named=page(disk,laterTab),record=named.read(learner);
+ assert(!named.access.isGuest());assert.equal(named.access.key(core),key);
+ assert.equal(record.name,alice.name);assert.equal(record.consent,false);
+ assert(!('guestCode' in record));assert.equal(record.sessionId,intro.sessionId);
+ assert.equal(record.loginCount,1);assert.deepEqual(record.entryDecision,choice);
+ assert.equal(record.lastEntryDecision.choice,'Create an account');
+ assert(disk.getItem(core));assert(named.access.hasGuests()); // Second guest is still recoverable.
+ for(const [k,v] of Object.entries(saved))assert.deepEqual(named.read(k),v);
+ named.access.switchLearner();
+ const after=page(disk,laterTab);
+ assert(after.access.resumeGuest(code));locked(after);
+ await sign(after,alice);
+ const again=page(disk,laterTab);
+ assert.deepEqual(again.read(learner).entryDecision,choice);assert.deepEqual(again.read(core),saved[core]);
+ again.access.switchLearner();
+ await sign(page(disk,laterTab),ben);
+ assert.deepEqual(page(disk,laterTab).read(core),{done:[5]});
+ console.log('PASS • Guest choice receipt, isolated sessions, code recovery, account upgrade and protected earlier work');
+}
+
+async function guestFailure(){
+ const disk=storage(),tab=storage(),set=disk.setItem;
+ const deny=(k,v)=>{if(k===session)throw Error('Quota reached');set(k,v)};
+ const home=page(disk,tab);
+ disk.setItem=deny;
+ assert.throws(()=>home.access.startGuest(),/Quota reached/);
+ assert.equal(disk.data.size,0);assert.equal(tab.data.size,0);assert.deepEqual(home.replacements,[]);
+ disk.setItem=set;
+ assert.equal(home.access.startGuest(),'');
+ const p=page(disk,tab),code=p.read(learner).guestCode;
+ p.write(core,{done:[1,2]});
+ const before=new Map(disk.data),prior=tab.getItem(session);
+ disk.setItem=deny;
+ await assert.rejects(p.access.signIn(create(alice)),/Quota reached/);
+ assert.equal(tab.getItem(session),prior);assert.deepEqual(disk.data,before);
+ assert(p.access.isGuest());assert.equal(p.read(learner).guestCode,code);
+ assert.deepEqual(p.replacements,[]);
+ disk.setItem=set;
+ // A switch during PIN derivation must prevent an abandoned upgrade.
+ const abandoned=p.access.signIn(create(alice));
+ p.access.switchLearner();assert(await abandoned);
+ const retry=page(disk,tab);
+ assert.equal(retry.access.resumeGuest(code),'');
+ await sign(page(disk,tab),create(alice));
+ const saved=page(disk,tab);
+ assert.equal(saved.access.hasGuests(),false);assert.deepEqual(saved.read(core),{done:[1,2]});
+ console.log('PASS • Guest storage rollback, session changes during upgrade, recovery after interruption and retry');
 }
 
 async function simultaneous(){
@@ -206,5 +324,5 @@ async function routes(){
  console.log('PASS • Direct lesson, lab and printable URLs, preserved destinations and safe return URLs');
 }
 
-(async()=>{await profiles();await simultaneous();await migration();await unavailable();await routes()})()
+(async()=>{await profiles();await guests();await guestFailure();await simultaneous();await migration();await unavailable();await routes()})()
  .catch(e=>{console.error(e);process.exitCode=1});

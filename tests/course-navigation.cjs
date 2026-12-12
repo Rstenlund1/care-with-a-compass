@@ -13,11 +13,16 @@ const profile = {name:'Test Learner',sessionId:'demo-1',consent:false,reports:[]
 const finishedLessons = {done:[1,2,3,4,5,6],capstone:{completed:true}};
 const finishedLab = {index:3,case:null,reports:Array.from({length:3},()=>({log:Array(6).fill({}),failed:false}))};
 
-// These navigation tests start after sign-in. The real access layer has
+// Test the shell on both sides of the entry dialog. The real access layer has
 // separate tests for login, migration and learner-specific storage keys.
-function boot(search='', records={}) {
+function boot(search='', records={}, visitor=false) {
  const data = new Map(Object.entries({[learner]:profile,...records}).map(([k,v])=>[k,JSON.stringify(v)]));
- const store = {getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ const entries=[],io=[];
+ const store = {
+  getItem(k){io.push(['read',k]);return data.get(k)||null},
+  setItem(k,v){io.push(['write',k]);data.set(k,v)},
+  removeItem(k){io.push(['remove',k]);data.delete(k)}
+ };
  const nodes = {}, events = {}, messages=[], switches=[];
  function listen(type,fn){(events[type]??=[]).push(fn)}
  function fire(type,ev){for(const fn of events[type]||[])fn(ev)}
@@ -35,7 +40,11 @@ function boot(search='', records={}) {
  };
  replace(null,null,search);
  const context = {console,location,URLSearchParams,localStorage:store,sessionStorage:store,
-  CWC_ACCESS:{active:()=>true,key:k=>k,switchLearner(){switches.push('switch-learner')}},
+  CWC_ACCESS:{active:()=>!visitor,isGuest:()=>!visitor&&records[learner]?.guest===true,
+   hasGuests:()=>records[learner]?.guest===true,
+   key(k){if(visitor){io.push(['key',k]);throw Error('No active learner')}return k},
+   switchLearner(){switches.push('switch-learner')}},
+  CWC_ENTRY:{open(options){entries.push(options)},close(){}},
   scrollTo(){},confirm:()=>true,requestAnimationFrame(fn){fn()},setTimeout(){},crypto:global.crypto,
   addEventListener:listen,history:{replaceState:replace,pushState:replace},
   document:{getElementById:node,querySelector:s=>node(s.replace(/^#/,'')),querySelectorAll:()=>[],addEventListener:listen,body:node('body')}};
@@ -45,7 +54,7 @@ function boot(search='', records={}) {
   const file=path.join(__dirname,'../js',name+'.js');
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
  }
- return {node,context,data,messages,switches,fire,location,html:()=>node('app').innerHTML,
+ return {node,context,data,messages,switches,entries,io,fire,location,html:()=>node('app').innerHTML,
   click(action,page,chapter){fire('click',{target:{closest:s=>s==='button[data-action]'?{dataset:{action,page,chapter,unit:chapter}}:null}})},
   pop(url){replace(null,null,url);fire('popstate',{})},
   from(frame,app,kind,params={},origin=location.origin){fire('message',{origin,source:node(frame).contentWindow,data:{app,kind,...params}})}};
@@ -119,6 +128,116 @@ assert.match(menu,/id="chapter-list" aria-labelledby="chapter-toggle" hidden/);
 const jumps=[...menu.matchAll(/data-action="jump-chapter" data-unit="(\d+)"\s+aria-label="Chapter \d+, ([^"]+)"/g)];
 assert.equal(jumps.length,12);
 assert.deepEqual(jumps.map(m=>Number(m[1])),Array.from({length:12},(_,i)=>i+1));
+
+// Signed-out visitors can browse the catalog and sources without touching
+// another learner's work, even when this browser holds a complete course.
+const otherWork={[learner]:profile,[chapters]:finishedLessons,[lab]:finishedLab,
+ [course]:{evidenceReviewed:true,assessment:{submitted:true,transfer:'Sensitive plan'}}};
+const visit=url=>boot(url,otherWork,true);
+function publicOnly(page){
+ assert.equal(page.context.CWC_LEARNER,undefined);
+ assert.doesNotMatch(page.html(),/<iframe|Test Learner|Sensitive plan|My progress log|data-action="(?:start-over|switch-learner|print-completion-certificate)"/);
+ assert.deepEqual(page.io,[]);
+}
+function entryFor(page,params){
+ publicOnly(page);
+ assert.equal(page.entries.length,1);
+ const {mode,label,target}=page.entries.pop();
+ assert.equal(mode,'choose');
+ assert(label);
+ const q=new URLSearchParams(target);
+ for(const [key,value] of Object.entries(params))assert.equal(q.get(key),String(value));
+}
+const visitor=visit('');
+publicOnly(visitor);
+assert.match(visitor.html(),/id="welcome-title">Care with a Compass/);
+chapterButtons(visitor);
+assert.deepEqual(visitor.entries,[]);
+assert.doesNotMatch(visitor.html(),/data-action="resume-guest"/);
+for(const [action,mode] of [['sign-in','signin'],['create-account','create']]){
+ assert(visitor.html().includes('data-action="'+action+'"'));
+ visitor.click(action);
+ assert.equal(visitor.entries.pop().mode,mode);
+}
+visitor.click('all-chapters');
+visitor.click('toggle-chapters');
+assert.equal(visitor.node('chapter-list').hidden,false);
+assert.deepEqual(visitor.entries,[]);
+for(const [,n] of jumps){
+ for(const action of ['chapter','jump-chapter']){
+  visitor.click(action,null,n);entryFor(visitor,{chapter:n});
+ }
+ entryFor(visit('?chapter='+n),{chapter:n});
+}
+visitor.click('start-training');entryFor(visitor,{chapter:1});
+visitor.click('go-assessment');entryFor(visitor,{page:'assessment'});
+for(const page of ['assessment','staff','facilitator','evidence','cases']){
+ visitor.click('nav',page);entryFor(visitor,{page});
+ entryFor(visit('?page='+page),{page});
+}
+entryFor(visit('?page=workshops&chapter=7'),{chapter:7});
+entryFor(visit('?chapter=6&wrap=1'),{chapter:6,wrap:1});
+entryFor(visit('?page=workshops&case=bugs&resume=1'),{case:'bugs',resume:1});
+entryFor(visit('?resource=checklist'),{resource:'checklist'});
+visitor.click('nav','references');
+publicOnly(visitor);
+assert.match(visitor.html(),/data-screen="references"/);
+assert.deepEqual(visitor.entries,[]);
+visitor.pop('?chapter=8');entryFor(visitor,{chapter:8});
+visitor.pop('?page=overview');publicOnly(visitor);chapterButtons(visitor);
+const switchedOut=visit('?signin=1');
+publicOnly(switchedOut);
+assert.equal(switchedOut.entries.length,1);
+assert.equal(switchedOut.entries[0].mode,'signin');
+console.log('PASS • Visitors see Home and References. Chapter buttons, direct links and history offer entry before opening private work.');
+
+// Guests keep their progress while viewing a return code or starting an
+// account. Navigation between chapters should not ask for a second choice.
+const decision={choice:'Continue without an account',chapter:3,at:'2026-12-12T18:00:00Z',version:'11.4.1'};
+const guestProfile={...profile,name:'Guest',guest:true,entryDecision:decision,guestCode:'0AA1-AAB2-BCC3'};
+const previousGuest=boot('',{[learner]:guestProfile},true);
+publicOnly(previousGuest);
+assert(!previousGuest.html().includes(guestProfile.guestCode));
+assert.match(previousGuest.html(),/data-action="resume-guest"/);
+previousGuest.click('resume-guest');
+assert.equal(previousGuest.entries.pop().mode,'resume');
+const upgraded=boot('',{[learner]:{...profile,entryDecision:decision,
+ lastEntryDecision:{...decision,choice:'Create an account',at:'2026-12-12T19:00:00Z'}}});
+assert(upgraded.html().includes(decision.choice)&&upgraded.html().includes('Create an account'));
+assert.doesNotMatch(upgraded.html(),/data-action="(?:guest-code|create-account)"/);
+const guest=boot('',{[learner]:guestProfile,[chapters]:{chapter:3,done:[3]}});
+assert.match(guest.html(),/My progress log/);
+assert(guest.html().includes(decision.choice)&&guest.html().includes(decision.at));
+assert.match(guest.html(),/1 of 12 complete/);
+for(const [,n] of jumps){
+ guest.click('jump-chapter',null,n);atChapter(guest,+n);
+ assert.match(guest.html(),/data-action="create-account"/);
+ assert.match(guest.html(),/data-action="guest-code"/);
+}
+assert.deepEqual(guest.entries,[]);
+guest.from('workshopFrame','cwc-workshop','route',{query:'class=pests&case=bugs&stage=scenarios&resume=1'});
+const savedGuest=new Map(guest.data);
+for(const [action,mode] of [['guest-code','code'],['create-account','create'],['switch-learner','switch']]){
+ guest.click(action);
+ const dialog=guest.entries.pop();
+ assert.equal(dialog.mode,mode);
+ if(mode==='create')assert.equal(dialog.target,guest.location.search);
+ assert.deepEqual(guest.data,savedGuest);assert.deepEqual(guest.switches,[]);
+}
+guest.click('go-assessment');
+guest.click('complete-lesson');
+assert.match(guest.html(),/You can finish the assessment as a guest/);
+assert.match(guest.html(),/data-action="submit-assessment"/);
+assert.deepEqual(guest.entries,[]);
+const guestReview=boot('?chapter=3',{[learner]:guestProfile,[chapters]:{chapter:3,done:[3]}});
+guestReview.context.confirm=()=>assert.fail('Guests should never receive a reporting prompt');
+guestReview.from('chaptersFrame','care-with-a-compass','chapter-submit-request',{payload:{chapter:3}});
+assert.deepEqual(JSON.parse(guestReview.data.get(learner)).reports,[]);
+const guestDone=boot('',{...otherWork,[learner]:guestProfile});
+assert.doesNotMatch(guestDone.html(),/print-completion-certificate/);
+assert.match(guestDone.html(),/data-action="create-account"/);
+console.log('PASS • Guest reminders, recorded choice, return code, upgrading mid-scenario, switching and report privacy.');
+
 // Look up a source from each lesson and on a direct visit.
 assert.match(menu,/data-page="references"[^>]*>.*?References/s);
 const directory=boot('?page=references');

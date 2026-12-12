@@ -16,6 +16,7 @@ function responseDescription(question,code){
  }).join(" | ");
 }
 function summary(ch){
+ if(!global.CWC_ACCESS.active()||global.CWC_ACCESS.isGuest?.())return null;
  const state=read();
  const questions=(global.LWM_DATA?.questions||[]).filter(q=>q.chapter===ch);
  const responses=(state.history?.[ch]||[]);
@@ -65,7 +66,7 @@ function notifyProgress(){
  }catch(e){}
 }
 global.addEventListener("message",e=>{
- if(!global.CWC_ACCESS.active()||e.origin!==global.location.origin||e.source!==global.parent)return;
+ if(!global.CWC_ACCESS.active()||global.CWC_ACCESS.isGuest?.()||e.origin!==global.location.origin||e.source!==global.parent)return;
  const message=e.data;
  if(message?.app!=="care-with-a-compass"||message.kind!=="chapter-submit-status")return;
  const ch=Number(message.chapter);

@@ -1,17 +1,18 @@
 # Care with a Compass
 
-**Version 11.4.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.4.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.4.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.4.1 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.4.1) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.4.1#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
-Sign in with a learner name and six-digit course PIN. First-time learners create a profile. From Home, choose any chapter or resume your most recent unfinished chapter. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
+Browse Home and References freely. Choose any chapter, then select **Sign in**, **Create an account**, or **Continue without an account**. The course opens your chosen chapter and remembers your choice for the session. For a local account, use your learner name and a six-digit course PIN. You can also complete the course as a guest. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
 Each learner’s progress saves separately in this browser. Open My progress log below the chapter grid to see chapter status and dates. Each of the 18 health and safety scenarios has its own saved decisions and feedback. Previous topic links and saved scenarios still work. The chapter engines share one navigation system. Use [the master compass](images/compass-rose.svg) for branding throughout the course.
 
-Switch Learner signs out and returns to sign-in without erasing progress. Start Over asks for confirmation and clears only the active learner’s course work, planner and unsent reports. Instructor sharing is optional. Chapter reports require a send action. No state continuing education, licensing or drill credit is awarded.
+Switch Learner returns to sign-in without erasing progress. Guests can download their code before switching. Start Over asks for confirmation and clears only the active learner’s course work, planner and unsent reports. Instructor sharing is optional. Chapter reports require a send action. No state continuing education, licensing or drill credit is awarded.
 
 After editing source links or chapter citations, run `node scripts/build-references.cjs` to regenerate the directory. Then run these checks from the repository root.
 
 ```
 node tests/learner-access.cjs
+node tests/guest-privacy.cjs
 node tests/course-navigation.cjs
 node tests/foundation-resume.cjs
 node tests/workshop-state.cjs
@@ -19,6 +20,12 @@ node tests/workshops-v11.cjs
 ```
 
 ## Release history
+
+### 11.4.1 · Public Home and guest progress
+
+All 12 chapters, the assessment and the course tools are available to guests. First-time visitors see Home. Chapter buttons and bookmarked activities offer all three entry options. My progress log on Home shows the original entry choice, timestamp, course version, starting chapter if applicable and most recent choice. These records are local to this browser. The instructor receives no guest reports or entry logs.
+
+Select **Save guest code** to view or download a private code. After closing the tab, select **Use guest code** on Home in the same browser and device. A new guest visit starts a separate record. A code cannot restore deleted data. For a named certificate, create an account while in the guest session. This keeps your work, retires your code and leaves other accounts alone. The usual completion requirements apply.
 
 ### 11.4.0 · Learner profiles and illustrated lessons
 

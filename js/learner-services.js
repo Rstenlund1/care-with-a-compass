@@ -5,11 +5,15 @@
 const access=global.CWC_ACCESS;
 if(!access?.active())return;
 const STORAGE=access.key("cwc-learner-record-v1");
-const VERSION="11.4.0";
+const VERSION="11.4.1";
 const MAX_REPORTS=100;
 function baseline(){return {name:"",organization:"",consent:false,sessionId:"",registeredAt:"",completedAt:"",reports:[]};}
 function read(){try{const o=JSON.parse(localStorage.getItem(STORAGE)||"null");return o&&typeof o==="object"?{...baseline(),...o,reports:Array.isArray(o.reports)?o.reports.slice(-MAX_REPORTS).map(r=>r.kind==="chapter"&&!String(r.key||"").includes("-detailed-")&&r.status!=="sent"?{...r,status:"superseded"}:r):[]}:baseline();}catch(e){return baseline();}}
 let record=read(),sendingPromise=null;
+// A guest can finish all coursework locally. Only a named account can
+// authorize a report or put a learner name on the completion certificate.
+const guest=record.guest===true||access.isGuest?.()===true;
+if(guest){record.consent=false;record.reports=[];}
 function write(){if(!access.active())return;try{localStorage.setItem(STORAGE,JSON.stringify(record));}catch(e){/* A browser that blocks storage cannot preserve course reports. */}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ready(){return access.active()&&typeof record.name==="string"&&record.name.trim().length>=2;}
@@ -17,6 +21,7 @@ function endpoint(){return String(global.CWC_REPORT_ENDPOINT||"").trim();}
 function configured(){return /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint());}
 function notice(){
  if(!ready())return "";
+ if(guest)return '<div class="learner-status">Guest progress stays in this browser. No reports are sent.</div>';
  const left=record.reports.filter(x=>x.status==="pending").length;
  return '<div class="learner-status"><strong>Participant:</strong> '+esc(record.name)+(record.organization?" · "+esc(record.organization):"")
  +(configured()&&record.consent?(left?' · '+left+' report(s) awaiting delivery':' · Instructor reporting connected'):' · Progress saved in this browser')
@@ -26,7 +31,7 @@ function reportText(detail){
  return Object.entries(detail||{}).map(([k,v])=>k+": "+(Array.isArray(v)?v.join("; "):String(v??""))).join("\n").slice(0,14000);
 }
 function queue(kind,key,title,detail,autoSend=true){
- if(!ready()||(kind!=="chapter"&&!record.consent)||record.reports.some(r=>r.key===key))return false;
+ if(guest||!ready()||(kind!=="chapter"&&!record.consent)||record.reports.some(r=>r.key===key))return false;
  record.reports.push({kind,key,title:String(title).slice(0,100),detail,createdAt:new Date().toISOString(),status:"pending"});
  record.reports=record.reports.slice(-MAX_REPORTS);write();
  if(configured()&&autoSend)void flush();return true;
@@ -70,7 +75,7 @@ function reportError(ch){
  return r?.status==="sent"?"":String(r?.error||"").slice(0,350);
 }
 function flush(targetKey=null){
- if(!ready()||!configured()||(!record.consent&&!targetKey))return Promise.resolve();
+ if(guest||!ready()||!configured()||(!record.consent&&!targetKey))return Promise.resolve();
  if(sendingPromise)return sendingPromise.then(()=>flush(targetKey));
  // Defer queue processing to a microtask. The promise must be assigned before
  // the empty-queue path can finish, or future submissions may recurse forever.
@@ -113,6 +118,7 @@ function flush(targetKey=null){
  return sendingPromise;
 }
 function chapterCompleted(payload){
+ if(guest)return false;
  const ch=Number(payload?.chapter);
  if(!Number.isInteger(ch)||ch<1||ch>6||!payload||typeof payload!=="object")return false;
  const safe={
@@ -144,7 +150,7 @@ function chapterCompleted(payload){
 }
 async function submitChapter(payload){
  const ch=Number(payload?.chapter);
- if(!Number.isInteger(ch)||ch<1||ch>6||!ready())return "failed";
+ if(guest||!Number.isInteger(ch)||ch<1||ch>6||!ready())return "failed";
  chapterCompleted(payload);
  const key="chapter-"+ch+"-detailed-v1";
  await flush(key);
@@ -172,12 +178,17 @@ function facilitatorReviewed(r){
   provisionalResult:m.provisionalStatus||"Pending",reviewVerification:"Unverified facilitator simulation in a public browser; not an independently authenticated competency outcome"
  });
 }
-function certificateEligible(state,foundationReady,casesDone){
+function courseworkComplete(state,foundationReady,casesDone){
  return ready()&&!!foundationReady&&!!casesDone&&!!state?.evidenceReviewed&&!!state?.assessment?.submitted;
 }
+function certificateEligible(state,foundationReady,casesDone){
+ return !guest&&courseworkComplete(state,foundationReady,casesDone);
+}
 function certificateAction(state,foundationReady,casesDone){
- return certificateEligible(state,foundationReady,casesDone)
- ?'<button type="button" class="btn primary" data-action="print-completion-certificate">View and print completion certificate</button>':"";
+ if(!courseworkComplete(state,foundationReady,casesDone))return "";
+ return guest
+ ?'<button type="button" class="btn primary" data-action="create-account">Create an account for your certificate</button>'
+ :'<button type="button" class="btn primary" data-action="print-completion-certificate">View and print completion certificate</button>';
 }
 function certificatePrint(state,foundationReady,casesDone){
  if(!certificateEligible(state,foundationReady,casesDone))return false;
