@@ -1,5 +1,15 @@
 # Care with a Compass
 
+**Version 11.0.0 · Workshop pilot** | [Main course](https://rstenlund1.github.io/care-with-a-compass/?v=11.0.0) · [Staff workshops](https://rstenlund1.github.io/care-with-a-compass/workshops.html) · [Earthquake example](https://rstenlund1.github.io/care-with-a-compass/workshops.html?case=quake)
+
+The six optional workshops add 18 cases to the existing 12-case leadership lab. Pick one case or a shuffled class of three. Each case presents six decisions unless a critical choice ends play. A change in evidence can change the best response. Practice scores reflect the decision with the available facts. Modeled group size and qualified coverage use simplified license profiles. Read the case notes and primary sources before adapting to a real setting.
+
+The new workshops are independent of enrollment, graded course progress, the academic certificate and the reporting service. They store practice on this device and support a local JSON export. To test the new sequences run `node tests/workshops-v11.cjs`. The source bank lives in `js/workshop-cases.js`. Each question references its own case sources. Answer keys and scores are client-side for instructional use.
+
+Fictional student project, Kansas State University · EDACE 830. No agency or university endorsement. Facilitator and specialist review is needed before real-world delivery. Workshop activities do not issue state continuing education credit or replace site drills or prescribed training.
+
+## Previous course release
+
 **Version 10.9.7 · December 8, 2026.** [Open the course](https://rstenlund1.github.io/care-with-a-compass/?v=10.9.7) or [start the six-decision Consequence Lab](https://rstenlund1.github.io/care-with-a-compass/consequence-lab.html?v=10.9.7).
 
 [Foundation and cross-profile audit](docs/audit/FOUNDATION_AND_PROFILE_REVIEW.md) · [Eleven-case review and corrections](docs/audit/APPLIED_CASE_REVIEW.md) · [Hospital handoff review and corrections](docs/audit/HOSPITAL_HANDOFF_REVIEW.md) · [Read the branching audit](docs/audit/README.md) · [Open the scenario question-and-answer matrix](docs/audit/scenario-answer-matrix.csv) · [Use the independent Gemini review prompt](docs/audit/GEMINI_PROMPT.md)
