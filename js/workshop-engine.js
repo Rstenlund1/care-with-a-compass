@@ -1,4 +1,4 @@
-/* Care with a Compass 11.1.1. The simulation is deterministic within an attempt.
+/* Care with a Compass 11.1.2. The simulation is deterministic within an attempt.
    The opening roster, branch schedule and presentation order are renewed on replay.
    No randomness is used to decide which response is sound. */
 (function(root){

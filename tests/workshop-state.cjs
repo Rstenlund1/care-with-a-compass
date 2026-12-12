@@ -42,7 +42,7 @@ function finish(p,loseHistory=false){
 }
 function download(p,act,name,n){
  p.click(act);const [filename,text]=p.files.at(-1),data=JSON.parse(text);
- assert.equal(filename,name);assert.equal(data.version,'11.1.1');
+ assert.equal(filename,name);assert.equal(data.version,'11.1.2');
  assert.equal(data.attempts.length,n);
  assert.equal(new Set(data.attempts.map(a=>a.title)).size,n);
  assert(data.attempts.every(a=>a.score===18));

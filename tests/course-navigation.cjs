@@ -41,8 +41,21 @@ function boot(search='', records={}) {
 }
 const guest = boot('',{[course]:{page:'chapters'}});
 assert.match(guest.html(),/id="welcome-title">Care with a Compass/);
-assert.doesNotMatch(guest.html(),/chaptersFrame|Staff Culture|<img\b/i);
-assert.match(guest.html(),/class="welcome-art"[^>]*><svg class="compass-icon"/);
+assert.doesNotMatch(guest.html(),/chaptersFrame|Staff Culture/i);
+// Only the two copies of the master compass are images on Home. Topics use line icons.
+const iconFile='images/compass-rose.svg';
+const marks=[...guest.html().matchAll(/class="(brand-emblem|welcome-art)"[^>]*><img [^>]*src="([^"]+)"/g)];
+assert.deepEqual(marks.map(m=>m[1]),['brand-emblem','welcome-art']);
+assert.equal((guest.html().match(/<img\b/g)||[]).length,2);
+const iconSrc=marks[0][2];
+assert.equal(iconSrc.split('?')[0],iconFile);
+assert.equal(marks[1][2],iconSrc);
+assert(fs.existsSync(path.join(__dirname,'..',iconFile)));
+for(const file of ['index','chapters','consequence-lab','workshops','substitute-readiness-checklist']){
+ const html=fs.readFileSync(path.join(__dirname,'..',file+'.html'),'utf8');
+ assert.equal(html.match(/<link rel="icon"[^>]*href="([^"]+)"/)[1],iconSrc);
+ if(file==='workshops')assert.equal(html.match(/class="brand"[^>]*><img [^>]*src="([^"]+)"/)[1],iconSrc);
+}
 assert.equal(guest.html().match(/class="step-link/g).length,4);
 assert.equal(guest.html().match(/class="topic-icon /g).length,6);
 assert(guest.html().indexOf('id="workshop-library"')>guest.html().indexOf('class="path-steps"'));

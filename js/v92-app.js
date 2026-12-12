@@ -2,7 +2,7 @@
 /* North star, ROT13: Evpuneq Ynjerapr Fgrayhaq · left here for anyone who looks closely. */
 "use strict";
 const D=window.CWC_V92_DATA;
-if(D)D.version="11.1.1";
+if(D)D.version="11.1.2";
 const L=window.CWC_V94_LESSONS||{modules:{},glossary:{}};
 const R=window.CWC_V96_REFERENCES||{sources:{},stages:{},lab:{}};
 if(!D){document.body.innerHTML="<p>The scenario data could not be loaded.</p>";return;}
@@ -239,7 +239,7 @@ function overview(){
 }
 function chaptersView(){
  return `<p class="chapter-summary">In each chapter, read the lesson, make decisions and reflect on your choices. One wrap-up brings all six chapters together.</p>
- <div class="chapter-embed-wrap"><iframe id="chaptersFrame" class="chapter-frame" src="chapters.html?embedded=1&v=11.1.1${pendingChapterJump?"&chapter="+pendingChapterJump:resumeChapter?"&resume=1":""}" loading="eager" title="Six leadership lessons with guided practice"></iframe></div>`;
+ <div class="chapter-embed-wrap"><iframe id="chaptersFrame" class="chapter-frame" src="chapters.html?embedded=1&v=11.1.2${pendingChapterJump?"&chapter="+pendingChapterJump:resumeChapter?"&resume=1":""}" loading="eager" title="Six leadership lessons with guided practice"></iframe></div>`;
 }
 function caseConditions(c,w){
  const out={safety:"Under review",coverage:"Under review",family:"Under review",evidence:"Not yet reviewed",finance:"Not reviewed"};
@@ -259,8 +259,8 @@ function caseStage(c,index){
 }
 function casesView(){
  const guest=window.CWC_LEARNER&&!window.CWC_LEARNER.ready();
- return '<iframe id="consequenceLabFrame" class="course-frame" src="consequence-lab.html?v=11.1.1&intro=1&embedded=1'+(guest?'&preview=1':'')+'" title="Leadership Lab settings and three cases" loading="eager"></iframe>'+
- '<div class="actions">'+(guest?'':'<a href="consequence-lab.html?v=11.1.1" target="_blank" rel="noopener noreferrer">Open the lab in a larger window</a>')+'</div>';
+ return '<iframe id="consequenceLabFrame" class="course-frame" src="consequence-lab.html?v=11.1.2&intro=1&embedded=1'+(guest?'&preview=1':'')+'" title="Leadership Lab settings and three cases" loading="eager"></iframe>'+
+ '<div class="actions">'+(guest?'':'<a href="consequence-lab.html?v=11.1.2" target="_blank" rel="noopener noreferrer">Open the lab in a larger window</a>')+'</div>';
 }
 function guidedCasesView(){
  const c=getCase(state.caseId),w=work(c.id),finished=w.step>=c.stages.length,variant=selectedVariant(c);
@@ -355,7 +355,7 @@ function render(){
  const content=['evidence','assessment','facilitator'].includes(key)&&L.modules?.[key]&&!state.introSeen[key]?introductoryLesson(key):views[state.page]();
  const showProgress=courseSteps.some(([p])=>p===state.page);
  app.innerHTML=`<div class="layout" data-screen="${state.page}"><aside class="sidebar">
- <a class="brand" href="index.html?page=overview"><span class="brand-emblem"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="#edc384" d="M36 9 28 28 12 39l8-19z"/><path fill="#fff" d="m12 39 8-19 8 8z"/><circle cx="24" cy="24" r="2.4" fill="#241c37"/></svg></span><span>CARE WITH<br><strong>A COMPASS</strong></span></a>
+ <a class="brand" href="index.html?page=overview"><span class="brand-emblem">${glyph('compass',42)}</span><span>CARE WITH<br><strong>A COMPASS</strong></span></a>
  <div class="sidebar-sub">The Director’s Desk</div>
  <button type="button" class="mobilemenu" data-action="toggle-menu" aria-controls="mainNav" aria-expanded="false">${glyph('menu',18)} Menu</button>
  <nav id="mainNav" aria-label="Course navigation">${nav()}</nav>
@@ -366,7 +366,7 @@ function render(){
  </header>
  ${showProgress?`<div class="course-progress" aria-label="Course progress"><div class="course-progress-label"><strong>Course progress</strong><span id="cwc-progress-text" aria-live="polite">${progress.percent}% complete · ${progress.chapters} of 6 chapters</span></div><div class="course-progress-track" role="progressbar" aria-label="Overall training completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><span style="width:${progress.percent}%"></span></div></div>`:''}
  <main id="main" tabindex="-1">${content}</main>${state.page==='workshops'?'':window.CWC_LEARNER?.notice()||""}
- <footer><span>Care with a Compass · v11.1.1 · Richard Lawrence Stenlund</span><span>K-State · EDACE 830 · Independent academic project</span></footer>
+ <footer><span>Care with a Compass · v11.1.2 · Richard Lawrence Stenlund</span><span>K-State · EDACE 830 · Independent academic project</span></footer>
  </div></div>${registration()}`;
  document.title=navLabels[state.page]+' | Care with a Compass';
  if(needsEnrollment)register(requested);
@@ -402,7 +402,7 @@ function workshopQuery(raw){
 let workshopRoute=workshopQuery(window.location.search),resumeChapter=false;
 function workshopsView(){
  const query=workshopRoute?'&amp;'+workshopRoute:'';
- return `<iframe id="workshopFrame" class="course-frame" src="workshops.html?v=11.1.1${query}" title="Optional workshops and practice scenarios"></iframe>`;
+ return `<iframe id="workshopFrame" class="course-frame" src="workshops.html?v=11.1.2${query}" title="Optional workshops and practice scenarios"></iframe>`;
 }
 function updateRoute(){
  try{
@@ -438,7 +438,7 @@ window.addEventListener('message',e=>{
 function download(name,body,type){const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function report(){
  const a=state.assessment,r=assessScores();
- return {application:"Care with a Compass",version:"11.1.1",generatedAt:new Date().toISOString(),participant:a.name||"Anonymous local participant",scores:{diagnostic:r.partA,capstone:r.partB,transfer:r.manual,total:r.manual===null?null:r.total},mastery:{objective1:r.skillCorrect,objective4:r.causeCorrect,criticalSafetyErrors:r.critical,provisionalStatus:r.manual===null?"facilitator review pending":r.pass?"all pilot gates met":"remediation required"},responses:{diagnostic:a.diagnostic,capstone:a.capstone,transferPlan:a.transfer},facilitator:{reviewer:a.reviewer,notes:a.facilitatorNote,reviewMode:"Unverified local scoring simulation"},warning:"This browser cannot authenticate the scorer, verify first attempts, or issue an accredited/verified competency credential."};
+ return {application:"Care with a Compass",version:"11.1.2",generatedAt:new Date().toISOString(),participant:a.name||"Anonymous local participant",scores:{diagnostic:r.partA,capstone:r.partB,transfer:r.manual,total:r.manual===null?null:r.total},mastery:{objective1:r.skillCorrect,objective4:r.causeCorrect,criticalSafetyErrors:r.critical,provisionalStatus:r.manual===null?"facilitator review pending":r.pass?"all pilot gates met":"remediation required"},responses:{diagnostic:a.diagnostic,capstone:a.capstone,transferPlan:a.transfer},facilitator:{reviewer:a.reviewer,notes:a.facilitatorNote,reviewMode:"Unverified local scoring simulation"},warning:"This browser cannot authenticate the scorer, verify first attempts, or issue an accredited/verified competency credential."};
 }
 function csv(x){return '"'+String(x??"").replace(/"/g,'""')+'"';}
 document.addEventListener("submit",e=>{if(e.target?.id!=="cwc-learner-form")return;e.preventDefault();if(window.CWC_LEARNER?.enroll()){state.assessment.name=window.CWC_LEARNER.profile().name;save();
@@ -494,8 +494,8 @@ document.addEventListener("click",e=>{
   if(!/^(10|[0-9])$/.test(score||"")){window.alert("Enter a whole-number transfer score between 0 and 10.");return;}
   state.assessment.facilitatorScore=Number(score);state.assessment.facilitatorNote=note;state.assessment.reviewer=reviewer;save();window.CWC_LEARNER?.facilitatorReviewed(report());return render();
  }
- if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.1.1_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
- if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.1.1_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
+ if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.1.2_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
+ if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.1.2_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
  if(action==="print")return window.print();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideDefinitions();});

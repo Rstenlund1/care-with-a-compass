@@ -61,8 +61,8 @@ h3{font-size:18px;font-weight:680}
 .site-program .hero-enroll-bottom>span{font-size:13px}
 /* Welcome */
 .welcome{background:linear-gradient(112deg,#392451,#503769);color:white;position:relative;border-radius:18px;overflow:hidden;isolation:isolate}
-.welcome-art{position:absolute;top:0;bottom:0;right:0;width:32%;display:grid;place-items:center;color:var(--accent);pointer-events:none}
-.welcome-art svg{width:clamp(122px,12vw,172px);height:auto;stroke-width:1.15}
+.welcome-art{position:absolute;top:0;bottom:0;right:0;width:32%;display:grid;place-items:center;pointer-events:none}
+.welcome-art .compass-icon{width:clamp(122px,12vw,172px);height:auto}
 .welcome-copy{width:68%;padding:clamp(28px,3.2vw,48px);padding-right:0}
 .welcome-kicker{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
 .welcome-kicker:before{content:"";height:2px;width:26px;background:var(--accent)}
@@ -144,7 +144,7 @@ body.site-chapters #focushead:focus{outline:none!important}
  .path-steps li:after{display:none}
  .path-steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}
  .path-steps li:nth-child(odd){border-right:1px solid var(--line)}
- .welcome-copy{width:72%;padding-block:25px}.welcome-art{width:28%}.welcome-art svg{width:68%;max-width:148px}
+ .welcome-copy{width:72%;padding-block:25px}.welcome-art{width:28%}.welcome-art .compass-icon{width:68%;max-width:148px}
 }
 @media(max-width:870px){
  .site-program .sidebar{padding-block:12px;gap:12px}
@@ -163,7 +163,7 @@ body.site-chapters #focushead:focus{outline:none!important}
  .site-program .chapter-summary{font-size:14px}
  .welcome-copy{width:100%;padding:24px 21px}
  .welcome-kicker{font-size:10px;gap:7px;letter-spacing:.12em}
- .welcome-art{width:74px;height:74px;top:19px;right:18px}.welcome-art svg{width:100%}
+ .welcome-art{width:74px;height:74px;top:19px;right:18px}.welcome-art .compass-icon{width:100%}
  .site-program .welcome h2{font-size:36px;max-width:calc(100% - 88px);margin:12px 0}
  .welcome-copy p{font-size:15px;max-width:none}
  .welcome-actions{margin-top:18px;gap:6px 16px}

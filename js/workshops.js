@@ -162,7 +162,7 @@ function review(s,c,back){
 }
 function exportRecord(wholeClass){
  const records=wholeClass?db.completed:[db.run];
- const data={program:'Care with a Compass',version:'11.1.1',purpose:'Anonymous workshop practice only',attempts:records.map(s=>({title:E.cases[s.id].title,score:E.total(s),maximum:18,setting:roster(s.p),seed:s.seed,variation:s.mask,safetyStop:s.log.at(-1).stop,decisions:s.log,siteTask:E.cases[s.id].output}))};
+ const data={program:'Care with a Compass',version:'11.1.2',purpose:'Anonymous workshop practice only',attempts:records.map(s=>({title:E.cases[s.id].title,score:E.total(s),maximum:18,setting:roster(s.p),seed:s.seed,variation:s.mask,safetyStop:s.log.at(-1).stop,decisions:s.log,siteTask:E.cases[s.id].output}))};
  const a=document.createElement('a');a.download=wholeClass?'Compass-class-'+catalog[group].key+'.json':'Compass-practice-'+db.run.id+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
  if(!unfinished()&&records.length===db.completed.length)unsaved=false;
