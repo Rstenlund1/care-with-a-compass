@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const VERSION='11.3.0';
+const VERSION='11.3.1';
 const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K='cwc-workshops-11';
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const btn=(a,t,cl='',v='')=>`<button class="${cl}" data-act="${a}" data-value="${esc(v)}">${t}</button>`;

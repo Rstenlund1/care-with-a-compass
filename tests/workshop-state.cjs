@@ -44,7 +44,7 @@ function finish(p,id,loseHistory=false){
 }
 function download(p,act,name,n){
  p.click(act);const [filename,text]=p.files.at(-1),data=JSON.parse(text);
- assert.equal(filename,name);assert.equal(data.version,'11.3.0');
+ assert.equal(filename,name);assert.equal(data.version,'11.3.1');
  assert.equal(data.attempts.length,n);
  assert.equal(new Set(data.attempts.map(a=>a.title)).size,n);
  assert(data.attempts.every(a=>a.score===18));
@@ -244,7 +244,7 @@ console.log('PASS • Emergency pickup guide, two delivery paths, eight variatio
 
 // Check the authored text against the source list for the exact case.
 // This catches links left pointing to the wrong index during editing.
-let terms=0,citations=0,examples=0;
+let terms=0,citations=0,examples=0,overviews=0;
 for(const g of pickup.ctx.CWC_WORKSHOPS){
  const l=pickup.ctx.CompassDirectorLessons[g.key];
  assert.equal(l.topics.length,3);
@@ -254,7 +254,38 @@ for(const g of pickup.ctx.CWC_WORKSHOPS){
  assert.equal(lesson.match(/class="lesson-next"/g).length,1);
  assert.equal(lesson.match(/id="glossary"/g).length,1);
  assert.equal((lesson.match(/class="study-topic"/g)||[]).length,3);
- for(const t of [...l.topics,...(l.routine?[l.routine]:[])]){
+ // The instructional text comes before the field guide, worked cases and practice.
+ const a=l.overview;
+ assert.equal(a.paragraphs.length,3);
+ assert(a.application.length>=2&&a.transfer.includes('{{transfer of training}}'));
+ const article=lesson.split('<section class="card lesson">')[1].split('<details class="deeper-lesson">')[0];
+ assert(article.startsWith('<p>'));
+ const [intro,application]=article.split('<h3>');
+ assert.equal(intro.match(/<p>/g).length,4);
+ assert(!intro.includes('data-act="pick"'));
+ assert(!intro.split('</p>')[0].includes('?'));
+ assert(intro.includes('data-term="transfer of training"'));
+ assert(application.includes(a.heading));
+ assert.equal(application.match(/<p>/g).length,a.application.length);
+ const markers=[...a.paragraphs,a.transfer,...a.application].join(' ');
+ for(const [,id,index] of markers.matchAll(/\[\[([a-z]+):(\d+)\|/g)){
+  const item=g.items.find(c=>c.id===id);
+  assert(item&&item.links[index]);
+  assert(article.includes('href="'+item.links[index][1].replaceAll('&','&amp;')+'"'));
+ }
+ for(const [,term] of markers.matchAll(/\{\{([^}]+)\}\}/g)){
+  assert(term==='transfer of training'||l.topics.some(t=>t.terms[term]?.length>15));
+  assert(article.includes('data-term="'+term+'"'));
+ }
+ assert(!/\[\[|\{\{|undefined/.test(article));
+ assert(article.includes('https://www.cdc.gov/training-development/'));
+ assert(lesson.indexOf('class="director-guide"')<lesson.indexOf('class="lesson-next"'));
+ assert(!lesson.includes('data-act="pick"'));
+ const review=tab('?case='+g.items[0].id).html().split('id="chapter-review"')[1];
+ assert(review.includes(article));
+ assert(review.includes('class="director-guide"'));
+ overviews++;
+ for(const t of l.topics){
   const c=g.items.find(item=>item.id===t.id);assert(c);
   const paras=t.paragraphs.join(' ');
   assert(paras.split(/\s+/).length>120);
@@ -267,7 +298,7 @@ for(const g of pickup.ctx.CWC_WORKSHOPS){
   }
   const tags=Array.from(paras.matchAll(/\{\{([^}]+)\}\}/g),m=>m[1]);
   for(const term of tags){assert(t.terms[term]?.length>15);terms++}
-  if(t===l.routine)continue;
+
   assert(tags.length>=2);
   assert(t.check&&t.example.action&&t.example.reason&&t.example.situation);
   examples++;
@@ -277,7 +308,7 @@ for(const g of pickup.ctx.CWC_WORKSHOPS){
   }
  }
 }
-console.log('PASS • Authored lessons and review contain',terms,'term buttons,',citations,'inline references and',examples,'worked examples');
+console.log('PASS •',overviews,'chapter overviews precede examples and appear in the inline review. Detailed topics contain',terms,'term buttons,',citations,'inline references and',examples,'worked examples');
 
 // Let the first unsupported decision bring back a prompt, the second one
 // surface the topic, and two sound decisions fade support without a reset.

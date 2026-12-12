@@ -2,7 +2,7 @@
 /* North star, ROT13: Evpuneq Ynjerapr Fgrayhaq · left here for anyone who looks closely. */
 "use strict";
 const D=window.CWC_V92_DATA;
-if(D)D.version="11.3.0";
+if(D)D.version="11.3.1";
 const L=window.CWC_V94_LESSONS||{modules:{},glossary:{}};
 const R=window.CWC_V96_REFERENCES||{sources:{},stages:{},lab:{}};
 if(!D){document.body.innerHTML="<p>The scenario data could not be loaded.</p>";return;}
@@ -10,9 +10,9 @@ const KEY="cwc-v92-directors-day-state";
 const LAB_STORAGE="cwc-consequence-lab-v10.9.1"; // Compatible six-decision sessions survive the content revision.
 const CHAPTER_STORAGE="care-with-a-compass-supervisor-v72-72q";
 let facilitatorDemoUnlocked=false; // Display-only reviewer workflow. This is not identity verification.
-const pages=["overview","chapters","cases","evidence","assessment","facilitator","staff"];
-const publicPages=["overview","chapters","staff","cases","evidence"];
-const navLabels={overview:"Course home",chapters:"Chapters",cases:"Leadership Lab",staff:"Tuition planner",evidence:"Evidence journal",assessment:"Final assessment",facilitator:"Facilitator review"};
+const pages=["overview","references","chapters","cases","evidence","assessment","facilitator","staff"];
+const publicPages=["overview","references","chapters","staff","cases","evidence"];
+const navLabels={references:"References",overview:"Course home",chapters:"Chapters",cases:"Leadership Lab",staff:"Tuition planner",evidence:"Evidence journal",assessment:"Final assessment",facilitator:"Facilitator review"};
 function initial(){return {page:"overview",caseId:"pickup",variants:{pickup:"afternoon",hospital:"midday",staff:"open"},caseWork:{},evidence:{},evidenceReviewed:false,staffing:{plan:"minimum",disruption:"none",wage:23,attendance:1,qualifiedTeachers:1,window:"during",staffWeeklyHours:40,activeTab:"coverage"},simulationMode:"random",completedSimulations:{guided:false,random:false},assessment:{diagnostic:{},capstone:{},transfer:"",name:"",submitted:false,facilitatorScore:null,facilitatorNote:"",reviewer:""},menu:false,introSeen:{},sequence:{staffCompleted:false,staffTouched:false},orderSeed:Math.floor(Math.random()*2147483647)};}
 function restore(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"null");if(!raw||typeof raw!=="object")return initial();const z=initial();return {...z,...raw,variants:{...z.variants,...raw.variants},caseWork:raw.caseWork||{},completedSimulations:{...z.completedSimulations,...raw.completedSimulations},orderSeed:Number.isFinite(raw.orderSeed)?raw.orderSeed:z.orderSeed,introSeen:raw.introSeen||{},sequence:{...z.sequence,...raw.sequence},evidence:raw.evidence||{},staffing:{...z.staffing,...raw.staffing,...(!raw.sequence?.staffTouched?{attendance:1,disruption:"none"}:{})},assessment:{...z.assessment,...raw.assessment,diagnostic:raw.assessment?.diagnostic||{},capstone:raw.assessment?.capstone||{}}};}catch(e){return initial();}}
 let state=restore();
@@ -185,13 +185,107 @@ function screenTitle(){
  const number=activeNumber();
  return number?'Chapter '+number:navLabels[state.page];
 }
-function nav(){
- function entry(p,ic,label,action='nav'){
-  const selected=p==='chapters'?!!activeNumber():state.page===p;
-  return `<button type="button" data-action="${action}" data-page="${p}" class="navbtn${selected?' active':''}" ${selected?'aria-current="page"':''}>${glyph(ic,19)}<span>${label}</span></button>`;
+// Navigation state is separate from the learner's progress. Toggling the
+// chapter list leaves the current iframe and its in-progress work mounted.
+let chapterListOpen=false;
+function sidebarChapters(){
+ const current=activeNumber();
+ const items=units.map(([,title],i)=>{
+  const n=i+1;
+  return `<li><button type="button" class="chapter-jump" data-action="jump-chapter" data-unit="${n}"
+   aria-label="Chapter ${n}, ${esc(title)}"${current===n?' aria-current="page"':''}>
+   <span aria-hidden="true">${String(n).padStart(2,'0')}</span><span>${esc(title)}</span></button></li>`;
+ }).join('');
+ return `<button type="button" id="chapter-toggle" class="navbtn${current?' active':''}" data-action="toggle-chapters"
+  aria-expanded="${chapterListOpen}" aria-controls="chapter-list">${glyph('book',19)}<span>All chapters</span>${glyph('chevron',16)}</button>
+  <ol id="chapter-list" aria-labelledby="chapter-toggle"${chapterListOpen?'':' hidden'}>${items}</ol>`;
+}
+function revealCurrentChapter(){
+ const list=$('#chapter-list'),current=list?.querySelector('[aria-current="page"]');
+ if(!list?.clientHeight||!current)return;
+ const top=current.offsetTop,bottom=top+current.offsetHeight;
+ if(top<list.scrollTop||bottom>list.scrollTop+list.clientHeight){
+  list.scrollTop=Math.max(0,top-(list.clientHeight-current.offsetHeight)/2);
  }
- return entry('overview','home','Home')+entry('chapters','book','All chapters','all-chapters')+
-  entry('assessment','assessment','Final assessment')+'<div class="nav-group">Tools</div>'+
+}
+function setChapterList(open){
+ const control=$('#chapter-toggle'),list=$('#chapter-list');
+ if(!control||!list)return;
+ chapterListOpen=open;
+ control.setAttribute('aria-expanded',String(open));
+ list.hidden=!open;
+ if(open)revealCurrentChapter();
+}
+// Opening the directory from a lesson starts with that chapter's sources.
+// These filters are view state only. They never update a learner's record.
+const sources=window.CWC_REFERENCES||[];
+let referenceChapter='',referenceLimit=20;
+function refText(text){
+ return text.toLowerCase().replace(/\bbed\s*bugs?\b/g,'bed bug').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.]+/g,' ').trim();
+}
+const sourceText=sources.map(r=>refText([r.label,r.keywords,r.url.split('/')[2]].join(' ')));
+function referenceMatches(query){
+ const words=refText(query).split(/\s+/);
+ const matches=sources.filter((r,i)=>(referenceChapter===''||r.chapters.includes(Number(referenceChapter)))&&words.every(word=>sourceText[i].includes(word)));
+ // Direct title matches come before sources that support a related scenario.
+ const direct=r=>words.every(word=>refText(r.label).includes(word));
+ return query?matches.sort((a,b)=>Number(direct(b))-Number(direct(a))):matches;
+}
+function sourceCount(count){
+ return count===1?'1 source':count+' sources';
+}
+function referenceRows(matches){
+ if(!matches.length)return '<p class="ref-empty">No matching sources. Try a shorter search or choose all chapters.</p>';
+ const rows=matches.slice(0,referenceLimit).map(r=>{
+  const chapters=r.chapters.filter(n=>n>0);
+  const locations=chapters.length===units.length?'All chapters':chapters.length?(chapters.length===1?'Chapter ':'Chapters ')+chapters.join(', '):'Course resources';
+  const host=r.url.split('/')[2].replace(/^www\./,'');
+  return `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)}${glyph('external',15)}</a>
+   <div>${esc(host)} <span aria-hidden="true">·</span> ${locations}</div></li>`;
+ }).join('');
+ return `<ul class="ref-list">${rows}</ul>`+(matches.length>referenceLimit?
+  `<button type="button" data-action="more-sources" class="btn ref-more">Show ${Math.min(matches.length-referenceLimit,20)} more sources</button>`:'');
+}
+function referencesView(){
+ const matches=referenceMatches('');
+ const option=(n,name)=>`<option value="${n}"${referenceChapter===String(n)?' selected':''}>${esc(name)}</option>`;
+ return `<section class="ref-directory" aria-labelledby="ref-title">
+  <div class="section-top"><div><h2 id="ref-title">Find a source</h2>
+   <p>Look up a law, agency guideline or course reading. Each link opens in a new tab.</p></div></div>
+  <div class="panel ref-panel">
+   <div class="ref-filters">
+    <label>Search references<input id="ref-search" type="search" placeholder="Try bed bugs, CDSS or 101229" aria-controls="ref-results"></label>
+    <label>Chapter<select id="ref-chapter" aria-controls="ref-results">
+     ${option('','All chapters and resources')}${units.map(([,title],i)=>option(i+1,(i+1)+' · '+title)).join('')}${option(0,'Other course resources')}
+    </select></label>
+   </div>
+   <div class="ref-meta"><strong role="status" id="ref-count">${sourceCount(matches.length)}</strong>
+    <button type="button" data-action="clear-sources">Clear filters</button></div>
+   <div id="ref-results">${referenceRows(matches)}</div>
+  </div>
+ </section>`;
+}
+function filterReferences(more=false){
+ const search=$('#ref-search'),chapter=$('#ref-chapter');
+ referenceChapter=chapter.value;
+ const previous=referenceLimit;
+ referenceLimit=more?previous+20:20;
+ const matches=referenceMatches(search.value);
+ $('#ref-count').textContent=sourceCount(matches.length);
+ const results=$('#ref-results');
+ results.innerHTML=referenceRows(matches);
+ if(more)results.querySelector('li:nth-child('+(previous+1)+') a')?.focus();
+}
+document.addEventListener('input',e=>{if(e.target.id==='ref-search')filterReferences()});
+document.addEventListener('change',e=>{if(e.target.id==='ref-chapter')filterReferences()});
+
+function nav(){
+ function entry(p,ic,label){
+  const selected=state.page===p;
+  return `<button type="button" data-action="nav" data-page="${p}" class="navbtn${selected?' active':''}" ${selected?'aria-current="page"':''}>${glyph(ic,19)}<span>${label}</span></button>`;
+ }
+ return entry('overview','home','Home')+sidebarChapters()+
+  entry('assessment','assessment','Final assessment')+entry('references','references','References')+'<div class="nav-group">Tools</div>'+
   entry('staff','calculator','Tuition planner')+entry('facilitator','users','Facilitator review');
 }
 function chapterCard(row,next){
@@ -359,7 +453,7 @@ function render(){
  const needsEnrollment=window.CWC_LEARNER&&!window.CWC_LEARNER.ready()&&!publicPages.includes(state.page);
  const requested=state.page;
  if(needsEnrollment)state.page='overview';
- const views={overview,chapters:chaptersView,cases:casesView,staff:staffView,evidence:evidenceView,assessment:assessmentView,facilitator:facilitatorView};
+ const views={overview,references:referencesView,chapters:chaptersView,cases:casesView,staff:staffView,evidence:evidenceView,assessment:assessmentView,facilitator:facilitatorView};
  const progress=overallProgress(),key=moduleKey();
  const content=['evidence','assessment','facilitator'].includes(key)&&L.modules?.[key]&&!state.introSeen[key]?introductoryLesson(key):views[state.page]();
  const showProgress=!!activeNumber()||state.page==='assessment';
@@ -378,6 +472,7 @@ function render(){
  <footer><span>Care with a Compass · v${D.version} · Richard Lawrence Stenlund</span><span>K-State · EDACE 830 · Independent academic project</span></footer>
  </div></div>${registration()}`;
  document.title=screenTitle()+' | Care with a Compass v'+D.version;
+ if(chapterListOpen)revealCurrentChapter();
  if(needsEnrollment)register(requested);
 }
 
@@ -394,7 +489,7 @@ function startOverTraining(){
  if(!window.confirm("Start over? This clears progress in all 12 chapters, saved scenarios, the final assessment, planner, certificate date and unsent reports. You’ll stay enrolled.")||!clearTrainingRecords())return;
  window.CWC_LEARNER?.resetProgress();
  window.CWC_BUDGET?.reset();
- state=initial();facilitatorDemoUnlocked=false;
+ state=initial();facilitatorDemoUnlocked=false;chapterListOpen=false;
  updateRoute();render();
  window.scrollTo({top:0,behavior:"auto"});
 }
@@ -417,6 +512,7 @@ function chapterRoute(n,{resume=false,wrap=false,query=''}={}){
 function readRoute(){
  const q=new URLSearchParams(location.search);
  let page=q.get('page'),n=Number(q.get('chapter'));
+ if(page==='references'){referenceChapter='';referenceLimit=20}
  if(page==='workshops'||!page&&q.has('class')){
   const f=readLocal(FIELD_STORAGE);
   n=fieldForCase(q.get('case'))||fieldForKey(q.get('class'))||
@@ -488,6 +584,7 @@ function resumeLinear(){
 }
 function go(page){
  if(page==='chapters')return allChapters();
+ if(page==='references'){referenceChapter=String(activeNumber()||'');referenceLimit=20}
  if(!canOpen(page))return;
  if(window.CWC_LEARNER&&!window.CWC_LEARNER.ready()&&!publicPages.includes(page))return register(page);
  if(page==='cases'&&!canOpenCase(state.caseId))state.caseId=D.cases[0].id;
@@ -508,6 +605,12 @@ function syncChapterHeading(){
  const heading=$('#page-title'),links=$('#chapter-links');
  if(heading)heading.textContent=screenTitle();
  if(links)links.outerHTML=chapterLinks();
+ // The original lessons can advance inside their frame without a shell render.
+ for(const item of document.querySelectorAll('#chapter-list .chapter-jump')){
+  if(Number(item.dataset.unit)===activeNumber())item.setAttribute('aria-current','page');
+  else item.removeAttribute('aria-current');
+ }
+ if(chapterListOpen)revealCurrentChapter();
  document.title=screenTitle()+' | Care with a Compass v'+D.version;
 }
 window.addEventListener('popstate',()=>{
@@ -546,7 +649,18 @@ document.addEventListener("submit",e=>{if(e.target?.id!=="cwc-learner-form")retu
 document.addEventListener("click",e=>{
  const btn=e.target.closest("button[data-action]");if(!btn)return;
  const action=btn.dataset.action;
- if(action==="toggle-menu"){const isOpen=$('#mainNav').classList.toggle('expanded');btn.setAttribute('aria-expanded',String(isOpen));return;}
+ if(action==="toggle-menu"){
+  const isOpen=$('#mainNav').classList.toggle('expanded');
+  btn.setAttribute('aria-expanded',String(isOpen));
+  if(isOpen&&chapterListOpen)revealCurrentChapter();
+  return;
+ }
+ if(action==="clear-sources"){
+  $('#ref-search').value='';$('#ref-chapter').value='';filterReferences();$('#ref-search').focus();return;
+ }
+ if(action==="more-sources")return filterReferences(true);
+ if(action==="toggle-chapters")return setChapterList(!chapterListOpen);
+ if(action==="jump-chapter")return openChapter(Number(btn.dataset.unit));
  if(action==="open-registration")return register(btn.dataset.page);
  if(action==="close-registration")return $('#course-signup').close();
  if(action==="term"){const wasOpen=btn.getAttribute("aria-expanded")==="true";hideDefinitions();if(!wasOpen)btn.setAttribute("aria-expanded","true");return;}
@@ -560,7 +674,7 @@ document.addEventListener("click",e=>{
  if(action==="wrap")return openWrap();
  if(action==="home")return returnHome();
  if(action==="start-over")return startOverTraining();
- if(action==="switch-learner"){if(!window.confirm("Switch learner? This clears the current learner’s name, progress in all 12 chapters, saved scenarios, final assessment, planner, unsent reports and certificate from this browser. Continue?"))return;if(!clearTrainingRecords())return;window.CWC_LEARNER?.forgetLearner();window.CWC_BUDGET?.reset();state=initial();facilitatorDemoUnlocked=false;updateRoute();window.scrollTo(0,0);return render();}
+ if(action==="switch-learner"){if(!window.confirm("Switch learner? This clears the current learner’s name, progress in all 12 chapters, saved scenarios, final assessment, planner, unsent reports and certificate from this browser. Continue?"))return;if(!clearTrainingRecords())return;window.CWC_LEARNER?.forgetLearner();window.CWC_BUDGET?.reset();state=initial();facilitatorDemoUnlocked=false;chapterListOpen=false;updateRoute();window.scrollTo(0,0);return render();}
  if(action==="journey-next")return continueJourney();
  if(action==="review-lesson"){const key=moduleKey();delete state.introSeen[key];save();render();return window.scrollTo(0,0);}
  if(action==="nav")return go(btn.dataset.page);
@@ -591,11 +705,17 @@ document.addEventListener("click",e=>{
   if(!/^(10|[0-9])$/.test(score||"")){window.alert("Enter a whole-number transfer score between 0 and 10.");return;}
   state.assessment.facilitatorScore=Number(score);state.assessment.facilitatorNote=note;state.assessment.reviewer=reviewer;save();window.CWC_LEARNER?.facilitatorReviewed(report());return render();
  }
- if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.3.0_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
- if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.3.0_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
+ if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.3.1_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
+ if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.3.1_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
  if(action==="print")return window.print();
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")hideDefinitions();});
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ hideDefinitions();
+ if(chapterListOpen&&e.target?.closest?.('#chapter-list, #chapter-toggle')){
+  e.preventDefault();setChapterList(false);$('#chapter-toggle').focus({preventScroll:true});
+ }
+});
  document.addEventListener("change",e=>{
  const el=e.target,type=el.dataset.change;if(!type)return;
  if(type==="variant-select"){if(state.variants[state.caseId]!==el.value&&work(state.caseId).chosen.length&&!window.confirm("Switching starting conditions restarts this scenario. Continue?"))return render();state.variants[state.caseId]=el.value;state.caseWork[state.caseId]={step:0,chosen:[]};}

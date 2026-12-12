@@ -1,6 +1,6 @@
 # Care with a Compass
 
-**Version 11.3.0 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.3.1 · December 12, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.1) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.3.1#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
 Choose any numbered chapter from Home, or resume your most recent unfinished chapter. All chapters open without enrollment. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
@@ -8,7 +8,7 @@ Progress saves on this browser. Each of the 18 health and safety scenarios has i
 
 Home and All chapters keep progress. Start Over clears all chapters, scenarios, the final assessment, planner and pending reports while keeping enrollment. Switch Learner also removes enrollment. Both resets require confirmation. Chapter reports remain opt-in. No state continuing education, licensing or drill credit is awarded.
 
-Run these checks from the repository root.
+After editing source links or chapter citations, run `node scripts/build-references.cjs` to regenerate the directory. Then run these checks from the repository root.
 
 ```
 node tests/course-navigation.cjs
@@ -18,6 +18,14 @@ node tests/workshops-v11.cjs
 ```
 
 ## Release history
+
+### 11.3.1 · Chapter overviews, navigation and references
+
+Expand All chapters in the sidebar to open any chapter by name. On a phone, open Menu first. Expanding or closing the list preserves the current activity. The dashboard and the All chapters link above a lesson still lead to the chapter grid.
+
+Open [References](https://rstenlund1.github.io/care-with-a-compass/?page=references) from a chapter to see its sources or from Home to see the whole directory. Search by topic, agency, author or section number. External links open in a new tab.
+
+Chapters 7–12 open with a director’s responsibilities, the reasoning behind a decision and a way to observe transfer of training. The same lesson is available within each scenario. The director’s field guide contains the detailed procedures, requirements and source links, and the relevant section still opens automatically when additional support is needed. This revision leaves scoring and saved attempts intact.
 
 ### 11.3.0 · Director lessons and practice
 

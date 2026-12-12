@@ -5,6 +5,8 @@
     home:"M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z",
     school:"M2 21h20M4 21V10l8-5 8 5v11M12 5V2h5l-1 1.5L17 5h-5M9 21v-6h6v6M7 11v1m10-1v1m-5-3v1",
     family:"M2 11 12 3l10 8M4 10v10h16V10M7 17v-1a3 3 0 0 1 6 0v1m-5-6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 5a2 2 0 0 1 4 0v1m-3-5a1 1 0 1 0 2 0 1 1 0 1 0-2 0",
+    references:"M6 4h12v17l-6-4-6 4V4z",
+    external:"M13 4h7v7M20 4 10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4",
     book:"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
     lab:"M8 5h8m-5 0V3h2v2M7 5H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M12 18v3M8 21h8M7 14l3-3 3 2 4-5M14 8h3v3",
     journal:"M6 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18M11 8h6m-6 4h4M3 8h2m-2 8h2",
@@ -29,7 +31,7 @@
   // The brand mark always uses the same artwork as the course header.
   function svg(name,size=22){
     if(!Object.prototype.hasOwnProperty.call(shapes,name)){
-      return '<img class="compass-icon" src="images/compass-rose.svg?v=11.3.0" width="'+size+'" height="'+size+'" alt="">';
+      return '<img class="compass-icon" src="images/compass-rose.svg?v=11.3.1" width="'+size+'" height="'+size+'" alt="">';
     }
     return '<svg class="compass-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+shapes[name]+'"/></svg>';
   }

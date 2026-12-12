@@ -38,12 +38,12 @@ function boot(search='', records={}) {
   document:{getElementById:node,querySelector:s=>node(s.replace(/^#/,'')),querySelectorAll:()=>[],addEventListener:listen,body:node('body')}};
  context.window=context;
  vm.createContext(context);
- for (const name of ['compass-icons','v92-data','v94-lessons','v96-references','learner-services','budget-planner','v92-app']){
+ for (const name of ['compass-icons','v92-data','v94-lessons','v96-references','learner-services','budget-planner','reference-index','v92-app']){
   const file=path.join(__dirname,'../js',name+'.js');
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
  }
  return {node,context,data,messages,fire,location,html:()=>node('app').innerHTML,
-  click(action,page,chapter){fire('click',{target:{closest:s=>s==='button[data-action]'?{dataset:{action,page,chapter}}:null}})},
+  click(action,page,chapter){fire('click',{target:{closest:s=>s==='button[data-action]'?{dataset:{action,page,chapter,unit:chapter}}:null}})},
   pop(url){replace(null,null,url);fire('popstate',{})},
   from(frame,app,kind,params={},origin=location.origin){fire('message',{origin,source:node(frame).contentWindow,data:{app,kind,...params}})}};
 }
@@ -107,6 +107,73 @@ const menu=guest.html().match(/<nav id="mainNav"[^>]*>(.*?)<\/nav>/s)[1];
 assert.doesNotMatch(menu,/workshop|evidence journal|leadership lab/i);
 assert.match(menu,/All chapters/);
 assert.match(menu,/Final assessment/);
+assert.match(menu,/id="chapter-toggle"[^>]*aria-expanded="false" aria-controls="chapter-list"/);
+assert.match(menu,/id="chapter-list" aria-labelledby="chapter-toggle" hidden/);
+const jumps=[...menu.matchAll(/data-action="jump-chapter" data-unit="(\d+)"\s+aria-label="Chapter \d+, ([^"]+)"/g)];
+assert.equal(jumps.length,12);
+assert.deepEqual(jumps.map(m=>Number(m[1])),Array.from({length:12},(_,i)=>i+1));
+// Look up a source as a guest, from each lesson, and on a direct visit.
+assert.match(menu,/data-page="references"[^>]*>.*?References/s);
+const directory=boot('?page=references');
+const index=directory.context.CWC_REFERENCES;
+assert(index.length>100&&index.every(s=>s.label&&s.url.startsWith('https://')&&s.chapters.length));
+assert.equal(new Set(index.map(s=>s.url)).size,index.length);
+assert.match(directory.html(),/data-screen="references"/);
+assert.match(directory.html(),/target="_blank" rel="noopener noreferrer"/);
+for(const [,n,title] of jumps){
+ directory.click('jump-chapter',null,n);
+ directory.click('nav','references');
+ assert.equal(directory.location.search,'?page=references');
+ assert(directory.html().includes('<option value="'+n+'" selected>'+n+' · '+title+'</option>'));
+ const found=index.filter(r=>r.chapters.includes(+n));
+ assert(found.length&&directory.html().includes('id="ref-count">'+found.length+' sources'));
+ directory.pop('?chapter='+n);atChapter(directory,Number(n));
+}
+directory.click('home');directory.click('nav','references');
+assert(directory.html().includes('<option value="" selected>All chapters and resources</option>'));
+const refInput=directory.node('ref-search'),refSelect=directory.node('ref-chapter');
+const results=()=>directory.node('ref-results').innerHTML;
+function findSource(query,n=''){
+ Object.assign(refSelect,{id:'ref-chapter',value:n});
+ Object.assign(refInput,{id:'ref-search',value:query});
+ directory.fire('input',{target:refInput});
+}
+findSource('BED BUGS','12');
+assert.match(results(),/epa.gov/);
+assert.match(results(),/bed bug signs/);
+refSelect.value='1';directory.fire('change',{target:refSelect});
+assert.match(results(),/No matching sources/);
+findSource('§ 101229','3');assert.match(results(),/Providing Care and Supervision/);
+findSource('Daffron','4');assert.match(results(),/Planning programs for adult learners/);
+findSource('PayByTown','0');assert.match(results(),/Tuition planner|Price methodology/);
+directory.click('clear-sources');
+assert(refInput.focused&&refSelect.value===''&&refInput.value==='');
+assert.equal((results().match(/<li>/g)||[]).length,20);
+directory.click('more-sources');
+assert.equal((results().match(/<li>/g)||[]).length,40);
+console.log('PASS • References opens from all 12 chapters and supports guest access, filters, search, clear, paging and Back.');
+
+
+const drawer=boot('');
+const initialMarkup=drawer.html(),initialURL=drawer.location.search;
+drawer.click('toggle-chapters');
+assert.equal(drawer.node('chapter-list').hidden,false);
+assert.equal(drawer.node('chapter-toggle')['aria-expanded'],'true');
+assert.equal(drawer.html(),initialMarkup);assert.equal(drawer.location.search,initialURL);
+for(const [,n,title] of jumps){
+ assert(guest.html().includes('<strong>'+title+'</strong>'));
+ drawer.click('jump-chapter',null,n);atChapter(drawer,Number(n));
+ const list=drawer.html().split('<ol id="chapter-list"')[1].split('</ol>')[0];
+ assert(list.includes('aria-label="Chapter '+n+', '+title+'" aria-current="page"'));
+ assert.equal((list.match(/aria-current="page"/g)||[]).length,1);
+ const sameFrame=drawer.html(),sameURL=drawer.location.search;
+ drawer.click('toggle-chapters');assert.equal(drawer.node('chapter-list').hidden,true);
+ drawer.click('toggle-chapters');assert.equal(drawer.node('chapter-list').hidden,false);
+ assert.equal(drawer.html(),sameFrame);assert.equal(drawer.location.search,sameURL);
+}
+drawer.fire('keydown',{key:'Escape',target:{closest:()=>true},preventDefault(){}});
+assert(drawer.node('chapter-toggle').focused&&drawer.node('chapter-list').hidden);
+console.log('PASS • Sidebar expands in place, opens 12 named chapters, marks the active item and returns focus on Escape.');
 assert.deepEqual([...guest.html().matchAll(/class="utility-button[^"]*" data-action="([^"]+)"/g)].map(m=>m[1]),['home','start-over','switch-learner']);
 guest.click('start-training');
 atChapter(guest,1);
@@ -256,6 +323,10 @@ for(const [n,id] of [[12,'bugs'],[7,'quake'],[12,'bugs']]){
  mixed.click('home');
  assert(mixed.html().includes('Resume Chapter '+n));
 }
+mixed.click('toggle-chapters');
+mixed.click('jump-chapter',null,'12');
+assert.equal(iframe(mixed).searchParams.get('case'),'bugs');
+assert.equal(iframe(mixed).searchParams.get('resume'),'1');
 assert.equal(mixed.data.get(workshops),JSON.stringify(multi));
 returning.click('home');
 returning.context.confirm=()=>false;

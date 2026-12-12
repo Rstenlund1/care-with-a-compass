@@ -59,16 +59,16 @@ function termButton(term,def,full=term){
 }
 const glossaryBox='<div class="glossbox" id="glossary" role="region" aria-label="Glossary definition" tabindex="-1" hidden></div>';
 function progress(ch,v,hint,reflecting=false,started=false){return `<section class="chapterprogress" aria-label="Chapter ${ch} progress"><div class="progressline"><span>Lesson progress</span><span>${v===100?'Complete':reflecting?'Reflection':v===0&&!started?'Ready to begin':'In progress'}</span></div><div class="bar" role="progressbar" aria-label="Chapter ${ch} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><div class="fill" style="width:${v}%"></div></div><p class="progresshint">${v===100?'Lesson complete.':reflecting?'Compare your reflection with the example to finish this chapter.':hint}</p></section>`}
-function guide(ch,entries){
+function guide(ch,entries,renderBody=null){
  if(!entries.length)return '';
  return '<section class="director-guide" id="chapter-study-guide" aria-label="Director field guide">'+
-  '<div class="director-guide-heading"><div><h2>Director\'s field guide</h2><p>Explore these practical principles whenever you need them.</p></div><span class="director-guide-count">'+entries.length+' topics</span></div>'+
+  '<div class="director-guide-heading"><div><h2>Director\'s field guide</h2><p>'+(renderBody?'Open a topic for procedures, licensing requirements and sources.':'Explore these practical principles whenever you need them.')+'</p></div><span class="director-guide-count">'+entries.length+' topics</span></div>'+
   '<div class="director-guide-topics">'+entries.map((item,i)=>
    '<details class="study-topic" id="studytopic-'+ch+'-'+i+'" name="director-guide-'+ch+'">'+
    '<summary><span class="study-topic-number">'+String(i+1).padStart(2,'0')+'</span>'+
    '<span class="study-topic-title">'+esc(item.title)+'</span>'+
    '<span class="study-topic-chevron" aria-hidden="true">⌄</span></summary>'+
-   '<div class="study-topic-body"><p>'+esc(item.body)+'</p></div></details>').join('')+'</div>'+
+   '<div class="study-topic-body">'+(renderBody?renderBody(item):'<p>'+esc(item.body)+'</p>')+'</div></details>').join('')+'</div>'+
   '</section>';
 }
 

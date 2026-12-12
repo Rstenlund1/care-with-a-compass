@@ -1,8 +1,20 @@
 /* Director lessons. Inline references use the source indices in each matching case. */
 window.CompassDirectorLessons={
   "disaster": {
-    "subtitle": "Prepare every shift for earthquakes, wildfire and utility failures. Decide when to move, how to account for each child and what the center needs before care can continue.",
-    "opening": "Ask the teacher who closes your center to show you how she would get everyone to the backup shelter. She knows the address. The van keys are in your office, the office is locked and you went home an hour ago. As director, how would you catch that problem before the next emergency?",
+    "subtitle": "How a director maintains supervision and continuity of care during an earthquake, a wildfire or a prolonged power outage.",
+    "overview": {
+      "paragraphs": [
+        "An earthquake, a wildfire and a prolonged power outage may require three entirely different responses from the same staff. In each case, your responsibility as director extends well beyond the initial danger. The children still need supervision, access to medication, a way to communicate and a safe return to an authorized adult. A decision that moves the children out of harm’s way can also separate them from the people, equipment and information they depend on.",
+        "An emergency plan can look complete from the director’s office and be impossible to carry out from the closing classroom. Consider a teacher who knows the address of the alternate shelter and has practiced the route. The keys to the van are in your locked office, and you left an hour ago. How much more training on the route would solve that problem? The teacher knew what to do. You had given her a responsibility without giving her the means to carry it out.",
+        "California’s emergency planning requirements address that very issue. By January 1, 2027, licensed programs must have a plan that covers access to keys during evacuation, alternate locations, family communication and {{reunification}}, among other responsibilities. The director needs to consider how those arrangements will work on every shift, including when a substitute is in charge ([[quake:0|Cal. Health & Safety Code § 1596.868]] and [[quake:5|CDSS, 2026, pp. 5–6]])."
+      ],
+      "transfer": "One way to assess {{transfer of training}} is to observe the next drill from the back of the group. Can the closing staff account for each child using the current {{attendance roster}}, locate the supplies and explain how a child who uses a communication device will make their needs known? After correcting a problem, observe the same task again on a different shift ([[quake:4|Head Start, Active Supervision]] and [[evaluation|CDC, 2024]]).",
+      "heading": "How long can the center continue to provide care?",
+      "application": [
+        "The answer depends on what the children need and which services the center can still provide. A power outage may leave the building intact while interrupting refrigeration, the water supply and the charging of assistive devices. A three-day supply of drinking water does very little for a child whose only means of communicating will lose power in an hour.",
+        "California requires planning for at least 72 hours of {{self-reliance}}. That planning period tells you how far ahead to prepare. Conditions at the center and directions from emergency responders determine whether it is safe to remain there. When you review the plan with staff, identify what is likely to fail first and how long it would take to move the group safely if necessary ([[power:0|§ 1596.868(a)]] and [[power:1|UCSF, Emergency Checklist for Children with Special Needs]])."
+      ]
+    },
     "topics": [
       {
         "id": "quake",
@@ -69,8 +81,20 @@ window.CompassDirectorLessons={
     "sample": "Our closing lead can get the van keys only when I am on site. Today I will arrange secure access for every shift. Tomorrow I will watch the closing lead retrieve the keys and locate the current roster while another qualified adult covers the group. I will record the result and retest any missed step."
   },
   "safety": {
-    "subtitle": "Set the rules for pickup, tell families when they can return after an emergency and decide when a trip can leave.",
-    "opening": "At 5:15, a teacher calls you about a change in pickup. The office closed at five. The teacher has yesterday’s list and the parent says the office approved the change this morning. As director, you have two decisions to make. Who can take the child today? What should your closing staff have in hand tomorrow?",
+    "subtitle": "How directors manage the transfer of responsibility for a child at pickup, during emergency reunification and on a trip.",
+    "overview": {
+      "paragraphs": [
+        "The last few minutes of a child’s day deserve as much attention as the first few. Until someone authorized to take the child accepts responsibility, the center must continue to provide supervision. As director, you decide how staff will verify who may leave with each child, document the transfer and account for the children who remain in care ([[pickup:3|Cal. Code Regs., tit. 22, §§ 101229 and 101229.1]]).",
+        "Knowing an adult’s name, recognizing that person at the door and having permission to release a child to that person are three different things. A parent may name a neighbor as the first {{emergency contact}} because she lives nearby and speaks the family’s language. The same parent may have reasons for limiting {{pickup authorization}} to two relatives. California’s identification and emergency information form gives families a separate place to make each decision ([[pickup:0|CDSS, LIC 700]]).",
+        "The director also controls whether the information reaches the people who need it. Suppose a parent submits a change at noon. The office updates the file, but the teacher who closes the center still has yesterday’s list. Both employees can truthfully say they followed the written procedure. The procedure never assigned anyone to replace the old list."
+      ],
+      "transfer": "To check for {{transfer of training}}, follow a fictional change in permission through the center after the training session. Come back after the office closes and have the closing teacher show you which record governs the release. Ask how the teacher would resolve a discrepancy while keeping the child supervised. What you learn may lead you to revise the procedure itself ([[evaluation|CDC, 2024]]).",
+      "heading": "Permission to travel and responsibility for supervision",
+      "application": [
+        "On a field trip, a parent’s permission for the child to travel leaves the center responsible for the child throughout the trip. If a different vehicle arrives, the seating arrangement you approved may no longer work. The trip lead needs authority to delay departure while staff verify the driver, vehicle, available restraints and supervision for the children who are waiting ([[ride:0|Cal. Code Regs., tit. 22, § 101225]]).",
+        "The same distinction matters during {{reunification}}. When police advise that families may return to the area, that answers a question about access. You still have to determine whether staff are ready to resume pickup under the center’s plan, notify families and verify each release. A message that says “the area is open” can leave a parent guessing whether the center is ready for them ([[alert:0|Cal. Health & Safety Code § 1596.868(a)(8)]])."
+      ]
+    },
     "topics": [
       {
         "id": "pickup",
@@ -137,8 +161,20 @@ window.CompassDirectorLessons={
     "sample": "Our office manager will flag temporary pickup changes with their expiration dates. The closing lead will check them against the current record at shift change. Tomorrow I’ll ask the closer to walk me through an expired permission using a fictional file."
   },
   "health": {
-    "subtitle": "Set rules for meal substitutions, catch medication errors and coordinate your center’s response when children get sick.",
-    "opening": "Your cook calls in sick. The person covering lunch asks, “Who can approve a different roll?” Ask two people on your team. If they give you different answers, you’ve found a gap you can fix before a child gets hurt. As director, decide who can stop service, what they need to check and who can clear the change.",
+    "subtitle": "How a director protects children when meals, medication instructions or a child’s health change during the day.",
+    "overview": {
+      "paragraphs": [
+        "A child’s health information is only as useful as the decisions it informs. The family may have provided a complete allergy history, the physician may have written clear instructions and the director may have reviewed every page. The person who actually serves lunch still needs to know which food the child can safely eat. Part of your responsibility as director is to make sure that information reaches the person making the decision, including the person covering a break.",
+        "Food service and medication administration illustrate why this matters. A kitchen employee may consider two brands of bread interchangeable. A parent of a child with a sesame allergy has a very different basis for comparison. California requires centers to avoid serving a food identified as an allergen in the child’s record. Staff need to check the product that arrived, account for possible {{cross-contact}} and have a safe alternative available ([[meal:3|Cal. Code Regs., tit. 22, § 101227]] and [[meal:0|FDA, Food Allergy Labels]]).",
+        "California’s 2026 change extended the medication requirements beyond inhaled medications ([[med:2|CDSS, 2026, pp. 2–3]]). The {{written authorization}} from the parent and instructions from the health care provider serve different purposes. A director can arrange for clarification when instructions conflict and make sure each shift knows that a routine dose is on hold. Deciding what dose the provider probably intended is outside the director’s role. An emergency requires prompt action under the child’s emergency plan ([[med:0|Cal. Health & Safety Code § 1596.798]] and [[med:3|Cal. Code Regs., tit. 22, § 101226]])."
+      ],
+      "transfer": "You can observe {{transfer of training}} at the next meal. Ask the person covering lunch to trace an approved substitution from the package to the child’s plate. Watch what happens when the food changes hands. A shared serving spoon can undo the care that went into selecting the food ([[meal:1|CDC, Food Allergies]] and [[evaluation|CDC, 2024]]).",
+      "heading": "An illness in one classroom can affect the entire center",
+      "application": [
+        "When a child becomes ill, arranging pickup addresses only part of the problem. Someone must care for the child in the {{isolation area}} while someone else continues supervising the group. If the same employee appears on both assignments, the staffing problem existed before the child became ill ([[sick:3|Cal. Code Regs., tit. 22, § 101226.2]]).",
+        "When several families call, the time each child first became ill may tell you more than the order in which the calls arrived. Record what families report, distinguish estimates from observations and check public health and licensing duties promptly. An accurate timeline helps the people investigating an illness without committing the center to a conclusion about its cause ([[sick:5|Cal. Code Regs., tit. 22, § 101212]])."
+      ]
+    },
     "topics": [
       {
         "id": "meal",
@@ -205,8 +241,20 @@ window.CompassDirectorLessons={
     "sample": "I’ll put a substitution check on the delivery sheet. The kitchen lead will record the package checked, the approved alternative and what was served. On Friday I’ll ask our relief cook to walk me through a sample delivery and revise any step that still requires a call to the regular cook."
   },
   "infants": {
-    "subtitle": "Plan safe naps, arrange relief when a caregiver is overwhelmed and help staff act promptly when a child discloses abuse.",
-    "opening": "It’s 8 a.m. A baby arrives asleep, a teacher calls out sick and the person who usually opens the office has the only key to the staff files. Which parts of your safety plan still work? As director, walk through an ordinary shift with the people who will cover it. See what they can find, what they can do and where they have to wait for you.",
+    "subtitle": "How directors organize infant supervision, support caregivers under stress and protect a staff member’s ability to report suspected abuse.",
+    "overview": {
+      "paragraphs": [
+        "An infant cannot tell you that no one was watching while the teacher answered the door. A young child who can tell you about something frightening may do so only once, to the one adult the child trusts. Both children depend on the judgment of the adult who is present. As director, you influence what that adult can do long before anyone calls your office.",
+        "Consider the difference between a sleep record and the supervision it describes. At a California infant care center, staff must observe sleeping infants by sight and sound continuously. They must also conduct and document a {{physical sleep check}} every 15 minutes. A completed record can tell you who made the last check. To learn what happens between checks, observe the room while another infant arrives, a parent asks a question or a teacher takes a break ([[sleep:1|Cal. Code Regs., tit. 22, § 101429]]).",
+        "Your response to a caregiver who asks for help also affects infant safety. Persistent crying can overwhelm even an experienced caregiver. If asking for relief brings criticism or no one comes, what is that employee likely to do the next time? Preventing {{abusive head trauma}} includes making it possible to ask early, providing {{qualified relief}} and confirming that another adult has actually taken responsibility for the infant ([[cry:0|CDC, Preventing Abusive Head Trauma]] and [[cry:6|Cal. Code Regs., tit. 22, § 101416.5]])."
+      ],
+      "transfer": "To assess {{transfer of training}}, observe an ordinary shift change a week after staff rehearse a handoff. Listen for the receiving teacher to identify the children in their care and explain what needs attention next. Check whether the person providing relief can take over without leaving another group short of supervision ([[evaluation|CDC, 2024]]).",
+      "heading": "When a teacher has a duty to act independently",
+      "application": [
+        "Staff members often come to a director for permission to act. That habit can delay a required report of suspected child abuse. A {{mandated reporter}} who knows or reasonably suspects abuse or neglect must report to an authorized agency. Telling you about the concern does not fulfill that duty. Your approval cannot be a condition of making the report ([[tell:4|Cal. Penal Code § 11166]]).",
+        "You can arrange coverage so the teacher can call privately, protect the child and attend to the center’s separate licensing responsibilities. If a child has already spoken to a teacher, resist the temptation to have the child repeat the account for your benefit. Document what each adult actually heard or observed and leave the investigation to the appropriate agency ([[tell:3|California POST, Child Abuse and Neglect]] and [[tell:5|Cal. Code Regs., tit. 22, § 101212]])."
+      ]
+    },
     "topics": [
       {
         "id": "sleep",
@@ -273,8 +321,20 @@ window.CompassDirectorLessons={
     "sample": "Our substitutes rely on the lead teacher’s phone to see the last sleep check. I’ll put a secure paper backup in the room, walk both shifts through it and observe a handoff on Friday to see whether each teacher can identify the next check time."
   },
   "premises": {
-    "subtitle": "Plan for the moment a familiar space becomes unsafe. Decide who can stop an activity, where the children will go and what your team must verify before they return.",
-    "opening": "Your opening teacher checked the yard at 7 a.m. At 9, a contractor came through the pool gate. The preschool class is lining up for recess. Would you send them outside on the strength of that morning’s check? As director, you decide when staff need to take a second look and who covers the children while they do.",
+    "subtitle": "How a director evaluates changes to the physical environment and decides when children can safely use a space again.",
+    "overview": {
+      "paragraphs": [
+        "The safety of a child care center changes throughout the day. A walkway that is clear before opening may become a delivery route during drop-off. A gate that latched when the first teacher arrived may have been propped open for maintenance. A director who reviews only the opening checklist will miss both changes. Your role is to decide when staff need to take a second look and who can interrupt an activity while they do.",
+        "California’s center regulations address the condition of the premises, children’s access to pools and the storage of hazardous materials. The way you assign staff can determine whether those protections hold up during a busy shift. If the teacher responsible for supervising a group is also expected to leave the group to inspect the yard, you have created a second hazard in the process of checking the first ([[water:1|Cal. Code Regs., tit. 22, § 101238]] and [[lot:1|§ 101229]]).",
+        "At arrival, the physical layout can make it difficult for families and teachers to tell who has accepted responsibility for a child. A greeter may wave to a family across the parking lot while the teacher inside is helping another child. The {{arrival handoff}} requires contact with staff. The adult bringing the child remains until staff accept the child, then signs the child in. Watch an actual arrival to see whether your entrance makes that sequence clear to everyone involved ([[lot:0|Cal. Code Regs., tit. 22, § 101226.1]])."
+      ],
+      "transfer": "One way to evaluate {{transfer of training}} is to return during the busiest part of the day. Observe how the team handles a change in the usual route. Can a substitute identify where the children should go, who stays with them and who can clear the area for use again? Discuss what staff saw from their positions. Their view may be very different from yours ([[evaluation|CDC, 2024]]).",
+      "heading": "Who decides when the area can reopen?",
+      "application": [
+        "A contractor can tell you that a pool gate has been repaired. The center still needs a {{reopening check}}. Have the assigned person test whether the gate closes and latches, inspect the rest of the barrier and tell the teachers directly when the yard is available. Treat a contractor’s visit as a reason to check the gate again before the next group goes outside ([[water:2|CDSS, Drowning Prevention]]).",
+        "The same reasoning applies after an injury. While one adult provides care, others must supervise the group and keep children away from the affected area. A surface may look clean before a disinfectant has had the necessary {{contact time}}. Your procedures should identify who is trained to handle the cleanup and what that person must verify before children return ([[spill:1|CDC, Cleaning and Disinfecting in Early Care and Education]] and [[spill:2|Cal/OSHA § 5193]])."
+      ]
+    },
     "topics": [
       {
         "id": "water",
@@ -342,8 +402,21 @@ window.CompassDirectorLessons={
     "sample": "Our delivery driver sometimes arrives during drop-off. The greeter will direct families to the clear side path while I contact the driver. Teachers stay with their groups. I will walk the regular route before reopening it and confirm a new delivery window with the vendor."
   },
   "pests": {
-    "subtitle": "Set a pest prevention routine, coach staff through a discovery and decide when to involve families, public health or a licensed professional.",
-    "opening": "Your opening cook spots a gap under the pantry door. The landlord says he fixed it last week. Who checks the repair, and what happens to breakfast while your team checks the food? The answer depends on decisions you make long before the cook calls.",
+    "subtitle": "How directors prevent pest problems, evaluate reports from staff and protect children and families while the center responds.",
+    "overview": {
+      "paragraphs": [
+        "A child care center can be spotless and still have a problem with head lice or bed bugs. When a director assumes that poor housekeeping is the cause, that assumption can influence everything from what teachers say to a family at pickup to whether a child is allowed to return. Your responsibility is to understand how the pest spreads, address the conditions you can control and protect the dignity of the children in your care ([[lice:5|CDC, About Head Lice]], [[bugs:6|EPA, Bed Bug Myths]] and [[lice:1|Cal. Code Regs., tit. 22, § 101223]]).",
+        "The approach you take depends on the pest. Head lice spread primarily through direct hair contact. Bed bugs can travel on belongings and settle near places where people rest. Rodents take advantage of openings in a building and access to food, water and shelter. What would a routine classroom cleaning tell you about how often children press their heads together at the dress-up mirror, where staff pile coats at nap time or how a mouse got into the pantry? Each concern calls for a different kind of prevention ([[lice:0|CDPH, 2026]], [[bugs:0|EPA, Bed Bugs in Public Places]] and [[rodent:3|CDC, Rodent Control]]).",
+        "Consider what happens when a teacher finds a bed bug on a child’s backpack. Even a correct identification cannot establish where the insect came from or whether the center has an infestation. You can preserve the specimen, record the location in a {{sighting log}}, inspect nearby storage and speak privately with the family. Telling other parents which child owned the bag can lead to teasing and does nothing to establish where the insect came from ([[bugs:1|EPA, Bed Bugs in Schools]])."
+      ],
+      "transfer": "To evaluate {{transfer of training}}, ask the opening and closing teachers separately what they would do with the same report. A week later, follow an actual maintenance concern from the employee who reported it to the person who verified the correction. If the trail ends at “I told the director,” you have learned something important about your own follow-up procedure ([[evaluation|CDC, 2024]]).",
+      "heading": "Build a prevention routine your staff can follow",
+      "application": [
+        "California requires center licensees to take measures to keep the facility free of insects and rodents ([[rodent:0|Cal. Code Regs., tit. 22, § 101238(a)]]). An {{integrated pest management}} plan gives each employee a role in that work. The cook inspects deliveries, teachers check how belongings are stored and the closer checks for food and water left out overnight. Use the state’s [[rodent:7|planning template for child care centers]] to decide who records concerns, who acts on them and who checks the results.",
+        "Suppose the cook reports daylight under the pantry door on Monday. Maintenance marks the repair complete on Tuesday. On Wednesday, the cook can still see daylight. The work order tells you that someone responded. The cook’s observation tells you that the opening remains. Reopen the request, check adjacent storage and verify the repair with the cook before closing it again.",
+        "The evidence also determines when a concern extends beyond the center. A private conversation with one family about head lice serves a different purpose from reporting a suspected {{outbreak}} involving two or more children. California specifically includes head lice in the licensee’s duty to report such outbreaks to the local health officer ([[lice:4|Cal. Code Regs., tit. 22, § 101212(g)(1)]])."
+      ]
+    },
     "topics": [
       {
         "id": "lice",
@@ -407,16 +480,6 @@ window.CompassDirectorLessons={
       }
     ],
     "reflection": "Think of one place in your center where a pest could enter or spread. What will you change, who will check it while you are away and what evidence will tell you the change worked?",
-    "sample": "Our closing teacher found crumbs and daylight under the pantry door. I’ll arrange a door repair and add a shelf check to the closing routine. The opening cook will check for fresh signs before stocking food. My assistant will compare both logs on Friday and call me immediately if another sign appears.",
-    "routine": {
-      "id": "rodent",
-      "heading": "Build a prevention routine your staff can follow",
-      "paragraphs": [
-        "California’s [[0|center maintenance rule]] requires the licensee to take steps to keep insects and rodents out. Walk the building with the people who open it, serve meals and close it. Ask each person to show you where pests could enter, find food or hide. Use the [[7|state’s pest management plan template]] to give each area a lead and a backup.",
-        "Here’s how that could work at your center. The opener checks the pantry door and food shelves. Teachers check cubbies and nap areas as they set up. The closer checks for crumbs, standing water and uncovered trash. Give everyone the same place to record a concern, who will address it and when you’ll check again.",
-        "On Monday, the cook records the gap and you request a repair. On Tuesday, maintenance marks the job complete. On Wednesday, the opener still sees daylight under the door. Reopen the work order, check the adjacent storage area and have the opener confirm the repair with you. That last check tells you whether the problem is actually fixed."
-      ],
-      "terms": {}
-    }
+    "sample": "Our closing teacher found crumbs and daylight under the pantry door. I’ll arrange a door repair and add a shelf check to the closing routine. The opening cook will check for fresh signs before stocking food. My assistant will compare both logs on Friday and call me immediately if another sign appears."
   }
 };
