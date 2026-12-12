@@ -92,7 +92,7 @@ function display(){
  const step=ans?n-1:n;
  const intro=back+`<div class="steps" aria-hidden="true">${labels.map((_,i)=>`<span class="${i<n?'done':i===n?'current':''}"></span>`).join('')}</div><span class="label">Decision ${step+1} of 6 &nbsp; / &nbsp; ${ans?'Feedback':labels[step]}</span><h1>${esc(c.title)}</h1>`;
  if(ans){
-  const result=last.stop?'Safety stop':last.grade===3?'Sound decision':last.grade===2?'Safe, with a trade-off':last.grade===1?'One step is missing':'Reconsider this choice';
+  const result=last.stop?'Safety stop':last.grade===3?'Sound decision':last.grade===2?'Safe, with a trade-off':last.grade===1?'Partly effective':'Reconsider this choice';
   page(intro+`<section class="panel flag ${last.stop?'fail':last.grade===3?'ok':''}"><div class="row"><h2>${result}</h2><strong>${last.grade} / 3</strong></div>
   <div class="quote">${esc(last.selected)}</div><p>${esc(last.why)}</p>
   ${last.grade!==3?`<div class="tip"><h3>A stronger response</h3>${esc(last.better)}</div>`:''}
@@ -107,7 +107,7 @@ function display(){
  <div class="answers">${d.order.map((ix,j)=>btn('pick','<span aria-hidden="true">'+String.fromCharCode(65+j)+'</span>'+esc(d.choices[ix][0]),'',j)).join('')}</div>
  ${fold(guided?'Coaching for this step':'Need a hint?',esc(d.hint),'advice',guided)}
  </section>${fold('Case lesson and sources','<p>'+esc(c.principle)+'</p>'+refs(c.links))}
- <p class="fine">Your choices shape the next scene. Hints are free. You can leave and resume on this device.</p>`);
+ <p class="fine">Your choices shape the next scene. Hints won’t lower your score. Resume any time on this device.</p>`);
 }
 function review(s,c,back){
  const stop=s.log.at(-1).stop,weak=s.log.find(v=>v.grade<3);

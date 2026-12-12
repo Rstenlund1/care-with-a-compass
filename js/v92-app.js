@@ -16,6 +16,8 @@ const navIcons={overview:"⌂",chapters:"◫",cases:"◈",staff:"♟",evidence:"
 function initial(){return {page:"overview",caseId:"pickup",variants:{pickup:"afternoon",hospital:"midday",staff:"open"},caseWork:{},evidence:{},evidenceReviewed:false,staffing:{plan:"minimum",disruption:"none",wage:23,attendance:1,qualifiedTeachers:1,window:"during",staffWeeklyHours:40,activeTab:"coverage"},simulationMode:"random",completedSimulations:{guided:false,random:false},assessment:{diagnostic:{},capstone:{},transfer:"",name:"",submitted:false,facilitatorScore:null,facilitatorNote:"",reviewer:""},menu:false,introSeen:{},sequence:{staffCompleted:false,staffTouched:false},orderSeed:Math.floor(Math.random()*2147483647)};}
 function restore(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"null");if(!raw||typeof raw!=="object")return initial();const z=initial();return {...z,...raw,variants:{...z.variants,...raw.variants},caseWork:raw.caseWork||{},completedSimulations:{...z.completedSimulations,...raw.completedSimulations},orderSeed:Number.isFinite(raw.orderSeed)?raw.orderSeed:z.orderSeed,introSeen:raw.introSeen||{},sequence:{...z.sequence,...raw.sequence},evidence:raw.evidence||{},staffing:{...z.staffing,...raw.staffing,...(!raw.sequence?.staffTouched?{attendance:1,disruption:"none"}:{})},assessment:{...z.assessment,...raw.assessment,diagnostic:raw.assessment?.diagnostic||{},capstone:raw.assessment?.capstone||{}}};}catch(e){return initial();}}
 let state=restore();
+// Launch on the dashboard. Explicit page, case and lesson links still take priority.
+state.page="overview";
 let pendingChapterJump=null; // Navigation-only preview, never grants completion credit.
 try{const direct=new URLSearchParams(window.location.search);const requested=direct.get("case");if(requested&&D.cases.some(c=>c.id===requested)){state.caseId=requested;state.page="cases";}const page=direct.get("page");if(page&&pages.includes(page))state.page=page;const chapter=Number(direct.get("chapter"));if(Number.isInteger(chapter)&&chapter>=1&&chapter<=6){pendingChapterJump=chapter;state.page="chapters";}}catch(e){}
 const $=sel=>document.querySelector(sel);
@@ -171,7 +173,7 @@ function overview(){
  <section class="next-lesson"><div class="next-copy"><div class="next-tag"><i></i> Up next${target==='chapters'&&prog.done<6?' &nbsp; / &nbsp; Chapter '+ix+' of 6':''}</div><h2>${esc(title)}</h2><p>${esc(desc)}</p>
  <div class="next-buttons">${hButton('start-training',action+' &nbsp; →','primary-light')}<button type="button" data-action="go-chapters">Browse lessons</button></div></div>
  <img src="images/${photo}.webp" alt="An early childhood classroom from the leadership course"></section>
- <section class="shelf"><div class="shelf-head"><div><h2>Workshop library</h2><p>Choose one scenario or run a class of three. No sign-in required.</p></div><a href="workshops.html">View all <span aria-hidden="true">→</span></a></div>
+ <section class="shelf"><div class="shelf-head"><div><h2>Workshop library</h2><p>Try one scenario or run all three in a class. No sign-in required.</p></div><a href="workshops.html">View all <span aria-hidden="true">→</span></a></div>
  ${workshop.run?.id&&workshop.run.mode!=='end'?'<a class="resumeCase" href="workshops.html?resume=1">Continue your workshop &nbsp; →</a>':''}
  <div class="workshop-list">${library.map(([key,title,topics,img],i)=>`<a href="workshops.html?class=${key}"><img src="images/${img}.webp" alt="" loading="lazy"><span><b>${title}</b><small>${topics}</small></span><i aria-hidden="true">›</i></a>`).join('')}</div></section>
  <div class="actions">${window.CWC_LEARNER?.certificateAction(state,courseReady(),allCasesDone())||''}</div>
@@ -183,7 +185,7 @@ function overview(){
 function chaptersView(){
  const p=courseProgress();
  return `<div class="section-top"><div><div class="kicker">01 · Learning chapters</div><h2>Leadership lessons</h2><p>Choose a lesson or continue where you left off.</p></div><span class="pill neutral" id="chapterCompletedCount" aria-live="polite">${p.done}/6 completed</span></div>
- \n <div class="chapter-embed-wrap"><iframe id="chaptersFrame" class="chapter-frame" src="chapters.html?embedded=1&v=11.0.0&build=audit-reconciliation${pendingChapterJump?"&chapter="+pendingChapterJump:""}" loading="eager" title="Six learning chapters for new supervisors and directors"></iframe></div>`;
+ \n <div class="chapter-embed-wrap"><iframe id="chaptersFrame" class="chapter-frame" src="chapters.html?embedded=1&v=11.0.0&build=staff-workshops${pendingChapterJump?"&chapter="+pendingChapterJump:""}" loading="eager" title="Six learning chapters for new supervisors and directors"></iframe></div>`;
 }
 function caseConditions(c,w){
  const out={safety:"Under review",coverage:"Under review",family:"Under review",evidence:"Not yet reviewed",finance:"Not reviewed"};
@@ -203,8 +205,8 @@ function caseStage(c,index){
 }
 function casesView(){
  return `<section class="panel" aria-label="Applied leadership simulations">
- <iframe id="consequenceLabFrame" src="consequence-lab.html?v=11.0.0&build=audit-reconciliation&embedded=1" title="Applied leadership simulations" loading="eager" style="width:100%;height:1000px;border:0;background:#f2f0f5;border-radius:12px"></iframe>
- <div class="actions"><a href="consequence-lab.html?v=11.0.0&build=audit-reconciliation" target="_blank" rel="noopener noreferrer">Open simulator in a larger window</a></div></section>`;
+ <iframe id="consequenceLabFrame" src="consequence-lab.html?v=11.0.0&build=staff-workshops&embedded=1" title="Applied leadership simulations" loading="eager" style="width:100%;height:1000px;border:0;background:#f2f0f5;border-radius:12px"></iframe>
+ <div class="actions"><a href="consequence-lab.html?v=11.0.0&build=staff-workshops" target="_blank" rel="noopener noreferrer">Open simulator in a larger window</a></div></section>`;
 }
 function guidedCasesView(){
  const c=getCase(state.caseId),w=work(c.id),finished=w.step>=c.stages.length,variant=selectedVariant(c);
