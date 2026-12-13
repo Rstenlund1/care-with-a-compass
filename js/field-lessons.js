@@ -42,28 +42,26 @@ function topic(t){
 }
 function example(t){
  const e=t.example;
- return `<p>${esc(e.situation)}</p><p><strong>What you do as director</strong></p><p>${esc(e.action)}</p><p>${esc(e.reason)}</p>`;
+ return `<p>${esc(e.situation)}</p><p><strong>Your next step</strong> · ${esc(e.action)}</p><p>${esc(e.reason)}</p>`;
 }
 function content(g){
  const l=lessons[g.key],ch=window.CWC_WORKSHOPS.indexOf(g)+7;
- const deeper=`<details class="deeper-lesson"><summary><span class="deeper-lesson-kicker">Go deeper · leadership in practice</span>
- <span class="deeper-lesson-title">How would you lead your team?</span></summary>
+ const deeper=`<details class="deeper-lesson"><summary><span class="deeper-lesson-kicker">Go deeper</span>
+ <span class="deeper-lesson-title">Three decisions you can rehearse with your team</span></summary>
  <div class="deeper-lesson-body">${l.topics.map(t=>'<h3>'+esc(window.CWC11.cases[t.id].topic)+'</h3>'+example(t)).join('')}
  <p class="deeper-lesson-reflection"><strong>Director’s reflection</strong> ${esc(l.reflection)}</p></div></details>`;
  const guide=UI.guide(ch,l.topics.map(t=>({title:window.CWC11.cases[t.id].topic,topic:t})),
-  ({topic:t})=>'<h3>'+esc(t.heading)+'</h3>'+instructions(t)+'<p><strong>'+esc(t.check)+'</strong></p>');
+  ({topic:t})=>'<h3>'+esc(t.heading)+'</h3>'+instructions(t)+'<p class="guide-check"><strong>Ask your team</strong> · '+esc(t.check)+'</p>' );
  return overview(l)+deeper+guide;
 }
 function sources(g){
  const refs=new Map([[evaluation[1],evaluation]]);
  for(const c of g.items)for(const item of c.links)if(!refs.has(item[1]))refs.set(item[1],item);
- return `<details><summary>Course readings, California rules and references</summary>
- <p class="meta">Check which rules apply to your license, the children in your care and the date of the scenario. The examples show how a director might apply those rules and professional recommendations.</p>
- <ul>${Array.from(refs.values(),item=>'<li>'+link(item)+'</li>').join('')}</ul></details>`;
+ return UI.sources(window.CWC_WORKSHOPS.indexOf(g)+7,Array.from(refs.values()));
 }
 function reminder(g,id,staffing,links){
  const t=lessons[g.key].topics.find(t=>t.id===id);
- if(staffing)return `<h3>Who will still be supervising?</h3><p>Take the person leaving the room out of your count. Check the ages and number of children against the rule for this setting. Confirm who can see and supervise every child and who has accepted the handoff. If coverage falls short, arrange relief before releasing anyone.</p><p>${links.map(x=>link(x)).join(' · ')}</p>`;
+ if(staffing)return `<h3>Who will still be supervising?</h3><p>Count the qualified adults who would stay with the children. Check the rule for this group’s ages and setting. Who has agreed to take over, and can the adults who remain supervise every child? Arrange relief first if the group needs another adult.</p><p>${links.map(x=>link(x)).join(' · ')}</p>`;
  return topic(t)+'<details class="v8-worked-example"><summary>A director’s approach</summary>'+example(t)+'</details>';
 }
 window.CompassFieldLessons={content,sources,reminder};

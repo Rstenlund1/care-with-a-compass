@@ -2,7 +2,7 @@
 'use strict';
 const access=window.CWC_ACCESS;
 if(!access?.active())return;
-const VERSION='11.4.1';
+const VERSION='11.5.0';
 const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K=access.key('cwc-workshops-11');
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const btn=(a,t,cl='',v='')=>`<button class="${cl}" data-act="${a}" data-value="${esc(v)}">${t}</button>`;
@@ -147,14 +147,14 @@ function showChapter(remember=true){
  const hasPractice=g.items.some(c=>db.runs[c.id]),resume=next&&pending(next);
  const label=(hasPractice?'Resume':'Start')+' Chapter '+ch+' practice';
  const action=done&&!resume?onward():btn('class',label+' →','action lesson-next-button');
- const quick=hasPractice?`<div class="lesson-quick-start"><p>${resume?'You paused during “'+esc(E.cases[next].title)+'.”':done?'You can review each scenario below.':'Return to this lesson at any time during practice.'}</p>${action}</div>`:'';
+ const quick=hasPractice?`<div class="lesson-quick-start"><p>${resume?'You paused during “'+esc(E.cases[next].title)+'”':done?'You can review each scenario below.':'Return to this lesson at any time during practice.'}</p>${action}</div>`:'';
  const html=UI.lesson({
   chapter:ch,stage:stageLabel('Lesson'),title:g.title,subtitle:l.subtitle,progress:progress(),quick,
   content:Lessons.content(g),
   action:UI.nextStep({
    kicker:done?'LESSON COMPLETE':'CHAPTER PRACTICE',
    title:done?'You’ve completed all three scenarios.':'Put your judgment to work',
-   copy:done?'Revisit your decisions or try a different path.':'Lead your team through three scenarios with six decisions each. Your choices change what happens next.',
+   copy:done?'Revisit your decisions or try a different path.':'Make six decisions in each of three scenarios. What you choose changes what happens next.',
    button:action
   }),
   sources:scenarioList()+Lessons.sources(g)
@@ -166,9 +166,9 @@ function guide(){
  view='facilitator';const x=catalog[group];
  page(`<div class="row">${btn('home','← Back to chapter','flat')}${btn('print','Print guide')}</div>
  <span class="label">Facilitator guide · ${x.title}</span><h1>Teach this chapter</h1>
- <div class="panel"><h2>What participants will practice</h2><p>${x.desc}</p><p>Use fictional names and a redacted plan. Have one person lead, another check the source and a third listen for a missing handoff. Rotate the roles. Give participants a moment to choose privately before discussing.</p>
- <h3>Suggested two-hour session</h3><ol><li>15 minutes to introduce the policy and assign roles.</li><li>60 minutes for three cases. Explain each choice aloud before opening the feedback.</li><li>20 minutes to compare the decisions with your site’s procedures.</li><li>15 minutes to replay a case with different facts.</li><li>10 minutes to name one change, its owner and the date you’ll check it.</li></ol>
- <p>Assess three things. Can the participant choose a safe action, explain the reason and identify the next responsible adult? Rehearse any missing step and check again with a new situation.</p></div>
+ <div class="panel"><h2>What participants will practice</h2><p>${x.desc}</p><p>Use made-up names and remove identifying details from the plan. Give everyone a moment to decide what they would do. Then ask one person to lead, another to check the source and a third to listen for anything the team missed in the handoff. Rotate roles between cases.</p>
+ <h3>Suggested two-hour session</h3><ol><li>15 minutes to introduce the policy and assign roles.</li><li>60 minutes for three cases. Explain each choice aloud before opening the feedback.</li><li>20 minutes to compare the decisions with your site’s procedures.</li><li>15 minutes to replay a case with different facts.</li><li>10 minutes to agree on a change, who will make it and when you’ll check the result.</li></ol>
+ <p>Listen for the decision, the reason behind it and who takes responsibility next. If someone misses a step, practice it together and try again with a different case.</p></div>
  ${x.items.map(c=>`<div class="panel"><span class="label">${c.topic}</span><h2>${esc(c.title)}</h2>${c.facilitatorNote?'<p class="tip"><b>Facilitator note</b><br>'+esc(c.facilitatorNote)+'</p>':''}<p>${esc(c.principle)}</p><p><b>Ask the group</b><br>${esc(c.prompt)}</p><p><b>Take back to work</b><br>${esc(c.output)}</p>${refs(c.links)}</div>`).join('')}
  <div class="panel"><h2>California training requirements</h2><p>From January 1, 2027, train new staff and volunteers on your plan before starting and annually. Practice at least quarterly on every shift. Vary the emergency type by quarter. For actual drills, record the date, type and participating staff and volunteer names. Keep the shift and time in your log. Review the plan every year and document the review with a signature and date.</p>
  <p>From October 1, 2027, covered caregivers need 12 annual hours across nine topics through qualified sources. These scenarios are supplemental exercises. Their scores do not certify competence, count as a facility drill or replace required courses. Obtain qualified review before adopting an exercise at your site.</p>
@@ -216,7 +216,7 @@ function settings(s){
   return `<label class="slider"><span>${name} <output id="val${k}">${p[k]}</output></span><input type="range" min="${lo}" max="${hi}" value="${p[k]}" data-field="${k}"></label>`;
  }
  return `<details id="config"><summary>Adjust the setting and staffing</summary><label>Program type<select id="site">${[...c.profiles].map(k=>`<option ${k===p.t?'selected':''} value="${k}">${E.types[k][0]}</option>`).join('')}</select></label>
- <p class="meta">You direct the center. If you choose a family child care home, you lead as the licensee. This scenario assumes qualified staff and shows only settings that fit the case.</p>
+ <p class="meta">You’re the director at a center or the licensee in a family child care home. Choose from the settings that fit this case. Assume the adults listed here are qualified for their roles.</p>
  <div class="values">${slider('n',p.t==='I'?'Infants':'Total children',b.min,b.max)}${slider('a','Eligible adults',b.minStaff,8)}${b.home?slider('i','Under two',b.minInf,4):''}</div>
  <p class="notice" id="status" role="status"></p>
  <p id="expanded" class="meta" hidden>Expanded capacity assumes qualifying school-age children and all required notices and permissions.</p>
@@ -285,14 +285,14 @@ function display(){
  ${help.active?(d.k==='staffing'?relatedLesson(c,d):'<aside class="concept-card"><strong>Think about your next decision</strong><p>'+esc(lessonData().topics.find(t=>t.id===s.id).check)+'</p></aside>'):''}
  ${hint}
  <div class="choices">${d.order.map((ix,j)=>btn('pick','<span class="letter">'+String.fromCharCode(65+j)+'</span><span>'+esc(d.choices[ix][0])+'</span>','choice',j)).join('')}</div>
- <p class="meta">Your choices change what happens next. Using a hint or reviewing the lesson won’t lower your score.</p>
+ <p class="meta">You can use a hint or review the lesson without losing points.</p>
  </section>`+reviewLesson()+back,true);
  if(!n)update();
 }
 function reflectionHtml(){
  const saved=db.reflections[key()]||{},l=lessonData();
- return `<section class="card"><h2>Put it into supervisory practice</h2><p>${esc(l.reflection)}</p>
- <label for="reflection">Your plan or opening words</label>
+ return `<section class="card"><h2>What would you do at your program?</h2><p>${esc(l.reflection)}</p>
+ <label for="reflection">Write your response</label>
  <textarea id="reflection" rows="4" maxlength="3000" placeholder="Use a fictional example. Leave out names and private details.">${esc(saved.text||'')}</textarea>
  <div class="actions">${btn('compare','Compare with an example','action secondary')}</div>
  <div class="note" tabindex="-1" id="reflection-example" ${saved.compared?'':'hidden'}><strong>One director’s approach</strong><p>${esc(l.sample)}</p></div></section>`;
@@ -301,7 +301,7 @@ function review(s,c,back){
  const stop=s.log.at(-1).stop,weak=s.log.find(v=>v.grade<3);
  page(UI.heading(stageLabel(stop?'Safety stop':'Case review'),c.title)+progress()+`<section class="card">
  <span class="tag">${s.log.length} of 6 decisions</span>
- <div class="row"><h2>${E.total(s)} / 18 points</h2><span class="dim">${s.log.filter(v=>v.grade===3).length} strongest choices</span></div>
+ <div class="row"><h2>${E.total(s)} / 18 points</h2><span class="dim">Full points on ${s.log.filter(v=>v.grade===3).length} of ${s.log.length}</span></div>
  <p>${esc(stop?s.log.at(-1).why:c.principle)}</p>
  ${weak&&!stop?'<div class="tip"><h3>Try this on a replay</h3>'+esc(weak.better)+'</div>':''}
  <h3>${stop?'Before you try again':'What happens next?'}</h3><p>${esc(stop?c.prompt:c.closing[(s.outcome+s.log.filter(v=>v.grade<3).length)%2])}</p>
@@ -314,7 +314,7 @@ function review(s,c,back){
  ${completed().length>1?'<section class="panel"><h2>Chapter progress</h2>'+completed().map(r=>'<p>'+esc(E.cases[r.id].title)+' · '+E.total(r)+'/18'+(r.log.at(-1).stop?' · Safety stop':'')+'</p>').join('')+'</section>':''}
  ${fold('Review each decision',s.log.map((v,i)=>`<div class="review"><span class="label">Decision ${i+1} · ${v.grade}/3</span><p>${esc(v.question)}</p><div class="quote">${esc(v.selected)}</div><p>${esc(v.why)}</p>${v.grade===3?'':'<p><b>Try instead</b> '+esc(v.better)+'</p>'}${refs(v.links)}</div>`).join(''))}
  <div class="actions">${btn('save','Download this case')}${completed().length>1?btn('save-class','Download chapter record'):''}${btn('print','Print review')}</div>
- <p class="notice">Scores reflect the decisions made with the facts available. A practice record is separate from a certificate, a drill record or proof of state training hours.</p>`,true)
+ <p class="notice">Your score reflects your choices in this scenario. Keep the review for practice. It doesn’t count as a certificate, a drill record or proof of state training hours.</p>`,true)
 }
 function exportRecord(wholeClass){
  const records=wholeClass?completed():[current()];

@@ -62,10 +62,10 @@ function progress(ch,v,hint,reflecting=false,started=false){return `<section cla
 function guide(ch,entries,renderBody=null){
  if(!entries.length)return '';
  return '<section class="director-guide" id="chapter-study-guide" aria-label="Director field guide">'+
-  '<div class="director-guide-heading"><div><h2>Director\'s field guide</h2><p>'+(renderBody?'Open a topic for procedures, licensing requirements and sources.':'Explore these practical principles whenever you need them.')+'</p></div><span class="director-guide-count">'+entries.length+' topics</span></div>'+
+  '<div class="director-guide-heading"><div><h2>Director\'s field guide</h2><p>'+(renderBody?'Open a topic for procedures, licensing rules and links to the source.':'Open a topic to see what to ask, what to check and how to follow up.')+'</p></div><span class="director-guide-count">'+entries.length+' topics</span></div>'+
   '<div class="director-guide-topics">'+entries.map((item,i)=>
    '<details class="study-topic" id="studytopic-'+ch+'-'+i+'" name="director-guide-'+ch+'">'+
-   '<summary><span class="study-topic-number">'+String(i+1).padStart(2,'0')+'</span>'+
+   '<summary><span class="study-topic-number">'+String(i+1).padStart(2,'0')+'</span> '+
    '<span class="study-topic-title">'+esc(item.title)+'</span>'+
    '<span class="study-topic-chevron" aria-hidden="true">⌄</span></summary>'+
    '<div class="study-topic-body">'+(renderBody?renderBody(item):'<p>'+esc(item.body)+'</p>')+'</div></details>').join('')+'</div>'+
@@ -86,5 +86,32 @@ function nextStep({kicker,title,copy,button}){
 function review(content){
  return `<details id="chapter-review"><summary>Review the chapter lesson</summary><div class="lesson">${content}</div></details>`;
 }
-window.CompassChapter={heading,progress,guide,lesson,termButton,glossaryBox,nextStep,review};
+// Leave the list out of the reading order (and copied selections) until
+// requested. The heading and source count stay available when collapsed.
+function sources(chapter,fallback=[]){
+ const indexed=(window.CWC_REFERENCES||[]).filter(r=>r.chapters.includes(chapter)).map(r=>[r.label,r.url]);
+ const rows=indexed.length?indexed:fallback;
+ const seen=new Set(),links=[];
+ for(const [title,address] of rows){
+  const label=String(title||'').trim(),url=String(address||'').trim();
+  if(!label||seen.has(url||label))continue;
+  seen.add(url||label);
+  const content=/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:esc(label);
+  links.push('<li>'+content+'</li>');
+ }
+ if(!links.length)return '';
+ const heading=chapter?'Chapter '+chapter+' references':'Course references';
+ return `<details class="chapter-sources"><summary>${heading} <span>(${links.length} sources)</span></summary>
+ <template><p class="meta">Check which rules apply to your program, the children’s ages and the date of the situation. Links open in a new tab.</p>
+ <ol>${links.join('')}</ol></template><div class="source-entries"></div></details>`;
+}
+document.addEventListener('toggle',event=>{
+ const el=event.target;
+ if(!el.matches?.('details.chapter-sources'))return;
+ const target=el.querySelector('.source-entries');
+ if(el.open){
+  if(!target.firstChild)target.appendChild(el.querySelector('template').content.cloneNode(true));
+ }else target.textContent='';
+},true);
+window.CompassChapter={sources,heading,progress,guide,lesson,termButton,glossaryBox,nextStep,review};
 })();

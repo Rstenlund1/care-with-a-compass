@@ -66,6 +66,17 @@ CWC_WORKSHOPS.forEach((group,i)=>{
  }
  add('CDC · Evaluate Training, Measuring Effectiveness (2024)','https://www.cdc.gov/training-development/php/about/evaluate-training-measuring-effectiveness.html',chapters,'transfer of training');
 });
+// Match citations in the lesson itself, including those that never appear
+// in a practice answer. Retain the directory's full titles where available.
+course.lessons.forEach((lesson,i)=>{
+ for(const [,url,label] of lesson.html.matchAll(/<a\s+href="(https:\/\/[^"]+)"[^>]*>(.+?)<\/a>/g)){
+  const decode=text=>text.replace(/&amp;/g,'&');
+  const clean=decode(label.replace(/<[^>]*>/g,''));
+  const manual=url.endsWith('/ccc5.pdf');
+  const title=manual?'CDSS · Child care center regulations, Title 22, Division 12, Chapter 1':clean;
+  add(title,decode(url),[i+1],clean);
+ }
+});
 const index=[...links.values()].map(({label,url,chapters,keywords})=>({
  label,url,chapters:chapters.size?[...chapters].sort((a,b)=>a-b):[0],keywords:[...keywords].join(' ')
 })).sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true}));

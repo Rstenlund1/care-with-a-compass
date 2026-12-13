@@ -1,4 +1,4 @@
-/* Care with a Compass 11.4.1. The simulation is deterministic within an attempt.
+/* Care with a Compass 11.5.0. The simulation is deterministic within an attempt.
    The opening roster, branch schedule and presentation order are renewed on replay.
    No randomness is used to decide which response is sound. */
 (function(root){
@@ -12,21 +12,21 @@ const types={
 // In each handoff, the person leaving would be out of sight of the children.
 // The task can wait. The facts about coverage, not the task, drive the decision.
 const settings={
- quake:'The team wants to walk the new route from the rear exit to the outdoor meeting spot.',
- fire:'A driver is at the curb to check where the group could board the evacuation bus.',
- power:'The spare water containers are in a detached shed. Someone needs to check the supply there.',
+ quake:'It’s time to walk the new route from the rear exit to the outdoor meeting spot.',
+ fire:'A bus driver is waiting at the curb to show staff where the children would board during an evacuation.',
+ power:'You need a count of the spare water containers in the detached shed.',
  pickup:'A parent wants to discuss a change to the pickup list in private.',
- ride:'The trip driver has brought the van to the parking lot for a check of the child seats.',
+ ride:'The driver has pulled into the parking lot for a final check of the child seats.',
  alert:'A parent wants to talk privately about a message they received during the pickup delay.',
- meal:'A new product has arrived. The cook wants someone to check the label with her in the kitchen before she accepts the delivery.',
+ meal:'The cook asks for a second pair of eyes on a label in the kitchen before accepting a delivery.',
  med:'A parent wants to discuss a change to their child’s medication record in private.',
  sick:'A parent has questions about their child’s illness report and asks to speak privately.',
  sleep:'A parent asks to go over their baby’s sleep record in private.',
  cry:'A caregiver who asked for relief yesterday wants a private conversation about how the team responded.',
- tell:'You’ve arranged a private check-in with a staff member who made a required report. The report is complete.',
+ tell:'A staff member has completed a required report and asks to speak privately about the experience.',
  water:'The pool service technician wants to demonstrate the repaired gate latch in the back yard. The pool area is secured.',
  lot:'A delivery driver is waiting outside to walk the proposed unloading route with a teacher.',
- spill:'The cleanup is finished. A delivery of replacement supplies needs to be checked against the inventory in the locked supply room.',
+ spill:'The replacement supplies you ordered after the cleanup have arrived. Someone needs to check the delivery in the locked supply room.',
  lice:'A parent asks to talk in private about the head lice notice their child brought home.',
  bugs:'A pest professional is waiting in the empty nap room to point out where the sample was found.',
  rodent:'A maintenance worker wants to show a teacher the repaired opening behind the shelves in the pantry.'
@@ -74,31 +74,29 @@ function staffing(s){
  const location=home?'a separate room down the hall':'the office';
  const reason=meeting?'The only private space is '+location+', out of sight of the children.':'You can’t see the children from there.';
  const subject=t==='I'?'infants':'children';
- const group=home?n+' children'+(i?', including '+i+' under age two':' aged two or older'):n+' '+(t==='S'?'':'awake ')+subject+' in one room';
+ const group=home?n+' children'+(i?', including '+i+' under age two':', all age two or older'):n+' '+(t==='S'?'':'awake ')+subject+' in one room';
  const awake=home?' All the children are awake.':'';
- const adults=home?(a===1?'The licensee is the only adult supervising':a===2?'The licensee and one assistant are supervising':'The licensee and '+(a-1)+' assistants are supervising'):(a===1?'One teacher is supervising':['','','Two','Three','Four','Five','Six','Seven','Eight'][a]+' teachers are supervising');
- const departure=home?(a===1?'the licensee':'an assistant'):'a teacher';
- const left=a===1?'No adult would be left to supervise.':(a===2?'One adult':(a-1)+' adults')+' would remain with '+n+' '+subject+'.';
- const condition=home&&a>1?' The licensee will stay with the children.':'';
+ const adults=home?(a===1?'You’re supervising':a===2?'You and one assistant are supervising':'You and '+(a-1)+' assistants are supervising'):(a===1?'One teacher is supervising':['','','Two','Three','Four','Five','Six','Seven','Eight'][a]+' teachers are supervising');
+ const departure=home?(a===1?'you':a===2?'your assistant':'one assistant'):a===1?'the teacher':'one teacher';
+ const left=a===1?'Nobody would be left to supervise.':(a===2?'One adult':(a-1)+' adults')+' would remain with '+n+' '+subject+'.';
  const action=s.id==='sleep'?'meet with the parent now':'step out now';
- const request=home&&a===1?'Can you '+action+'?':'Can you approve '+departure+'’s request to '+action+'?';
- const q=`On a later shift, the program is operating normally. ${task} ${reason} ${adults} ${group}.${awake}${condition} No extra staff are available. ${request}`;
+ const q=`On a later shift, ${task.charAt(0).toLowerCase()+task.slice(1)} ${reason} ${adults} ${group}.${awake} Nobody else is available to supervise. Can ${departure} ${action}?`;
  const release=`Release ${role} once ${a===2?'the other adult counts the children and agrees':'the adults staying behind count the children and agree'} to take over.`;
- const hold=a===1?'Keep supervising. Wait until a qualified person takes over or all the children have gone home.':'Keep everyone with the group until qualified help arrives or attendance drops enough to free someone.';
- const calculation=home?'':' With '+n+' awake '+subject+', this example calls for '+Math.ceil(n/ratio)+(n<=ratio?' qualified teacher.':' qualified teachers.');
+ const hold=a===1?'Keep '+(home?'supervising':'the teacher with the group')+' until a qualified person takes over or all the children have gone home.':'Keep everyone with the group until qualified help arrives or enough children have gone home.';
+ const calculation=home?'':' With '+n+' '+subject+', the group needs '+Math.ceil(n/ratio)+(n<=ratio?' qualified teacher.':' qualified teachers.');
  const refs=[[`California Title 22 · §${sec}, ${label.toLowerCase()}`,'https://www.law.cornell.edu/regulations/california/22-CCR-'+sec],
  [home?'Home supervision · §102417':'Center supervision · §101229','https://www.law.cornell.edu/regulations/california/22-CCR-'+(home?'102417':'101229')]];
  return {q,
  hint:home?'Count the children under two. Who will supervise the group if one adult steps out?':'Count only the teachers who would still be in the room. Who will take over responsibility for the children?',
- choices:removable?[[release,left+calculation+' That covers the group. Agree on who is watching each child before anyone leaves.'],[hold,left+' Waiting is safe, but the team already has enough coverage for a confirmed handoff.'],['Let the adult step out once the schedule shows enough staff, then check in when they return.','The schedule can’t tell you who is actually watching each child. Count the children and confirm the handoff first.']]:
- [[hold,left+calculation+' That would leave the group without enough supervision. The '+(meeting?'conversation':'task')+' can wait.'],['Arrange for help at a specific time and plan to leave at that time.','Scheduling help is a start. Check that the relief person is qualified, present and ready to take over before leaving.'],[a===1?'Give the children a quiet activity and step out for just a minute.':'Ask the adults staying to watch everyone and step out for just a minute.',left+' A brief absence still leaves the children without enough supervision.']],refs:[],extraLinks:refs,stop:removable?[]:[2],middle:removable?2:1};
+ choices:removable?[[release,left+calculation+' You have enough coverage. Confirm who will watch each child before anyone leaves.'],[hold,left+' You can wait safely. You also have enough coverage for a handoff now.'],['Let someone step out once the schedule shows enough staff, then check in when they return.','The schedule can’t tell you who is actually watching each child. Count the children and confirm the handoff first.']]:
+ [[hold,left+calculation+' The '+(meeting?'conversation':'task')+' can wait until you have enough coverage.'],['Schedule relief and let the adult leave when the agreed time comes.','Before anyone leaves, check that the relief person is qualified, present and ready to take over.'],[a===1?'Give the children a quiet activity and step out for just a minute.':'Ask '+(a===2?'the other adult':'the other adults')+' to watch everyone and step out for just a minute.',left+' Even a brief absence leaves the group without enough supervision.']],refs:[],extraLinks:refs,stop:removable?[]:[2],middle:removable?2:1};
 }
 function scene(s){
  const c=cases[s.id],n=s.log.length,prev=s.log[n-1];
  let d,k,lead='';
  if(n===0||n===2||n===4){
   k='core-'+(n/2);d=c.decisions[n/2];
-  lead=n===0?c.hook:(prev.pick===0?'':`Before you continue, correct the last step. ${prev.better}`);
+  lead=n===0?c.hook:(prev.pick===0?'':`For the previous situation, try this approach. ${prev.better}`);
  }else if(n===1||n===3){
   const ix=(n-1)/2;
   // Combine new conditions and the learner's last action. A weak step prompts a recovery cue.
@@ -107,7 +105,7 @@ function scene(s){
  }else if(n===5){
   const checkRoster=!!((s.mask>>2)&1) !== (s.log[4].pick!==0);
   k=checkRoster?'staffing':'transfer';d=checkRoster?staffing(s):c.transfer;
-  lead=s.log[4].pick===0?'':`First, correct the earlier decision. ${prev.better}`;
+  lead=s.log[4].pick===0?'':`For the previous situation, try this approach. ${prev.better}`;
  }else throw Error('No decision is pending');
  const links=[...d.refs.map(i=>c.links[i]),...(d.extraLinks||[])];
  return {k,lead,q:d.q,hint:d.hint,choices:d.choices,links,stop:d.stop||[],middle:d.middle??1,order:s.order[n]};
