@@ -242,7 +242,7 @@ console.log('PASS • Guest reminders, recorded choice, return code, upgrading m
 assert.match(menu,/data-page="references"[^>]*>.*?References/s);
 const directory=boot('?page=references');
 const index=directory.context.CWC_REFERENCES;
-assert(index.length>100&&index.every(s=>s.label&&s.url.startsWith('https://')&&s.chapters.length));
+assert(index.length>100&&index.every(s=>s.label&&s.url.startsWith('https://')&&(s.chapters.length||s.lab)));
 assert.equal(new Set(index.map(s=>s.url)).size,index.length);
 assert.match(directory.html(),/data-screen="references"/);
 assert.match(directory.html(),/target="_blank" rel="noopener noreferrer"/);
@@ -272,6 +272,14 @@ assert.match(results(),/No matching sources/);
 findSource('§ 101229','3');assert.match(results(),/Providing Care and Supervision/);
 findSource('Daffron','4');assert.match(results(),/Planning programs for adult learners/);
 findSource('PayByTown','0');assert.match(results(),/Tuition planner|Price methodology/);
+findSource('nosebleed','6');assert.match(results(),/No matching sources/);
+findSource('nosebleed','lab');assert.match(results(),/Leadership Lab/);
+const labDirectory=boot('?chapter=6');
+labDirectory.from('chaptersFrame','care-with-a-compass','open-lab');
+assert.match(labDirectory.html(),/id="consequenceLabFrame"/);
+labDirectory.click('nav','references');
+assert.match(labDirectory.html(),/<option value="lab" selected>Leadership Lab/);
+assert(labDirectory.html().includes('id="ref-count">'+index.filter(r=>r.lab).length+' sources'));
 directory.click('clear-sources');
 assert(refInput.focused&&refSelect.value===''&&refInput.value==='');
 assert.equal((results().match(/<li>/g)||[]).length,20);
@@ -599,3 +607,28 @@ back.ctx.resumeLab();
 assert.equal(back.html(),first.html());
 assert.equal(local.get(lab),original);
 console.log('Lab intro, five profile previews, replacement cancellation and exact case resume passed.');
+
+// Check the critical safety rule against a 90-point result and an actual
+// rendered branch. The joint-report reminder belongs to the escort path.
+assert.match(guest.html(),/Missing any critical safety step in Part B/);
+const exam=guest.context.CWC_V92_DATA.assessment;
+function examResult(second,third){
+ const diagnostic=Object.fromEntries(exam.diag.map(({id,skill,cause})=>[id,{skill,cause}]));
+ const picks=exam.stages.map(s=>s.options.find(o=>o.quality===2).id);
+ picks[1]=second;picks[2]=third;
+ const capstone=Object.fromEntries(exam.stages.map((s,i)=>[s.title,picks[i]]));
+ return boot('?page=assessment',{[course]:{introSeen:{assessment:true},assessment:{
+  diagnostic,capstone,submitted:true,transfer:'Practice plan',facilitatorScore:10}}}).html();
+}
+const safeResult=examResult('plan','report');
+assert.match(safeResult,/100\/100/);
+assert.match(safeResult,/met all three criteria/);
+const missedStep=examResult('plan','prove');
+assert.match(missedStep,/90\/100/);
+assert.match(missedStep,/Review the missed criteria/);
+const escortResult=examResult('solo','report');
+assert.match(escortResult,/failed to report, you must report it yourself/);
+assert.match(escortResult,/101226/);
+assert.doesNotMatch(escortResult,/Food allergy guidelines/);
+console.log('PASS • Assessment feedback, reporting sources, full marks and a critical miss at 90 points.');
+

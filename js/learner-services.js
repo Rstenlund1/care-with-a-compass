@@ -5,7 +5,7 @@
 const access=global.CWC_ACCESS;
 if(!access?.active())return;
 const STORAGE=access.key("cwc-learner-record-v1");
-const VERSION="11.5.0";
+const VERSION="11.5.1";
 const MAX_REPORTS=100;
 function baseline(){return {name:"",organization:"",consent:false,sessionId:"",registeredAt:"",completedAt:"",reports:[]};}
 function read(){try{const o=JSON.parse(localStorage.getItem(STORAGE)||"null");return o&&typeof o==="object"?{...baseline(),...o,reports:Array.isArray(o.reports)?o.reports.slice(-MAX_REPORTS).map(r=>r.kind==="chapter"&&!String(r.key||"").includes("-detailed-")&&r.status!=="sent"?{...r,status:"superseded"}:r):[]}:baseline();}catch(e){return baseline();}}

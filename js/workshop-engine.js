@@ -1,4 +1,4 @@
-/* Care with a Compass 11.5.0. The simulation is deterministic within an attempt.
+/* Care with a Compass 11.5.1. The simulation is deterministic within an attempt.
    The opening roster, branch schedule and presentation order are renewed on replay.
    No randomness is used to decide which response is sound. */
 (function(root){
@@ -53,7 +53,9 @@ function check(id,p){
  return {need,ok:a>=need,reason:(need===2?'The licensee needs an eligible assistant for this group.':'This mix fits the modeled small-home limit.')+((n>6&&need===1||n>12)?' Expanded capacity assumes qualifying school-age children and all other applicable conditions.':'')};
 }
 function profile(id,t,seed){
- const r=random(seed),b=bounds(id,t);let n=2+Math.floor(r()*(b.max-1));
+ // Keep enrollment independent of the first draw used to select the case path.
+ const rosterSeed=(Math.imul(seed,0x9e3779b1)^0x85ebca6b)>>>0;
+ const r=random(rosterSeed),b=bounds(id,t);let n=2+Math.floor(r()*(b.max-1));
  let i=t==='I'?n:b.home?b.minInf:0;
  let a=Math.max(b.minStaff,b.home?(t==='L'&&n>6?2:1):Math.ceil(n/types[t][1]));
  if(r()<.38)a++;return {n,a,i,t}
@@ -81,6 +83,7 @@ function staffing(s){
  const left=a===1?'Nobody would be left to supervise.':(a===2?'One adult':(a-1)+' adults')+' would remain with '+n+' '+subject+'.';
  const action=s.id==='sleep'?'meet with the parent now':'step out now';
  const q=`On a later shift, ${task.charAt(0).toLowerCase()+task.slice(1)} ${reason} ${adults} ${group}.${awake} Nobody else is available to supervise. Can ${departure} ${action}?`;
+ const scheduled='Arrange for relief and let the adult leave at the scheduled time.';
  const release=`Release ${role} once ${a===2?'the other adult counts the children and agrees':'the adults staying behind count the children and agree'} to take over.`;
  const hold=a===1?'Keep '+(home?'supervising':'the teacher with the group')+' until a qualified person takes over or all the children have gone home.':'Keep everyone with the group until qualified help arrives or enough children have gone home.';
  const calculation=home?'':' With '+n+' '+subject+', the group needs '+Math.ceil(n/ratio)+(n<=ratio?' qualified teacher.':' qualified teachers.');
@@ -88,8 +91,8 @@ function staffing(s){
  [home?'Home supervision · §102417':'Center supervision · §101229','https://www.law.cornell.edu/regulations/california/22-CCR-'+(home?'102417':'101229')]];
  return {q,
  hint:home?'Count the children under two. Who will supervise the group if one adult steps out?':'Count only the teachers who would still be in the room. Who will take over responsibility for the children?',
- choices:removable?[[release,left+calculation+' You have enough coverage. Confirm who will watch each child before anyone leaves.'],[hold,left+' You can wait safely. You also have enough coverage for a handoff now.'],['Let someone step out once the schedule shows enough staff, then check in when they return.','The schedule can’t tell you who is actually watching each child. Count the children and confirm the handoff first.']]:
- [[hold,left+calculation+' The '+(meeting?'conversation':'task')+' can wait until you have enough coverage.'],['Schedule relief and let the adult leave when the agreed time comes.','Before anyone leaves, check that the relief person is qualified, present and ready to take over.'],[a===1?'Give the children a quiet activity and step out for just a minute.':'Ask '+(a===2?'the other adult':'the other adults')+' to watch everyone and step out for just a minute.',left+' Even a brief absence leaves the group without enough supervision.']],refs:[],extraLinks:refs,stop:removable?[]:[2],middle:removable?2:1};
+ choices:removable?[[release,left+calculation+' You have enough coverage. Confirm who will watch each child before anyone leaves.'],[hold,left+' You can wait safely. You also have enough coverage for a handoff now.'],[scheduled,'The schedule can’t tell you who is actually watching each child. Count the children and confirm the handoff first.']]:
+ [[hold,left+calculation+' The '+(meeting?'conversation':'task')+' can wait until you have enough coverage.'],[scheduled,'Before anyone leaves, check that the relief person is qualified, present and ready to take over.'],[a===1?'Give the children a quiet activity and step out for just a minute.':release,left+calculation+' Even a brief absence leaves the group without enough supervision.']],refs:[],extraLinks:refs,stop:removable?[]:[2],middle:removable?2:1};
 }
 function scene(s){
  const c=cases[s.id],n=s.log.length,prev=s.log[n-1];

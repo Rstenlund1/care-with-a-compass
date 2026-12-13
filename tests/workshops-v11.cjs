@@ -248,3 +248,28 @@ assert.equal(count.representedSequences,count.profiles*8*3**6);
 console.log('PASS • Workshop simulator v11');
 console.log({ cases:rows.length, writtenQuestions:questions.size, sourceURLs:urls.size,
   writtenSafetyChoices:stops.size, ...count });
+
+// The first draw selecting a route used to select the group size as well.
+// For every case and eligible setting, check that either closing question can
+// follow both small and large groups after a fully supported fifth decision.
+const sample=CWC11.random(0x602dc04);
+for(const item of rows)for(const t of item.profiles){
+  const max=bounds(item.id,t).max, sizes=[new Set(),new Set()];
+  for(let i=0;i<2048;i++){
+    const seed=Math.floor(sample()*4294967296);
+    const p=profile(item.id,t,seed);
+    const run=make(item.id,p,null,seed);
+    sizes[run.mask>>2].add(p.n);
+  }
+  for(const set of sizes)assert.equal(set.size,max-1,item.id+' '+t+' enrollment linked to branch');
+}
+// A release option should not signal that relief is possible.
+function rosterChoices(n){
+  const s=make('quake',{n,t:'P',a:2,i:0},null,seedForMask.get(4));
+  for(let j=0;j<5;j++){decide(s,scene(s).order.indexOf(0));advance(s);}
+  return scene(s).choices.map(([text])=>text);
+}
+const below=rosterChoices(12),above=rosterChoices(13);
+assert.notEqual(below[0],above[0]);
+assert.deepEqual(below.sort(),above.sort());
+console.log('PASS • All group sizes reach both closing paths across all 46 settings.');
