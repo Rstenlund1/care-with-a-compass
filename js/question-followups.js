@@ -775,19 +775,19 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C4Q01": {
-    "correctLead": "EMS transports the child and you coordinate the handoff, but the parent says they have no way to reach the hospital.",
-    "repairLead": "The emergency handoff is uncertain and the parent cannot travel.",
+    "correctLead": "You’ve confirmed who will stay with the child at the hospital. The parent now explains that they have no way to get there.",
+    "repairLead": "The parent says they have no way to get to the hospital. You still need to confirm who will take over the child’s care there.",
     "prompt": "How do you help the parent and keep the center covered?",
     "options": [
       {
         "text": "Maintain classroom coverage and assign a staff member to contact the hospital social worker about the parent’s transportation.",
         "level": 2,
-        "why": "The parent has a contact who can help with transportation while qualified teachers stay with the children at the center."
+        "why": "The hospital social worker can discuss transportation options with the parent while qualified teachers stay with the children at the center."
       },
       {
         "text": "Keep the classrooms staffed and tell the hospital the parent can’t travel, leaving the next call to whoever is free.",
         "level": 1,
-        "why": "Telling the hospital about the transport barrier helps. Nobody is assigned to confirm the next contact or handoff."
+        "why": "The hospital knows the parent needs help getting there. Who on your team will call back to check on the arrangements?"
       },
       {
         "text": "Tell the hospital the center will give medical consent on the parent’s behalf because the parent can’t get there.",
@@ -800,7 +800,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "options": {
           "0": {
             "text": "Keep classrooms staffed while you confirm who’s caring for the child and connect the parent with the hospital social worker.",
-            "why": "First establish the child’s handoff. Hospital social work can address the travel barrier while the program maintains qualified coverage."
+            "why": "Confirm who will stay with the child at the hospital before the caregiver returns to the center. The hospital social worker can help the parent explore transportation options."
           }
         }
       }
