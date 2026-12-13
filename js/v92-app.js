@@ -9,7 +9,7 @@ const visitor=!access.active(),guest=!visitor&&!!access.isGuest?.();
 if(!visitor&&!window.CWC_LEARNER?.ready())return;
 const scoped=base=>visitor?null:access.key(base);
 const D=window.CWC_V92_DATA;
-if(D)D.version="11.5.1";
+if(D)D.version="11.5.2";
 const L=window.CWC_V94_LESSONS||{modules:{},glossary:{}};
 const R=window.CWC_V96_REFERENCES||{sources:{},stages:{},lab:{}};
 if(!D){document.body.innerHTML="<p>The scenario data could not be loaded.</p>";return;}
@@ -767,8 +767,8 @@ document.addEventListener("click",e=>{
   if(!/^(10|[0-9])$/.test(score||"")){window.alert("Enter a whole-number transfer score between 0 and 10.");return;}
   state.assessment.facilitatorScore=Number(score);state.assessment.facilitatorNote=note;state.assessment.reviewer=reviewer;save();window.CWC_LEARNER?.facilitatorReviewed(report());return render();
  }
- if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.5.1_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
- if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.5.1_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
+ if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.5.2_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
+ if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.5.2_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
  if(action==="print")return window.print();
 });
 document.addEventListener("keydown",e=>{

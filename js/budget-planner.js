@@ -212,7 +212,8 @@ function unavailabilityControl(){
 function availabilityText(c){
  if(c.daytimeChildren===0)return "No children entered. The director is the first staff member in this estimate.";
  const adults=c.availablePeople+" staff member"+(c.availablePeople===1?"":"s");
- let msg=c.daytimeChildren+" children · "+adults+" available. ";
+ const children=c.daytimeChildren===1?"1 child":c.daytimeChildren+" children";
+ let msg=children+" · "+adults+" available. ";
  if(c.coverageGap>0)msg+="Staffing shortage: "+c.coverageGap+" more supervising staff member"+(c.coverageGap===1?" is":"s are")+" needed in this model.";
  else msg+="No staffing shortage in this planning estimate.";
  if(c.aboveCapacity)msg+=" The selected enrollment exceeds this program type's capacity or age-mix limits.";

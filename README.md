@@ -1,6 +1,6 @@
 # Care with a Compass
 
-**Version 11.5.1 · December 13, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.5.1) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.5.1#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.5.2 · December 13, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.5.2) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.5.2#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
 Browse Home and References freely. Choose any chapter, then select **Sign in**, **Create an account**, or **Continue without an account**. The course opens your chosen chapter and remembers your choice for the session. For a local account, use your learner name and a six-digit course PIN. You can also complete the course as a guest. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
@@ -18,9 +18,15 @@ node tests/foundation-resume.cjs
 node tests/workshop-state.cjs
 node tests/workshops-v11.cjs
 node tests/lesson-copy.cjs
+node tests/lab-reporting.cjs
 ```
 
 ## Release history
+
+### 11.5.2 · Director guidance and practice
+
+Each of the 84 opening questions in Chapters 1–6 now links to one of 50 focused field guide topics. The course has 68 topics across all 12 chapters. Revised perspective cards, choices and consequences make clear who has the children, what the director has already done and which decision remains. The hospital assessment identifies the only qualified teacher available to the group. The planner now uses “1 child” for a single enrollment. Scoring and saved answer positions are unchanged.
+
 
 ### 11.5.1 · Reporting, case references and staffing practice
 

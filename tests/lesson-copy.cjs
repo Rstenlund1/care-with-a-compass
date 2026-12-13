@@ -62,3 +62,34 @@ if(require.main===module){
  }
  console.log('PASS • 12 lessons, 36 captioned photos, glossary controls, '+total+' chapter source entries and open/close behavior.');
 }
+
+if(require.main===module){
+ const byID=new Map();
+ for(let ch=1;ch<=6;ch++){
+  const {lesson,ctx}=renderChapter(ch);
+  const {rows,questions}=vm.runInContext('({rows:CHAPTER_STUDY_GUIDES['+ch+'],questions:DATA.questions.filter(q=>q.chapter==='+ch+')})',ctx);
+  const entries=rows.flatMap(r=>r.ids.split(' ')).sort();
+  assert.deepEqual([...entries],[...questions].map(q=>q.id).sort());
+  for(const {id} of questions){
+   const target=ctx.topicForQuestion(id);
+   assert.equal(target.chapter,ch);
+   assert(rows[target.index].ids.split(' ').includes(id));
+   const item='studytopic-'+ch+'-'+target.index;
+   assert(lesson.includes('id="'+item+'"'));
+   const el=ctx.document.getElementById(item);
+   el.open=false;
+   ctx.openStudyGuideFor(id);
+   assert.equal(el.open,true);
+   byID.set(id,target.title);
+  }
+  if(ch===3){
+   const opening=ctx.LWM_DATA.lensCases.find(x=>x.chapter===3);
+   assert.doesNotMatch(JSON.stringify(opening),/visitor|pickup/i);
+  }
+ }
+ assert.equal(byID.size,84);
+ for(const group of [['C1Q07','C1Q11','C1Q12'],['C2Q08','C2Q14'],['C3Q04','C3Q06','C3Q11'],['C4Q01','C4Q07'],['C4Q06','C4Q10'],['C4Q12','C4Q13','C4Q14'],['C5Q03','C5Q04'],['C6Q04','C6Q11']]){
+  assert.equal(new Set(group.map(id=>byID.get(id))).size,group.length);
+ }
+ console.log('PASS • All 84 opening questions open their own assigned review topics.');
+}

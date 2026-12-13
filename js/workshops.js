@@ -2,7 +2,7 @@
 'use strict';
 const access=window.CWC_ACCESS;
 if(!access?.active())return;
-const VERSION='11.5.1';
+const VERSION='11.5.2';
 const E=window.CWC11, catalog=window.CWC_WORKSHOPS, host=document.getElementById('work'), K=access.key('cwc-workshops-11');
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const btn=(a,t,cl='',v='')=>`<button class="${cl}" data-act="${a}" data-value="${esc(v)}">${t}</button>`;

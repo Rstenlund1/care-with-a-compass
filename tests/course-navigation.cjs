@@ -632,3 +632,24 @@ assert.match(escortResult,/101226/);
 assert.doesNotMatch(escortResult,/Food allergy guidelines/);
 console.log('PASS • Assessment feedback, reporting sources, full marks and a critical miss at 90 points.');
 
+
+// Each first decision must lead to a concrete coverage problem.
+for(const choice of exam.stages[0].options){
+ const page=boot('?page=assessment',{[course]:{introSeen:{assessment:true},assessment:{
+  capstone:{[exam.stages[0].title]:choice.id}
+ }}}).html();
+ assert.match(page,/DECISION 2 OF 5/);
+ assert.match(page,/only qualified (?:teacher|person) available/);
+ assert.doesNotMatch(page,/may fall below|may leave insufficient coverage/);
+}
+for(const [values,phrase] of [
+ [{students:0},'No children entered.'],
+ [{students:1},'1 child · 1 staff member available.'],
+ [{students:0,infantFull:1},'1 child · 1 staff member available.'],
+ [{students:2,staffCount:1},'2 children · 2 staff members available.']
+]){
+ const page=boot('?page=staff',{'cwc-budget-planner-v1':{touched:true,staffManual:true,values}}).context.CWC_BUDGET.view();
+ assert(page.includes(phrase),phrase);
+ assert.doesNotMatch(page,/\b1 children ·/);
+}
+console.log('PASS • Three medical handoffs and four tuition planner enrollment examples.');

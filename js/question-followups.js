@@ -6,19 +6,19 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What do you do before confirming who will take the group?",
     "options": [
       {
-        "text": "Arrange qualified coverage. Check on the child, then speak privately with the employee.",
+        "text": "Have the floater take over while you check on the child and speak privately with the caregiver.",
         "level": 2,
         "why": "Private follow-up gives the employee a chance to explain while a named adult protects the child."
       },
       {
-        "text": "Schedule a private conversation at the end of the shift and ask the lead teacher to monitor the employee without changing the assignment.",
+        "text": "Ask the lead teacher to observe the caregiver until you can meet privately at the end of the shift.",
         "level": 1,
         "why": "The lead teacher can observe, but the caregiver stays in charge of the group until the shift ends."
       },
       {
-        "text": "Tell staff that questioning your judgment will result in immediate dismissal.",
+        "text": "Tell the caregiver that you’ll dismiss them if they question your decision about the assignment.",
         "level": 0,
-        "why": "Threatening dismissal shuts down reporting and gives the director no evidence about the child's care."
+        "why": "A threat tells the caregiver nothing about how you’ll decide whether they can return to the group."
       }
     ],
     "paths": {
@@ -26,7 +26,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "prompt": "What do you tell the caregiver about returning to the group?",
         "options": {
           "0": {
-            "text": "Keep the floater in charge. Agree privately on what must change before reassignment.",
+            "text": "Keep the floater with the group while you and the caregiver agree on what needs to change before they return.",
             "why": "The floater keeps the group supervised. Clear expectations give the caregiver a fair way to demonstrate readiness."
           },
           "1": {
@@ -53,7 +53,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Flagging the dispute preserves the evidence. Someone still needs to verify the actual times and enter a traceable correction."
       },
       {
-        "text": "Replace the original record so nobody can see a change was made.",
+        "text": "Give the parent a clean copy with the corrected time and discard the original entry.",
         "level": 0,
         "why": "Replacing the source removes the evidence needed to explain the discrepancy to the parent."
       }
@@ -62,7 +62,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Show the parent their child’s original entry and the dated correction. Explain how the time was verified.",
+            "text": "Show the parent their child’s original entry and dated correction, explaining how you verified the time.",
             "why": "The parent can trace the change without seeing other children’s attendance. Both entries stay on file."
           },
           "1": {
@@ -79,14 +79,14 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What should happen before another handoff?",
     "options": [
       {
-        "text": "Check today's medication update against the plan. Name who reads it back at handoff.",
+        "text": "Check the medication update against the child’s plan and assign someone to read it back at each handoff.",
         "level": 2,
         "why": "The team checks the instruction that could be missed and agrees who will verify receipt on the next shift."
       },
       {
-        "text": "Ask the shift lead to read back today's medication update at handoff. Leave the two teams to work out who checks later changes.",
+        "text": "Ask the lead teacher to read back today’s update and let each shift work out who handles future changes.",
         "level": 1,
-        "why": "Today's read-back closes one gap. The next change can still go unverified if ownership remains unclear."
+        "why": "Someone checks today’s instruction. Tomorrow’s team may still assume someone else is doing it."
       },
       {
         "text": "Treat the disagreement as a personality issue and stop reviewing handoff records.",
@@ -98,11 +98,11 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Name who gives and who reads back the new instruction. Listen to the handoff.",
-            "why": "The earlier entries have been reconciled. An observed read-back checks whether both people can carry a new instruction across shifts."
+            "text": "Ask one caregiver to give the update and the other to read it back while you listen.",
+            "why": "You can hear whether both caregivers understand the new instruction before the shift changes."
           },
           "1": {
-            "text": "Have the lead teacher read back today’s change. Let the next shift decide who will do it tomorrow.",
+            "text": "Have the lead teacher read back today’s change and let the next shift decide who will do it tomorrow.",
             "why": "The change reaches this shift. The next pair of caregivers still lacks an assigned handoff."
           }
         }
@@ -115,7 +115,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "Who can take over now, and what should you review before the next shift?",
     "options": [
       {
-        "text": "Have a qualified adult take over. Review assignments and missed breaks before the next shift.",
+        "text": "Arrange qualified relief now and compare each caregiver’s assignments and missed breaks before the next shift.",
         "level": 2,
         "why": "The handoff addresses the current strain. Comparing actual assignments shows whether the same caregiver repeatedly carries the heaviest load."
       },
@@ -125,17 +125,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "A private discussion may reduce tension. The exhausted caregiver still needs a workable relief arrangement today."
       },
       {
-        "text": "Punish the complaining employee before examining assignments.",
+        "text": "Give the caregiver a written warning for leaving the tables unset and discuss the schedule later.",
         "level": 0,
-        "why": "Punishing the complaint before looking at assignments could leave a genuine coverage problem in place."
+        "why": "The caregiver stayed with a child who needed one-to-one support. Check who was available to relieve them before judging the unfinished setup."
       }
     ],
     "paths": {
       "preferred": {
         "options": {
           "0": {
-            "text": "Arrange an actual handoff now and find out why the named relief adult never took over.",
-            "why": "Find out whether the relief teacher actually arrived and took over. Another assignment may have kept them from getting there in time."
+            "text": "Have a qualified colleague take over now and find out what kept the relief teacher from getting there.",
+            "why": "The schedule already named a relief teacher. Another assignment may have kept that teacher from arriving."
           }
         }
       }
@@ -147,7 +147,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What protects supervision when two rooms need the same floater?",
     "options": [
       {
-        "text": "Keep both rooms covered. Name a qualified alternate for Tuesday's overlap.",
+        "text": "Have the teacher stay until a qualified colleague takes over, then arrange backup for next Tuesday’s overlap.",
         "level": 2,
         "why": "The director can support the educator's studies once actual qualified coverage is arranged in both rooms."
       },
@@ -157,7 +157,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Today’s group stays covered. The same overlap can recur without a named relief assignment for next Tuesday."
       },
       {
-        "text": "Count the floater in two classrooms simultaneously.",
+        "text": "Ask the floater to move back and forth between the two rooms until the other teacher returns.",
         "level": 0,
         "why": "One employee cannot supervise both classrooms at the same time."
       }
@@ -166,8 +166,8 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Keep the floater on one assignment. Find qualified cover for the other before anyone leaves.",
-            "why": "The trial roster no longer matches the two rooms. Each group needs someone physically available to take its assignment."
+            "text": "Keep the floater in one room and have another qualified teacher take over the second group before anyone leaves.",
+            "why": "The schedule has changed. Each group needs a qualified adult who can stay with the children."
           }
         }
       }
@@ -179,7 +179,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How will you decide whether the employee can safely return to the assignment?",
     "options": [
       {
-        "text": "Arrange qualified coverage. Speak privately with the employee before restoring the assignment.",
+        "text": "Arrange qualified relief while you speak privately with the employee about the duties they can safely handle.",
         "level": 2,
         "why": "The employee can discuss readiness privately while the children remain with qualified coverage."
       },
@@ -198,11 +198,11 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Keep relief assigned. Privately agree on safe duties and when to reassess.",
-            "why": "The children already have cover. The employee gets a specific assignment and knows when readiness for solo duty will be reviewed."
+            "text": "Keep the relief teacher with the toddlers while you agree privately on duties for today and when to check back.",
+            "why": "The employee knows what you need them to do today and when you’ll review their readiness to supervise alone."
           },
           "1": {
-            "text": "Keep today’s cover and leave tomorrow’s decision for whoever opens the program.",
+            "text": "Keep the relief teacher with the toddlers and let whoever opens tomorrow decide on the next assignment.",
             "why": "Today’s children stay supervised. Nobody has been assigned to assess readiness for the next shift."
           }
         }
@@ -211,11 +211,11 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C2Q01": {
     "correctLead": "You saved the footage and made the required reports. At pickup a parent asks, “Did the employee do it?”",
-    "repairLead": "Before pickup, you confirm that the original footage is saved, the reports have reached the agencies and qualified cover is in place. A parent asks who is supervising their child while the allegation is being assessed.",
+    "repairLead": "By pickup, you’ve confirmed that the footage is safe, the agencies have the reports and a qualified caregiver has taken over. A parent asks who is supervising their child.",
     "prompt": "What can you tell the parent today?",
     "options": [
       {
-        "text": "Tell the parent who supervises their child now. Keep the unresolved allegation private.",
+        "text": "Tell the parent who is supervising their child today without speculating about the allegation.",
         "level": 2,
         "why": "The family can hear what protects children now without hearing an allegation presented as a finding."
       },
@@ -225,7 +225,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "An update time helps the family plan. They can also be told who has taken responsibility for their child now."
       },
       {
-        "text": "Announce an unproven finding to every family.",
+        "text": "Tell all the families at pickup that you believe the employee struck the child.",
         "level": 0,
         "why": "Declaring guilt publicly risks identifying people and prejudging facts still being investigated."
       }
@@ -234,7 +234,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Explain who is supervising their child and when the family can expect an update.",
+            "text": "Explain that the investigation is still open, who is supervising their child and when you’ll check back.",
             "why": "The parent gets verified information about their child while investigators assess the allegation."
           }
         }
@@ -243,7 +243,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C2Q02": {
     "correctLead": "After you respond to the concerns about the child’s safety, another family accuses you of targeting unhoused parents.",
-    "repairLead": "A parent asks how staff distinguished the danger they saw from assumptions about the family’s housing. You learn that the child welfare call about today’s danger is still pending.",
+    "repairLead": "The child’s parent asks what worried staff and whether the family’s housing influenced your decision. You learn that nobody has called child welfare yet.",
     "prompt": "What should guide your response to the allegation of bias?",
     "options": [
       {
@@ -252,9 +252,9 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Specific observations give the director a basis for action and allow the family to challenge assumptions about housing."
       },
       {
-        "text": "Offer a private family meeting about supports and record the concern about bias. Leave the review of the underlying observations for another conversation.",
+        "text": "Offer a private meeting about housing resources and make a note to review the safety concerns later.",
         "level": 1,
-        "why": "A private meeting supports the family. The director still owes them a review of how the actual safety observations were evaluated."
+        "why": "The meeting may help the family. The immediate danger still needs to be reported."
       },
       {
         "text": "Treat homelessness alone as proof of neglect.",
@@ -279,7 +279,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Call county child welfare about today’s danger. Discuss the observed concerns privately with the affected parent.",
+            "text": "Call county child welfare now about today’s danger, then meet privately with the parent to discuss what staff observed.",
             "why": "The firsthand observations and reported threat require prompt action. Explain the basis for the decision without treating temporary housing as evidence of neglect."
           }
         },
@@ -293,12 +293,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How should you respond to the public allegations?",
     "options": [
       {
-        "text": "Preserve the records. Update the family privately with verified facts.",
+        "text": "Keep the original records and contact the family privately to explain what you’ve verified.",
         "level": 2,
         "why": "Preserving the original material supports review. A private factual response gives the family a contact without exposing confidential information."
       },
       {
-        "text": "Send a reassuring message about program safety to the entire parent group and leave the particular allegation for licensing to investigate.",
+        "text": "Reassure the whole parent group about center safety and leave the specific concerns to licensing.",
         "level": 1,
         "why": "General reassurance does not address the family's specific concern or protect the records needed to examine it."
       },
@@ -310,17 +310,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C2Q04": {
-    "correctLead": "You made the report. Staff are debating possible dismissal in the break room, and the child’s family asks what protection is in place.",
+    "correctLead": "A qualified caregiver has taken over and you’ve made the report. Staff are debating possible dismissal in the break room. The child’s family asks what you’ve done to protect their child.",
     "repairLead": "Staff are debating the allegation in the break room. A family asks what temporary protections are in place.",
-    "prompt": "What do you do about staff speculation?",
+    "prompt": "How do you address the staff conversation and the family’s question?",
     "options": [
       {
-        "text": "Keep qualified coverage. Stop staff-room speculation and give investigators the original accounts.",
+        "text": "Stop the speculation, keep the original accounts for investigators and tell the family privately who is supervising their child.",
         "level": 2,
-        "why": "Temporary protection can continue while the investigator assesses the allegation and the director limits workplace speculation."
+        "why": "The family can hear how you’re protecting their child while investigators review the original accounts."
       },
       {
-        "text": "Keep the temporary reassignment in place and discourage staff gossip, but postpone a factual family update until investigators finish.",
+        "text": "Keep the reassignment in place and stop the gossip, but wait until the investigation ends to update the family.",
         "level": 1,
         "why": "Reassignment and discouraging gossip protect people. A family can still receive an appropriate update on the verified safety process."
       },
@@ -339,7 +339,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
             "why": "The child’s protection and the individual reporting duty cannot wait for agreement in the break room. The family can hear what protects their child now."
           },
           "1": {
-            "text": "Stop the gossip and assign safe coverage. Wait for a staff meeting before addressing the report.",
+            "text": "Arrange safe coverage and stop the gossip, but wait for the staff meeting to decide who should report.",
             "why": "Coverage and privacy help, but a staff meeting cannot be a prerequisite for promptly reporting the witness’s account."
           }
         }
@@ -352,7 +352,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What do you say to the parent, and what do you do about the assignment?",
     "options": [
       {
-        "text": "Keep the caregiver assigned. Discuss the parent's specific concern privately.",
+        "text": "Keep the caregiver assigned while you speak privately with the parent about any specific conduct that worries them.",
         "level": 2,
         "why": "The director hears the family and checks that any arrangement preserves children's supervision and fair treatment of a qualified employee."
       },
@@ -371,7 +371,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Keep the assignment. Explain how the program handles any new concern about conduct.",
+            "text": "Keep the caregiver assigned and explain to the parent how you would check any specific concern about care.",
             "why": "The parent has already had a private opportunity to describe an incident. They know how a concrete concern will be heard while the caregiver receives fair treatment."
           },
           "1": {
@@ -383,7 +383,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Keep the caregiver assigned. Document the reported treatment and hear any specific concern privately.",
+            "text": "Keep the caregiver assigned, document the staff member’s concern and ask the parent privately what they observed.",
             "why": "The director can address the reported bias while giving the family room to describe an actual observation."
           }
         }
@@ -396,7 +396,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What information can you share with families while you protect the employee’s privacy?",
     "options": [
       {
-        "text": "Explain the verified safeguards and timing of updates. Protect the employee's privacy.",
+        "text": "Tell families who is caring for the children today and when they can expect an update without sharing personnel details.",
         "level": 2,
         "why": "Families learn how children are protected and who will update them without obtaining confidential information about the employee."
       },
@@ -406,26 +406,26 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Protecting personal details matters. General reassurance withholds process information the director could share."
       },
       {
-        "text": "Name the accused employee and declare guilt before findings.",
+        "text": "Name the employee and tell families you’re convinced the allegation is true.",
         "level": 0,
         "why": "Naming an employee and declaring guilt treats an unresolved allegation as established."
       }
     ]
   },
   "C2Q07": {
-    "correctLead": "You stop repeated questioning and report appropriately, but a colleague has already written speculative notes.",
+    "correctLead": "You stopped the questioning and called child welfare. One staff member wrote down the child’s words and another added guesses about what happened in a separate note.",
     "repairLead": "The teacher brings the child’s account and another staff member’s speculative notes. The child welfare call is still pending.",
     "prompt": "What should happen to the records?",
     "options": [
       {
-        "text": "Keep original notes. Date corrections and identify what each writer actually witnessed.",
+        "text": "Keep both original notes and add a dated explanation separating firsthand observations from the writer’s guesses.",
         "level": 2,
         "why": "Original notes stay available, while dated corrections show which details were observed and which were interpretations."
       },
       {
-        "text": "Keep the originals and add a dated note identifying which details were personally observed. Leave the speculative statements unaddressed.",
+        "text": "Keep both originals and ask each writer to sign and date their account without clarifying the assumptions.",
         "level": 1,
-        "why": "This preserves the record and identifies firsthand facts, but an investigator may still mistake the unmarked speculation for an observation."
+        "why": "The signatures show who wrote each note. They don’t tell investigators whether the writer saw something or inferred it."
       },
       {
         "text": "Have staff rehearse a single story before meeting investigators.",
@@ -438,7 +438,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "prompt": "How do you handle the pending call and the two accounts?",
         "options": {
           "0": {
-            "text": "Call child welfare now. Preserve both originals and identify which details came from the child.",
+            "text": "Call child welfare now and keep both accounts, making clear which words came directly from the child.",
             "why": "The disclosure can be reported immediately. Keeping the accounts separate lets the investigator distinguish what the child said from staff interpretation."
           },
           "1": {
@@ -455,12 +455,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How do you prevent a repeat coverage gap?",
     "options": [
       {
-        "text": "Keep a qualified opener on site. Record arrival times and name tomorrow's backup.",
+        "text": "Confirm who can cover the appointment, record actual arrival times and arrange a qualified backup for tomorrow.",
         "level": 2,
-        "why": "Checking who is actually present protects the children at opening and produces an accurate record for addressing repeat lateness."
+        "why": "You can cover today’s absence, address repeated lateness with accurate records and check who will be there tomorrow."
       },
       {
-        "text": "Stay with the group and verify coverage for today's appointment. Ask the opening team to discuss the recurring gap at its next meeting.",
+        "text": "Stay with the group during today’s appointment and put the opening schedule on the agenda for the next meeting.",
         "level": 1,
         "why": "The director covers today's gap. The next opening still needs a named fallback and a way to verify attendance."
       },
@@ -474,8 +474,8 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Stay with today’s children. Hold tomorrow’s admissions until qualified cover arrives.",
-            "why": "The director can protect today’s group even when no backup is available. Tomorrow’s admission decision needs an explicit staffing condition."
+            "text": "Stay with the group today and have families wait tomorrow until a qualified teacher is ready to take over.",
+            "why": "You can supervise today’s group. Tomorrow, staff need to know when they can safely welcome families if the opener is late again."
           },
           "1": {
             "text": "Stay with today’s group and leave tomorrow’s opening to the posted schedule.",
@@ -486,22 +486,22 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C3Q02": {
-    "correctLead": "You prevent excess attendance, but a parent insists that a few minutes over ratio does not matter.",
+    "correctLead": "The thirteenth child is still with their parent. The parent says a few minutes over the limit won’t hurt anyone.",
     "repairLead": "At the next opening, one qualified teacher has 12 children. A family is still at the door with a thirteenth child. No qualified relief has arrived.",
-    "prompt": "Who can come into the classroom while you wait for relief?",
+    "prompt": "What do you tell the family at the door?",
     "options": [
       {
-        "text": "Keep arrivals with parents until qualified relief arrives or attendance drops.",
+        "text": "Ask families to stay with arriving children until a qualified teacher joins the group or a child leaves.",
         "level": 2,
-        "why": "A named handoff or delayed admission keeps actual supervision within the stated classroom limit."
+        "why": "The teacher already has 12 children. Each family needs to know when a teacher can take responsibility for their child."
       },
       {
-        "text": "Keep the arriving child with their parent and call qualified relief. Leave the next arriving families to check in as usual.",
+        "text": "Ask this parent to wait while you call for relief and let the next families follow the usual check-in routine.",
         "level": 1,
         "why": "Today's arriving child is safe with their parent. Without an intake plan, the next family could enter before relief arrives."
       },
       {
-        "text": "Allow the excess ratio because it will probably last only a few minutes.",
+        "text": "Tell the parent they can leave their child now because you expect a second teacher in a few minutes.",
         "level": 0,
         "why": "The children would be over the stated limit throughout those minutes."
       }
@@ -510,7 +510,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Explain why the child must wait with their parent. Give the family a time for a staffing update.",
+            "text": "Explain why the child needs to stay with their parent and tell them when you’ll have a staffing update.",
             "why": "The thirteenth child has not been admitted. The parent gets a concrete update while the teacher keeps the existing group."
           }
         }
@@ -518,22 +518,22 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C3Q03": {
-    "correctLead": "You verify licensing limits, but the enrollment team has already promised families new spaces.",
+    "correctLead": "You’ve checked the room limits and staffing. The enrollment team has already offered more places than you can provide.",
     "repairLead": "The enrollment team advertised openings before verifying age-group staffing and capacity.",
-    "prompt": "The families believe they have places. What do you tell them?",
+    "prompt": "How do you handle the offers that families have already received?",
     "options": [
       {
-        "text": "Check classroom limits and qualified staffing. Call families whose promised spaces cannot open.",
+        "text": "Check the classroom limits and staffing for that age group, then call families whose offers you need to change.",
         "level": 2,
         "why": "A capacity check tied to children's ages and available staff gives the director reliable information to correct earlier offers."
       },
       {
-        "text": "Pause new offers and check the classroom's approved capacity. Wait for families with existing offers to call before discussing changes.",
+        "text": "Pause new offers while you check the room’s capacity and discuss existing offers as families call you.",
         "level": 1,
         "why": "Pausing offers prevents new promises. Families already planning around a place still need a timely correction."
       },
       {
-        "text": "Use the site's overall licensed number to justify the promised places and combine the available teachers temporarily, regardless of children's ages.",
+        "text": "Honor every offer by pooling the teachers across rooms as long as total enrollment stays within the site limit.",
         "level": 0,
         "why": "An overall site number does not establish that this classroom can safely and lawfully accept that age mix."
       }
@@ -542,7 +542,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Call the families with the verified openings. Offer a waiting-list place where the promised space is unavailable.",
+            "text": "Call each family to confirm their child’s place or offer a spot on the waiting list if the room is full.",
             "why": "The room and staff have already been checked. Families now need accurate information about whether their child has a place."
           }
         }
@@ -550,14 +550,14 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C3Q04": {
-    "correctLead": "You arrange a safe response to the water outage, but a family arrives expecting normal care.",
+    "correctLead": "You’ve closed the affected rooms and arranged supervised pickup. A family arrives expecting to drop off their child.",
     "repairLead": "The water remains unavailable and staff disagree whether operations can continue.",
-    "prompt": "What do you need to confirm before care can continue?",
+    "prompt": "How do you handle arrivals while the toilets and sinks are out of service?",
     "options": [
       {
-        "text": "Pause intake. Verify safe operations with licensing and arrange supervised pickup if needed.",
+        "text": "Pause admissions while you check with licensing about safe care and arrange supervised pickup if needed.",
         "level": 2,
-        "why": "This addresses supervision, sanitation and family reunification while the director verifies which operations can safely continue."
+        "why": "Children still need supervision while you check whether usable bathrooms and handwashing facilities are available."
       },
       {
         "text": "Pause admissions, supervise children already present, and notify families about the outage while awaiting a repair estimate.",
@@ -565,7 +565,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Pausing intake and alerting families help, but a repair estimate cannot establish whether care can safely continue while facilities are unusable."
       },
       {
-        "text": "Tell families the water outage has been resolved operationally because staff purchased bottled water, even though the toilets and handwashing sinks remain unusable.",
+        "text": "Resume admissions once staff have enough bottled water for each classroom and let families know about the repair.",
         "level": 0,
         "why": "Bottled drinking water does not restore toilets or handwashing sinks."
       }
@@ -574,7 +574,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Keep arrivals out of the affected rooms. Tell the family where the supervised handoff will happen.",
+            "text": "Explain which rooms are closed and where staff are supervising children who are waiting for pickup.",
             "why": "The immediate response is underway. The arriving family needs the current closure or pickup arrangement before leaving a child."
           }
         }
@@ -587,17 +587,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What demonstrates that the plan actually works?",
     "options": [
       {
-        "text": "Have the substitute rehearse evacuation using each child's supports. Record obstacles.",
+        "text": "Watch the substitute practice the evacuation with each child’s supports and record any obstacles you see.",
         "level": 2,
         "why": "A drill with the actual substitute and supports shows whether each child can use the plan."
       },
       {
-        "text": "File the revised evacuation plan, email it to substitutes, and assume staff will follow it without a supervised drill.",
+        "text": "Email the revised plan to substitutes and have them confirm they’ve read it before the next drill.",
         "level": 1,
         "why": "Distribution creates a record of notice. It gives no evidence that substitutes can carry out the evacuation."
       },
       {
-        "text": "Excuse children who need extra mobility or sensory support from the evacuation drill and count their absence as an acceptable accommodation rather than testing their plan.",
+        "text": "Let children who need mobility or sensory support skip the drill and record the exemptions in their plans.",
         "level": 0,
         "why": "Excluding children from the drill hides the very barriers the plan needs to address."
       }
@@ -606,7 +606,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Find a usable route with the child and assigned adult. Rehearse it during the next drill.",
+            "text": "Work with the child and assigned adult to find an accessible route, then practice it together during the next drill.",
             "why": "A route the child cannot use is the observed problem. Practicing the accessible route with the responsible adult tests whether the correction works."
           }
         }
@@ -614,22 +614,22 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C3Q06": {
-    "correctLead": "You remove unsafe food, but a staff member says the disposal rules are confusing.",
-    "repairLead": "Before snack, an aide points to two packages. One has a quality date that has passed. The other was left out of the refrigerator. The aide asks whether the same rule applies.",
-    "prompt": "How do you correct the food-safety process?",
+    "correctLead": "You’ve removed the unsafe food. An aide asks why you discarded two items but checked the third before deciding.",
+    "repairLead": "Before snack, an aide shows you a shelf-stable package past its quality date and a refrigerated item left out at an unsafe temperature. The aide asks whether the same rule applies.",
+    "prompt": "How do you help the aide decide which foods to use?",
     "options": [
       {
-        "text": "Set aside suspect food. Watch the aide check formula dates and storage temperatures.",
+        "text": "Set the questionable food aside while you watch the aide check the dates and storage temperatures.",
         "level": 2,
         "why": "The director removes current hazards and watches whether staff can distinguish the different storage and labeling risks next time."
       },
       {
-        "text": "Email the food-storage rules to staff and ask them to initial a checklist, without checking later food-handling practices.",
+        "text": "Send staff the food storage rules and have each person initial a checklist to confirm they read them.",
         "level": 1,
         "why": "A signed acknowledgment records receipt of instructions. It does not show how the aide handles food in practice."
       },
       {
-        "text": "Treat the infant formula's use-by marking as a general freshness suggestion, and apply the same discretionary food-date rule to every item in the storeroom.",
+        "text": "Show the aide how to judge all foods, including infant formula, by the condition of the package and the smell.",
         "level": 0,
         "why": "An infant formula use-by date and the storage temperature of perishable food require different decisions from an ordinary quality date."
       }
@@ -638,7 +638,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Ask the aide to demonstrate the three decisions using a quality date, a formula use-by date, and a temperature log.",
+            "text": "Ask the aide to walk you through each decision using the quality date, the formula use-by date and the temperature log.",
             "why": "Unsafe food was already removed. The demonstration shows whether the aide can distinguish quality dates, formula limits and unsafe storage."
           }
         }
@@ -646,7 +646,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Set aside the temperature-abused food. Have the aide check the shelf-stable package’s condition and storage history.",
+            "text": "Set aside the food that got too warm and help the aide check the other package for damage and proper storage.",
             "why": "A passed quality date and unsafe refrigeration are different facts. The two items call for separate decisions under the program’s food-safety procedure."
           }
         }
@@ -655,21 +655,21 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C3Q07": {
     "correctLead": "You correct the pickup record, but yesterday's log has several nicknames without times.",
-    "repairLead": "The director finds another sign-out with a nickname and no verified departure time.",
+    "repairLead": "You find another entry in yesterday’s sign-out log with a nickname and no departure time.",
     "prompt": "How would you fix yesterday's entries and today's pickup routine?",
     "options": [
       {
-        "text": "Keep originals, add verified corrections and reteach the sign-out at pickup.",
+        "text": "Add verified corrections beside the original entries and show families how to sign out at today’s pickup.",
         "level": 2,
         "why": "Verified corrections preserve the integrity of earlier records, and clearer handoff instructions address why the errors recur."
       },
       {
-        "text": "Keep the original entries and ask families to verify the missing details. Plan to discuss the recurring handoff problem at next month's meeting.",
+        "text": "Keep the originals, ask families to confirm the missing details and put sign-out procedures on next month’s agenda.",
         "level": 1,
         "why": "Seeking accurate details protects the record. Waiting a month leaves staff without a corrected procedure at the next pickup."
       },
       {
-        "text": "Rewrite yesterday's pickup records using each family's usual arrival time and replace the original entries so the paperwork appears complete during inspection.",
+        "text": "Replace the incomplete entries with new ones using each family’s usual pickup time to fill in the blanks.",
         "level": 0,
         "why": "Usual pickup times are estimates. Entering them as departure times would make them look verified."
       }
@@ -681,17 +681,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What can you authorize now?",
     "options": [
       {
-        "text": "Keep both arrivals with their families. Explain the limit and arrange alternatives.",
+        "text": "Ask both families to stay with their children while you explain the capacity limit and help them find alternatives.",
         "level": 2,
         "why": "The arriving children stay with responsible adults until a safe placement is available, and the team addresses the enrollment conflict."
       },
       {
-        "text": "Keep both arriving children with their families and explain that the center is full today. Defer reviewing why both families expected places.",
+        "text": "Tell both families the center is full and ask them to try again tomorrow before you review the conflicting offers.",
         "level": 1,
         "why": "The immediate capacity limit is protected, but families still need follow-up on the conflicting offers."
       },
       {
-        "text": "Adjust the attendance records so two additional children fit on paper, then promise the families that the discrepancy will be corrected before the next licensing visit.",
+        "text": "Change the attendance sheet to make room for both children and plan to reconcile the entries at closing.",
         "level": 0,
         "why": "Changing attendance entries changes the paperwork, not the number of children in care."
       }
@@ -706,8 +706,8 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Keep the second child with their family until verified sign-out. Leave the absent child enrolled.",
-            "why": "The first child is already in care. Check that the child has actually left before using that place for another child."
+            "text": "Leave the absent child enrolled and ask the second family to wait until you confirm a child has signed out and left.",
+            "why": "The first child is already in care. A space opens when a child actually leaves the center."
           },
           "1": {
             "text": "Keep the second family waiting and say you will call tomorrow, without checking today’s departures.",
@@ -723,7 +723,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "lead": "Both arriving children are now in care. A physical headcount puts the center one child over its licensed capacity. Both rooms have enough teachers.",
         "options": {
           "0": {
-            "text": "Pause admissions. Supervise both children while arranging an authorized pickup.",
+            "text": "Pause admissions and keep both children supervised while you arrange for an authorized adult to pick one up.",
             "why": "Both children have already entered. Maintain supervision until the handoff brings attendance within the licensed limit. Preserve the original times and check whether you need to notify anyone."
           },
           "1": {
@@ -740,21 +740,21 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C3Q09": {
     "correctLead": "The licensing analyst’s identity and assignment are confirmed. The analyst requests current records, and staff cannot find one folder.",
-    "repairLead": "The visitor presents credentials. A teacher tells you that some records may be in another room.",
+    "repairLead": "The visitor shows you their credentials and asks for a folder of current records. A teacher thinks it may be in another room.",
     "prompt": "How should the center handle access and records?",
     "options": [
       {
-        "text": "Verify credentials. Help locate the records while qualified teachers supervise the children.",
+        "text": "Verify the analyst’s credentials and help locate the folder while qualified teachers stay with the children.",
         "level": 2,
         "why": "The analyst can inspect required records while qualified staff continue supervising the children."
       },
       {
-        "text": "Verify the credentials and arrange access while qualified staff supervise the children. Leave the missing records for a later search.",
+        "text": "Verify the analyst’s credentials and provide the records on hand, leaving the folder search for the next shift.",
         "level": 1,
         "why": "Verified access is a good start. Assign someone to find the missing records and tell the analyst when to expect them."
       },
       {
-        "text": "Alter records before the inspection to remove discrepancies.",
+        "text": "Ask the analyst to wait while you change entries that don’t match the center’s other records.",
         "level": 0,
         "why": "Altering records before inspection conceals the condition the analyst is there to examine."
       }
@@ -763,8 +763,8 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Give the analyst the available records and assign someone off classroom duty to locate the folder.",
-            "why": "The analyst has been verified. A named search keeps the inspection moving while teachers stay with their children."
+            "text": "Give the analyst the available records and ask someone free of classroom duties to look for the folder.",
+            "why": "You’ve already verified the analyst’s identity. The search can start right away while teachers stay with their groups."
           },
           "1": {
             "text": "Bring the records you have and leave the missing folder for the next shift to find.",
@@ -780,17 +780,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How do you help the parent and keep the center covered?",
     "options": [
       {
-        "text": "Tell hospital social work about the travel barrier. Name a liaison and maintain classroom coverage.",
+        "text": "Maintain classroom coverage and assign a staff member to contact the hospital social worker about the parent’s transportation.",
         "level": 2,
-        "why": "The hospital and program have named people to coordinate the handoff while remaining children keep their coverage."
+        "why": "The parent has a contact who can help with transportation while qualified teachers stay with the children at the center."
       },
       {
-        "text": "Maintain classroom coverage and update the hospital about the parent's travel difficulty. Leave coordination of the next handoff unassigned.",
+        "text": "Keep the classrooms staffed and tell the hospital the parent can’t travel, leaving the next call to whoever is free.",
         "level": 1,
         "why": "Telling the hospital about the transport barrier helps. Nobody is assigned to confirm the next contact or handoff."
       },
       {
-        "text": "Assume the center has obtained temporary medical consent authority because the parent cannot get to the hospital, and tell the hospital to proceed under that assumption.",
+        "text": "Tell the hospital the center will give medical consent on the parent’s behalf because the parent can’t get there.",
         "level": 0,
         "why": "A parent's inability to travel does not by itself transfer medical consent authority to the center."
       }
@@ -799,7 +799,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Call the receiving clinician to confirm who has the child. Connect the family with hospital social work.",
+            "text": "Keep classrooms staffed while you confirm who’s caring for the child and connect the parent with the hospital social worker.",
             "why": "First establish the child’s handoff. Hospital social work can address the travel barrier while the program maintains qualified coverage."
           }
         }
@@ -812,17 +812,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What should you tell the medical team about the episode?",
     "options": [
       {
-        "text": "Give clinicians the plan and each witness's account. Mark estimated times.",
+        "text": "Give the medical team the child’s plan and both witnesses’ accounts, pointing out which times are estimates.",
         "level": 2,
-        "why": "Clinicians receive the known baseline, observed episode and uncertainty needed to interpret the child's change."
+        "why": "The plan tells the team about the child’s usual needs. Separate accounts show what each person saw and where the timing is uncertain."
       },
       {
-        "text": "Give the clinician the plan and the first witness’s timing. Leave out the other witness’s conflicting estimate.",
+        "text": "Give the medical team the plan and use the first witness’s times as the official timeline of the episode.",
         "level": 1,
         "why": "The clinician receives part of the history. Knowing which timing is uncertain and who saw each change helps the clinician interpret the episode."
       },
       {
-        "text": "Delay any urgent medical assistance until the staff agree on a single explanation for the episode, then submit that consensus as if it were a confirmed diagnosis.",
+        "text": "Ask the medical team to wait until staff agree on what caused the episode before they begin care.",
         "level": 0,
         "why": "Waiting for a consensus can delay urgent care and produce a diagnosis no witness is qualified to confirm."
       }
@@ -834,7 +834,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What would you ask the incoming staff to demonstrate?",
     "options": [
       {
-        "text": "Have incoming staff locate the current allergy plan and demonstrate who gives the medication and who calls 911.",
+        "text": "Have the team find the current allergy plan and rehearse who gives the medication and who calls 911.",
         "level": 2,
         "why": "The immediate emergency was handled. A demonstration shows whether the next shift can locate the plan and act on its assigned roles."
       },
@@ -844,24 +844,24 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Showing staff where to find the plan improves access. A rehearsal should verify they can retrieve it during a real transition."
       },
       {
-        "text": "Replace the clinician's allergy response plan with a simplified staff-created version based on recent practice, and avoid contacting the child's medical team.",
+        "text": "Have staff write a new plan from memory and use it in place of the clinician’s instructions.",
         "level": 0,
         "why": "An improvised replacement can conflict with the child's authorized clinical instructions."
       }
     ]
   },
   "C4Q04": {
-    "correctLead": "You prevent unauthorized medication administration, but the parent insists the text message should be enough.",
-    "repairLead": "The parent asks what documentation is still needed. The director cannot yet verify all instructions or the caregiver's authority to give the dose.",
+    "correctLead": "You’ve held the dose because the instructions conflict. The parent insists the text message should be enough.",
+    "repairLead": "The parent asks what paperwork you need. You still can’t verify the dose or the caregiver’s authority to give it.",
     "prompt": "How do you handle the dose and update the family?",
     "options": [
       {
-        "text": "Hold the unverified dose. Check orders and consent, update the parent and escalate urgent symptoms.",
+        "text": "Hold the dose and tell the parent which instructions and permissions you need to verify, seeking help for urgent symptoms.",
         "level": 2,
         "why": "The order and authorization tell you what can be given and by whom. Seek help promptly if the child’s symptoms become urgent."
       },
       {
-        "text": "Hold the dose while the director checks the documented instructions. Leave the family without an update on the delay.",
+        "text": "Hold the dose while you check the written instructions and wait for the parent to call back for an update.",
         "level": 1,
         "why": "Holding an unverified dose is appropriate. The family needs a clear update and prompt escalation if the child's condition requires it."
       },
@@ -875,7 +875,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Tell the parent which order or authorization is missing. Keep the dose on hold while you obtain it.",
+            "text": "Explain why the text and label need to agree and keep the dose on hold until you verify the instructions and authorization.",
             "why": "The dose was already withheld. Identifying the missing authorization helps the family and prescriber resolve it. Urgent symptoms still need prompt medical attention."
           }
         }
@@ -884,21 +884,21 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   },
   "C4Q05": {
     "correctLead": "You correct the handoff language, but the clinician asks for an exact symptom timeline.",
-    "repairLead": "The clinician asks staff to distinguish the child's usual presentation from what actually changed today.",
+    "repairLead": "The clinician asks how the child usually communicates and what staff noticed today.",
     "prompt": "What details will help the clinician understand what changed?",
     "options": [
       {
-        "text": "Report changes from baseline, when staff saw them and what they did.",
+        "text": "Describe what the child usually does, when staff first noticed a change and how they responded.",
         "level": 2,
         "why": "The clinician can distinguish baseline from change and trace reported symptoms to the people who observed them."
       },
       {
-        "text": "Report the observed symptoms and the action staff took. Leave out which times are estimates and how this differs from the child's baseline.",
+        "text": "List the symptoms and what staff did in response, leaving the child’s usual behavior and timing for later.",
         "level": 1,
         "why": "Symptoms and actions help. Without baseline or timing uncertainty, the clinician may misunderstand how quickly the change developed."
       },
       {
-        "text": "Invent precise timings from memory instead of explaining uncertainty.",
+        "text": "Fill in the gaps in the timeline with precise times based on how long the routine usually takes.",
         "level": 0,
         "why": "Invented times create false precision in a clinical handoff."
       }
@@ -907,7 +907,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Give the times staff actually recorded and name which changes were only estimated.",
+            "text": "Walk the clinician through the recorded times and point out which times staff could only estimate.",
             "why": "The clinician already has a factual handoff. Distinguishing timestamps from estimates answers the request for greater precision."
           }
         }
@@ -920,12 +920,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "At the next handoff, how will you check that the substitute knows the plan?",
     "options": [
       {
-        "text": "Check the latch. Watch the substitute demonstrate positioning and headcount at handoff.",
+        "text": "Watch the substitute check the latch, take their assigned position and count the children during the handoff.",
         "level": 2,
-        "why": "Securing the gate addresses today's risk. A demonstrated handoff checks that substitute staff can implement the plan next time."
+        "why": "You can see whether the substitute knows where to stand and can keep track of the group as staff change over."
       },
       {
-        "text": "Check the latch and brief the substitute before the next transition. Close the follow-up after the substitute acknowledges the briefing.",
+        "text": "Check the latch together and ask the substitute to confirm they understand the plan before the next transition.",
         "level": 1,
         "why": "A briefing improves awareness, but acknowledgment alone cannot show that the substitute can carry it out."
       },
@@ -957,14 +957,14 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "Who will stay with the child, and how will you arrange pickup?",
     "options": [
       {
-        "text": "Keep qualified coverage, activate the late-pickup plan and verify authority before release.",
+        "text": "Have a qualified adult stay with the child while you follow the late-pickup plan and verify who can take them home.",
         "level": 2,
         "why": "Named coverage, escalation and a verified receiving adult protect the child throughout the delay."
       },
       {
-        "text": "Arrange qualified closing coverage and continue attempts to reach authorized adults. Leave the next escalation decision unassigned.",
+        "text": "Have a qualified adult stay with the child and keep trying the same contacts until someone answers.",
         "level": 1,
-        "why": "Someone is supervising the child and calling the contacts. Decide who will make the next call and when."
+        "why": "The child has someone with them. Decide who will take the next step in the closing plan if nobody answers."
       },
       {
         "text": "Release the child to a familiar neighbor whose pickup authority has not been verified.",
@@ -991,7 +991,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "prompt": "What do you review with the parent?",
         "options": {
           "0": {
-            "text": "Show the parent the pickup time and verified sign-out. Review which contacts they want listed for next time.",
+            "text": "Review the signed pickup record with the parent and ask which contacts they’d like to list for next time.",
             "why": "The child has already left with an authorized adult. The record explains the handoff and the family can update the plan."
           },
           "1": {
@@ -1012,14 +1012,14 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "The first family is at the door. What do you check before accepting the child?",
     "options": [
       {
-        "text": "Check who's present. Hold admissions until a qualified opener or backup arrives.",
+        "text": "Check who is on site and ask the family to wait until a qualified opener can take the child.",
         "level": 2,
         "why": "An actual opening check lets the director adjust admissions or obtain qualified relief before another gap develops."
       },
       {
-        "text": "Require employees to sign the attendance policy again and assume that a written acknowledgment prevents future gaps.",
+        "text": "Check the signed attendance agreements and call the scheduled opener to confirm when they expect to arrive.",
         "level": 1,
-        "why": "Acknowledgments can clarify expectations. They do not show who physically arrived or arrange backup coverage."
+        "why": "An arrival estimate helps you plan, but you still need to decide who can take responsibility for the child now."
       },
       {
         "text": "Tell employees to solve all coverage gaps without management involvement.",
@@ -1034,7 +1034,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What should the team try at the next transition?",
     "options": [
       {
-        "text": "Keep the sensory supports. Observe the transition and assign each adult a role.",
+        "text": "Agree on each adult’s role and watch how the child participates with the sensory supports in place.",
         "level": 2,
         "why": "The team can use observations of the child's participation to choose supports and make them consistent across staff."
       },
@@ -1044,7 +1044,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "The aide can help today. Without a shared approach, the child’s access depends on which adult is present."
       },
       {
-        "text": "Exclude the child from transitions rather than evaluate accommodations.",
+        "text": "Keep the child out of group transitions until they can manage the noise on their own.",
         "level": 0,
         "why": "Exclusion removes the opportunity to learn whether an adjustment would allow successful participation."
       }
@@ -1053,8 +1053,8 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Try the child’s sensory support during a transition. Assign the aide to record how the child participates.",
-            "why": "An observed trial gives the team information about this child without assuming the disputed adjustment was already in place."
+            "text": "Try the sensory support at the next transition and ask the aide to record how the child participates.",
+            "why": "The team can use the aide’s observations to decide whether the change helps this child."
           },
           "1": {
             "text": "Ask the aide to record what overwhelms the child and leave the proposed adjustment for next month.",
@@ -1070,7 +1070,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What should the director coordinate next?",
     "options": [
       {
-        "text": "Name who brings the prescribed injector and plan, and who checks both at each handoff.",
+        "text": "Agree with the family and school on who brings the injector and plan and who checks both at each handoff.",
         "level": 2,
         "why": "The family and authorized staff can trace the child’s medication and plan across settings. A named receiver can flag a missing item immediately."
       },
@@ -1080,7 +1080,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "The school has a role, but ending the center's involvement leaves an unresolved gap between the two settings."
       },
       {
-        "text": "Create a replacement medical protocol without clinical authorization.",
+        "text": "Write a new medical plan for both programs to use while you wait for the clinician’s approval.",
         "level": 0,
         "why": "A staff-created medical protocol can contradict the child's authorized clinical plan."
       }
@@ -1092,12 +1092,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What must be in place before this child can join the outing?",
     "options": [
       {
-        "text": "Name the trip supervisor. Confirm transport and AAC access before departure.",
+        "text": "Confirm who will supervise the child, how they’ll travel and how they’ll use their AAC device throughout the trip.",
         "level": 2,
         "why": "The director verifies transport, communication support and actual supervision before committing to an inclusive trip."
       },
       {
-        "text": "Hold the trip while you confirm qualified coverage. Leave the transport plan and communication access for the next planning meeting.",
+        "text": "Delay the trip while you arrange qualified supervision and leave transport and AAC access for the next meeting.",
         "level": 1,
         "why": "Holding the trip protects immediate safety. Coverage alone cannot establish that the child can travel, communicate and participate."
       },
@@ -1112,7 +1112,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "prompt": "How do you address the concern about this particular route?",
         "options": {
           "0": {
-            "text": "Walk the route with the assigned adult. Confirm how the child will use their AAC at the difficult transition.",
+            "text": "Walk the route with the assigned adult to check supervision and AAC access at the difficult transition.",
             "why": "An adult and communication support were already named. Checking the actual route tests whether both will be available where the concern arose."
           }
         }
@@ -1122,15 +1122,15 @@ window.COMPASS_QUESTION_FOLLOWUPS={
   "C5Q05": {
     "correctLead": "You assigned a reviewer and checked one handoff. On another shift, an inspector finds that the same step was missed again.",
     "repairLead": "Another inspection finds the same handoff omission. The inspector asks how management checked practice after the last finding.",
-    "prompt": "The inspector wants to know what staff do differently now. What could you show them?",
+    "prompt": "How will you show the inspector whether staff are following the handoff procedure?",
     "options": [
       {
-        "text": "Observe an actual emergency handoff, then check the same step on another shift.",
+        "text": "Record what you see during a handoff and check the same step on another shift after coaching staff.",
         "level": 2,
         "why": "Observation after coaching tests whether the missing handoff step happens on the job."
       },
       {
-        "text": "Require signatures on another policy memo, then mark the repeated deficiencies resolved in the program files.",
+        "text": "Have each shift sign a copy of the revised procedure and use those signatures to close the finding.",
         "level": 1,
         "why": "Signatures show that staff saw the memo. Closing the finding requires evidence that practice changed."
       },
@@ -1144,7 +1144,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Show the first check, coach the missed step on this shift, and return to observe it.",
+            "text": "Show the inspector your first observation, coach this shift on the missed step and return to watch the next handoff.",
             "why": "One successful observation did not establish that the correction reached the other shift. The next observation shows whether the coached step is occurring."
           }
         }
@@ -1152,12 +1152,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C5Q06": {
-    "correctLead": "The learner completes the coached reporting step without a prompt. The director now needs to know whether that skill carries into a different situation.",
+    "correctLead": "The directors can now perform the step they practiced without a prompt. You want to know how they’ll respond in a different situation.",
     "repairLead": "The quiz results look strong, but several learners hesitate during the unfamiliar role play.",
     "prompt": "How will you check whether the directors can use the reporting procedure on the job?",
     "options": [
       {
-        "text": "Use an unfamiliar reporting case, then observe a comparable decision in supervised practice.",
+        "text": "Give the directors a new reporting case and later watch them make a similar decision during supervised practice.",
         "level": 2,
         "why": "A fresh case gives the directors a chance to apply the rule. A later observation shows whether they use it on the job."
       },
@@ -1174,17 +1174,17 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C5Q07": {
-    "correctLead": "You return the child's communication device. At the next transition, a substitute puts it on a high shelf to get everyone out the door faster.",
+    "correctLead": "You returned the child’s communication device. As the group heads outside, the substitute puts it on a high shelf to get everyone out the door faster.",
     "repairLead": "Staff say the device should be available, but you see the child reach for it as the group moves outside. It's still on a shelf in the classroom.",
     "prompt": "What would you do before the next transition?",
     "options": [
       {
-        "text": "Return the AAC device. Watch how the substitute keeps it accessible at handoff.",
+        "text": "Return the device now and watch how the substitute keeps it within the child’s reach as the group moves outside.",
         "level": 2,
-        "why": "Keeping the child's communication available and briefing each responsible adult protects access when routines and staff change."
+        "why": "The child needs a way to communicate during the move. Watching the substitute lets you catch problems while you can still help."
       },
       {
-        "text": "Return the device to the child and coach today's substitute privately. Leave the next substitute's handoff as it is.",
+        "text": "Give the device back and coach today’s substitute privately, leaving the usual briefing for future substitutes unchanged.",
         "level": 1,
         "why": "The child regains their device today. The same problem can recur if the next substitute receives no instruction."
       },
@@ -1201,9 +1201,9 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How will you check whether staff are writing fairer reports?",
     "options": [
       {
-        "text": "Compare the report with witness accounts. Observe a similar transition and coach the teacher on any differences you notice.",
+        "text": "Compare the report with witness accounts and coach the teacher as you review how they describe similar incidents.",
         "level": 2,
-        "why": "Comparable incidents and observed responses let the director identify whether different labels lead to different treatment."
+        "why": "Look for differences in the words staff use and which actions they report when two children do similar things."
       },
       {
         "text": "Have teachers sign the revised incident-report policy, then wait until next month's team meeting to evaluate the reports.",
@@ -1218,9 +1218,9 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     ]
   },
   "C6Q02": {
-    "correctLead": "The notes now describe what each child did. During the next transition, the same child still receives more warnings.",
+    "correctLead": "The notes now describe what both children did. At the next transition, the child previously called “manipulative” gets more warnings for the same behavior.",
     "repairLead": "A second observer reports that the two children receive different numbers of warnings during similar transitions.",
-    "prompt": "How could you check whether the same pattern happens again?",
+    "prompt": "How do you address the pattern of warnings at the next transition?",
     "options": [
       {
         "text": "Have a second observer compare adult responses during similar transitions.",
@@ -1250,7 +1250,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Review the observer’s notes with the teacher and practice a consistent response to the same behavior.",
+            "text": "Review the notes with the teacher and rehearse how to respond when either child does the same thing.",
             "why": "A second observer has already documented the difference. Use those examples to coach the next transition and check whether the warnings change."
           },
           "1": {
@@ -1262,12 +1262,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     }
   },
   "C6Q03": {
-    "correctLead": "The family agrees to a new pickup plan, but the schedule changes again next week.",
+    "correctLead": "The family agrees to a new pickup plan. A week later, another shift change leaves them asking for an exception to the pickup schedule.",
     "repairLead": "The family disputes a late fee and says nobody tried their alternate contact. The director has yet to check the call record.",
     "prompt": "How do you enforce the rule fairly?",
     "options": [
       {
-        "text": "Check the call log, pickup rule and how comparable exceptions were handled.",
+        "text": "Check the call log against the family’s pickup plan and see how you handled similar requests for a fee waiver.",
         "level": 2,
         "why": "The director can apply a known rule consistently and verify whether staff used the agreed means of contact."
       },
@@ -1286,7 +1286,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Review their pickup plan and use the same criteria for comparable exceptions.",
+            "text": "Review the plan with the family and apply the criteria you’ve used for similar schedule changes.",
             "why": "The schedule has changed again. The existing plan and the program’s exception criteria give both parties a fair basis for the next arrangement."
           },
           "1": {
@@ -1303,7 +1303,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How will you know the parent received and understood the meeting invitation?",
     "options": [
       {
-        "text": "Call in the family's preferred language and confirm the meeting time together.",
+        "text": "Call in the family’s preferred language and agree on a meeting time together.",
         "level": 2,
         "why": "A direct call in the requested language and mode lets the director confirm both receipt and understanding."
       },
@@ -1325,12 +1325,12 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What do you need to cover immediately, and what should you rehearse?",
     "options": [
       {
-        "text": "Cover the doorway now. Rehearse the child's revised plan before the next transition.",
+        "text": "Assign a qualified adult to the doorway now and rehearse the child’s revised plan before the next transition.",
         "level": 2,
         "why": "The director addresses the immediate staffing hazard and checks that the child's individual supports can be delivered safely."
       },
       {
-        "text": "Restore supervision now and record the near miss. Defer reviewing the child's support plan until the regular staffing meeting.",
+        "text": "Restore supervision now and record the near miss for a review of the child’s plan at the regular staffing meeting.",
         "level": 1,
         "why": "The immediate risk is contained. Deferring the support review can leave the next transition exposed to the same hazard."
       },
@@ -1344,7 +1344,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "repair": {
         "options": {
           "0": {
-            "text": "Put qualified coverage at the doorway now. Review the child’s plan before the next transition.",
+            "text": "Have a qualified adult cover the doorway while you review the child’s plan and rehearse the next transition.",
             "why": "The immediate staffing gap needs attention. The team can then decide which supports to change and rehearse them."
           }
         }
@@ -1357,7 +1357,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What should you check before interpreting the difference in rates?",
     "options": [
       {
-        "text": "Compare rates, severity and original observations before drawing conclusions about staff decisions.",
+        "text": "Compare the original notes for incidents of similar severity and check how each classroom applied the reporting criteria.",
         "level": 2,
         "why": "The rates show you where to look. Compare similar incidents and ask what staff observed before drawing conclusions."
       },
@@ -1385,7 +1385,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "prompt": "How should the director review this report?",
         "options": {
           "0": {
-            "text": "Ask what the teacher saw. Compare their account with similar incident records.",
+            "text": "Ask the teacher what they saw and compare their account with records of similar incidents.",
             "why": "This report needs observable details before it can support a fair comparison across children or classrooms."
           }
         }
@@ -1398,7 +1398,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "What should the director do with the teacher's firsthand account?",
     "options": [
       {
-        "text": "Keep the child safe. Call child protective services or police now and identify what the teacher witnessed.",
+        "text": "Protect the child and call child protective services or police now with the teacher’s firsthand account.",
         "level": 2,
         "why": "The firsthand account and fresh mark give specific grounds for an immediate report. Document the source and complete the required written follow-up."
       },
@@ -1408,7 +1408,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
         "why": "Requiring proof before a report can obstruct the response to reasonable suspicion."
       },
       {
-        "text": "Protect the child, report the strike and log the call. Ask the witness for details at the end of the shift.",
+        "text": "Protect the child and report the strike now, then get the teacher’s account at the end of the shift.",
         "level": 1,
         "why": "The immediate protection and report are appropriate. The teacher can give a firsthand account now while the details are fresh."
       }
@@ -1420,7 +1420,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
     "prompt": "How can you check whether both children received a fair review?",
     "options": [
       {
-        "text": "Compare both children's risks and supports. Review exclusions and observe the next transition.",
+        "text": "Observe the next transition and compare each child’s risks and supports as you review the decision to exclude one child.",
         "level": 2,
         "why": "Reviewing the actual support, risk and response over time can reveal unequal treatment between otherwise comparable cases."
       },
@@ -1439,7 +1439,7 @@ window.COMPASS_QUESTION_FOLLOWUPS={
       "preferred": {
         "options": {
           "0": {
-            "text": "Observe support at the next transition and reassess the exclusion.",
+            "text": "Watch how staff support each child during the next transition and reconsider whether the exclusion is justified.",
             "why": "The differences in supports have already been identified. Direct observation tests whether the current restrictions still have an individualized safety basis."
           }
         }
