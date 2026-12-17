@@ -1,6 +1,6 @@
 # Care with a Compass
 
-**Version 11.6.0 · December 17, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.6.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.6.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.6.1 · December 17, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.6.1) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.6.1#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
 Browse Home and References freely. Choose any chapter, then select **Sign in**, **Create an account**, or **Continue without an account**. The course opens your chosen chapter and remembers your choice for the session. For a local account, use your learner name and a six-digit course PIN. You can also complete the course as a guest. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
@@ -22,6 +22,11 @@ node tests/lab-reporting.cjs
 ```
 
 ## Release history
+
+### 11.6.1 · The Care book palette · December 17, 2026
+
+The course uses muted plum, ivory and pale gold to match the proposed cover of *Care with a Compass*. Lesson content, scoring and saved progress are unchanged.
+
 
 ### 11.6.0 · Independent course edition · December 17, 2026
 

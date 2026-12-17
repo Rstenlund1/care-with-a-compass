@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
   <title>Care with a Compass</title>
-  <circle cx="24" cy="24" r="19" fill="none" stroke="#ffd78d" stroke-width="1.5"/>
-  <path fill="#ffc45e" d="M36 9 28 28 12 39l8-19z"/>
+  <circle cx="24" cy="24" r="19" fill="none" stroke="#ffe3b0" stroke-width="1.5"/>
+  <path fill="#ffcf82" d="M36 9 28 28 12 39l8-19z"/>
   <path fill="#fff" d="m12 39 8-19 8 8z"/>
-  <circle cx="24" cy="24" r="2.4" fill="#3c2220"/>
+  <circle cx="24" cy="24" r="2.4" fill="#382840"/>
 </svg>
