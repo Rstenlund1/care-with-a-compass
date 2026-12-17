@@ -12,7 +12,7 @@ const context = vm.createContext({
   localStorage: {getItem: () => null},
   document: {body: {classList: {add() {}}}}
 });
-vm.runInContext(script.slice(0, script.lastIndexOf('\nrender();')), context);
+vm.runInContext(script.slice(0, script.lastIndexOf('\nif(STORAGE&&labAccess.active()){')), context);
 const engine = vm.runInContext(`(() => {
   render=()=>{}; save=()=>{}; hashSeed=()=>20261207;
   return {

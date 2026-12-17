@@ -31,7 +31,7 @@
   // The brand mark always uses the same artwork as the course header.
   function svg(name,size=22){
     if(!Object.prototype.hasOwnProperty.call(shapes,name)){
-      return '<span class="compass-icon compass-mark" aria-hidden="true" style="--mark-size:'+size+'px;background-image:url(images/compass-rose.svg?v=11.5.3)"></span>';
+      return '<span class="compass-icon compass-mark" aria-hidden="true" style="--mark-size:'+size+'px;background-image:url(images/compass-rose.svg?v=11.6.0)"></span>';
     }
     return '<svg class="compass-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+shapes[name]+'"/></svg>';
   }

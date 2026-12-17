@@ -5,7 +5,7 @@
 const access=global.CWC_ACCESS;
 if(!access?.active())return;
 const STORAGE=access.key("cwc-learner-record-v1");
-const VERSION="11.5.3";
+const VERSION="11.6.0";
 const MAX_REPORTS=100;
 function baseline(){return {name:"",organization:"",consent:false,sessionId:"",registeredAt:"",completedAt:"",reports:[]};}
 function read(){try{const o=JSON.parse(localStorage.getItem(STORAGE)||"null");return o&&typeof o==="object"?{...baseline(),...o,reports:Array.isArray(o.reports)?o.reports.slice(-MAX_REPORTS).map(r=>r.kind==="chapter"&&!String(r.key||"").includes("-detailed-")&&r.status!=="sent"?{...r,status:"superseded"}:r):[]}:baseline();}catch(e){return baseline();}}
@@ -195,7 +195,7 @@ function certificatePrint(state,foundationReady,casesDone){
  if(!record.completedAt){record.completedAt=new Date().toISOString();write();}
  const when=new Date(record.completedAt).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Care with a Compass · Certificate of Completion</title>'
- +'<style>@page{size:letter landscape;margin:.35in}*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Georgia,serif;color:#281d3c}.certificate{border:10px double #795d91;padding:30px 50px;height:7.6in;text-align:center;display:flex;flex-direction:column;justify-content:space-between;background:#fffdf8}.brand{font:700 14px system-ui;letter-spacing:.22em;color:#76518a}.kicker{font:11px system-ui;letter-spacing:.16em;color:#8b707f}.title{font-size:44px;margin:10px 0}.named{font-size:34px;color:#563272;margin:16px 0;border-bottom:1px solid #d8c7ad;padding-bottom:10px}.body{font-size:17px;line-height:1.7;max-width:660px;margin:auto}.sign{display:flex;justify-content:space-between;gap:40px;margin-top:35px;font-size:15px}.sign span{border-top:1px solid #7b6476;padding-top:7px;min-width:240px}.disclaimer{font:10px/1.5 system-ui;color:#645b65}.print{position:fixed;top:12px;right:20px;padding:10px 18px;border-radius:9px;background:#41285c;color:white;border:0;cursor:pointer}@media print{.print{display:none}}</style></head><body>'
+ +'<style>@page{size:letter landscape;margin:.35in}*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Georgia,serif;color:#3b231e}.certificate{border:10px double #8f675f;padding:30px 50px;height:7.6in;text-align:center;display:flex;flex-direction:column;justify-content:space-between;background:#fffdf8}.brand{font:700 14px system-ui;letter-spacing:.22em;color:#885c53}.kicker{font:11px system-ui;letter-spacing:.16em;color:#8b707f}.title{font-size:44px;margin:10px 0}.named{font-size:34px;color:#6f3e35;margin:16px 0;border-bottom:1px solid #d8c7ad;padding-bottom:10px}.body{font-size:17px;line-height:1.7;max-width:660px;margin:auto}.sign{display:flex;justify-content:space-between;gap:40px;margin-top:35px;font-size:15px}.sign span{border-top:1px solid #7b6476;padding-top:7px;min-width:240px}.disclaimer{font:10px/1.5 system-ui;color:#6f5651}.print{position:fixed;top:12px;right:20px;padding:10px 18px;border-radius:9px;background:#5a322a;color:white;border:0;cursor:pointer}@media print{.print{display:none}}</style></head><body>'
  +'<button class="print" type="button" onclick="window.print()">Print / save as PDF</button>'
  +'<article class="certificate"><div><p class="brand">CARE WITH A COMPASS</p><p class="kicker">THE DIRECTOR&#39;S DESK · SUPERVISORY LEADERSHIP</p></div>'
  +'<div><h1 class="title">Certificate of Completion</h1><div class="kicker">PRESENTED TO</div><div class="named">'+esc(record.name)+'</div>'

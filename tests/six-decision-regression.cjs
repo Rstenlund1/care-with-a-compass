@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../consequence-lab.html','utf8');
-let script=html.match(/<script>([\s\S]*?)<\/script>/)[1];script=script.slice(0,script.lastIndexOf('\nrender();'));
+let script=html.match(/<script>([\s\S]*?)<\/script>/)[1];script=script.slice(0,script.lastIndexOf('\nif(STORAGE&&labAccess.active()){'));
 const ctx={window:{location:{search:''},__cwcInitialInfants:0},localStorage:{getItem(){return null},setItem(){}},document:{body:{classList:{add(){}}}},Math,Date,console};
 vm.createContext(ctx);vm.runInContext(script,ctx);vm.runInContext('render=()=>{}',ctx);
 const ids=vm.runInContext('CASES.map(c=>c.id)',ctx),variants=vm.runInContext('VARIANTS',ctx),steps=vm.runInContext('SIX_STAGES',ctx);
@@ -40,7 +40,7 @@ for(const fragment of ['Take in only a few more children','Admit children based 
 }
 const app=fs.readFileSync(__dirname+'/../js/v92-app.js','utf8');
 const version=vm.runInContext('VERSION',ctx);
-const embed=new URL(app.match(/id="consequenceLabFrame" src="([^"]+)"/)[1],'https://example.org/');
+const embed=new URL(app.match(/id="consequenceLabFrame"[^>]*? src="([^"]+)"/)[1].replace('${D.version}',app.match(/D\.version="([\d.]+)"/)[1]).replaceAll('&amp;','&'),'https://example.org/');
 assert.equal(embed.pathname,'/consequence-lab.html');
 assert.equal(embed.searchParams.get('v'),version,'course does not embed the active lab version');
 assert.equal(embed.searchParams.get('embedded'),'1');

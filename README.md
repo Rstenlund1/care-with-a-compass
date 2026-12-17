@@ -1,6 +1,6 @@
 # Care with a Compass
 
-**Version 11.5.3 · December 13, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.5.3) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.5.3#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
+**Version 11.6.0 · December 17, 2026** | [Course home](https://rstenlund1.github.io/care-with-a-compass/?v=11.6.0) · [All 12 chapters](https://rstenlund1.github.io/care-with-a-compass/?v=11.6.0#chapters) · [Infant and child protection](https://rstenlund1.github.io/care-with-a-compass/?chapter=10)
 
 Browse Home and References freely. Choose any chapter, then select **Sign in**, **Create an account**, or **Continue without an account**. The course opens your chosen chapter and remembers your choice for the session. For a local account, use your learner name and a six-digit course PIN. You can also complete the course as a guest. Chapter 2 includes the evidence journal. Chapter 6 includes the wrap-up for the first six lessons and the Leadership Lab. Chapters 7–12 teach directors to prevent and respond to incidents. Each lesson includes key terms, linked rules, worked examples and a director’s field guide. Starting chapter practice opens the first decision immediately. Each review includes three six-decision scenarios and a local reflection with a model response. Each chapter has a facilitator guide for staff sessions. The 100-point final assessment and the original leadership certificate criteria remain unchanged.
 
@@ -23,6 +23,13 @@ node tests/lab-reporting.cjs
 
 ## Release history
 
+### 11.6.0 · Independent course edition · December 17, 2026
+
+The home page groups the twelve chapters by subject. The course uses a redwood, cream and gold palette inspired by the Compass book series. The separate practice and certificate requirements, local progress keys, account choices, lesson text and assessment scoring are unchanged. Older standalone material remains a historical edition.
+
+For the current course, use the scripts loaded by index.html, chapters.html and workshops.html, plus consequence-lab.html. The legacy JSON and older single-file editions predate revisions in the live scripts. Do not regenerate course content from those copies without reconciling it first.
+
+
 ### 11.5.3 · Clearer handoffs and drill instructions
 
 Chapter 4 identifies who stays at the center, who takes over at the hospital and how a hospital social worker can help a parent explore transportation options. Chapters 1 and 7 name the people involved in choosing a teacher’s title and rehearsing an alternate exit. Answer keys, scores and saved progress are unchanged.
@@ -39,7 +46,7 @@ Clarified the reporting duties of a team, added setting-specific licensing guida
 
 ### 11.5.0 · Learning chapters and references
 
-Revised all twelve chapters, field guides, practice feedback, and Leadership Lab coaching for center directors. Chapter 5 follows a missed handoff through the next month’s coverage check. Each lesson now opens its own list of sources with descriptive links. The course frame retains the university and class identifiers. Learners keep their existing progress.
+Revised all twelve chapters, field guides, practice feedback, and Leadership Lab coaching for center directors. Chapter 5 follows a missed handoff through the next month’s coverage check. Each lesson now opens its own list of sources with descriptive links. Learners keep their existing progress.
 
 ### 11.4.1 · Public Home and guest progress
 
@@ -78,7 +85,7 @@ The six optional workshops add 18 cases to the existing 12-case leadership lab. 
 
 The new workshops are independent of enrollment, graded course progress, the academic certificate and the reporting service. They store practice on this device and support a local JSON export. To test the new sequences run `node tests/workshops-v11.cjs`. The source bank lives in `js/workshop-cases.js`. Each question references its own case sources. Answer keys and scores are client-side for instructional use.
 
-Fictional student project, Kansas State University · EDACE 830. No agency or university endorsement. Facilitator and specialist review is needed before real-world delivery. Workshop activities do not issue state continuing education credit or replace site drills or prescribed training.
+Independent training with fictionalized practice cases. No agency or university endorsement. Facilitator and specialist review is needed before real-world delivery. Workshop activities do not issue state continuing education credit or replace site drills or prescribed training.
 
 ## Previous course release
 
@@ -284,7 +291,7 @@ The dated notes and versioned links below describe earlier releases. Use the cou
 
 **Live program:** https://rstenlund1.github.io/care-with-a-compass/?v=10.5.0
 
-**v10.5.0 correction release:** Safe-intake actions now actually reduce admitted children when an opening teacher calls out; coverage breaches are recorded once per uninterrupted episode, with explicit recovery when qualified staffing returns. Conditional branch answers are no longer uniformly identified by length (highest-scoring longest in 9 of 32). The full Consequence Lab can be completed in a separate browser tab and recognized by the main course through validated saved session results. Refined bruise/pickup handoffs, embedded display, runtime version labels and export names. **Academic prototype only:** regulatory/clinical review and human usability testing are still required.
+**v10.5.0 correction release:** Safe-intake actions now actually reduce admitted children when an opening teacher calls out; coverage breaches are recorded once per uninterrupted episode, with explicit recovery when qualified staffing returns. Conditional branch answers are no longer uniformly identified by length (highest-scoring longest in 9 of 32). The full Consequence Lab can be completed in a separate browser tab and recognized by the main course through validated saved session results. Refined bruise/pickup handoffs, embedded display, runtime version labels and export names. **Training demo only:** regulatory/clinical review and human usability testing are still required.
 
 ---
 
@@ -296,7 +303,7 @@ The dated notes and versioned links below describe earlier releases. Use the cou
 
 **v10.4.0 simulation and usability correction:** Independent static review found that the three expanded Director's Desk cases used repeated feedback, some harmful staffing decisions did not update live counts, and transportation cases inherited irrelevant medical-escort questions. This release adds individualized reasoning across all 36 original-Desk decision sets, connects leave/admission choices to live staffing or attendance, adds scenario-specific transportation questions for the remaining 22 transport steps, and removes a generic distractor-changing function that could overwrite safety effects. It places the primary decision before optional reference and staffing tools, collapses those tools, and puts coverage alerts with the focused decision. Eight foundational questions and selected branching alternatives now use more credible near-misses. The workplace transfer plan has a live character counter.
 
-**Validation:** Syntax checks and programmatic scenario/variant generation checks passed. This is still an academic prototype; browser-based mobile and assistive-technology tests, child-care regulatory and clinical specialist validation, live Formspree delivery testing, and a learner pilot remain outstanding. This release does not establish certification validity.
+**Validation:** Syntax checks and programmatic scenario/variant generation checks passed. This is still a training demo; browser-based mobile and assistive-technology tests, child-care regulatory and clinical specialist validation, live Formspree delivery testing, and a learner pilot remain outstanding. This release does not establish certification validity.
 
 ---
 
@@ -320,7 +327,7 @@ The dated notes and versioned links below describe earlier releases. Use the cou
 
 # Care with a Compass — The Director's Desk · v9.9.1
 
-An interactive, consequential leadership-development **academic prototype** created for EDACE 830 at Kansas State University.
+An interactive, consequential leadership-development **training demo** created by Richard Lawrence Stenlund.
 
 **Try the program:** https://rstenlund1.github.io/care-with-a-compass/?v=9.9.1
 
@@ -406,7 +413,7 @@ This is a **working demonstration, not an accredited course, verified credential
 
 Before a real pilot, the program requires independent California regulatory and child-protection review, live usability/accessibility testing, authenticated facilitator scoring, controlled assessment administration, and genuinely equivalent reassessment forms. Source citations illustrate decision frameworks; the prototype is not legal advice or a replacement for current law.
 
-All instructional case material is fictionalized and deidentified. The project does not claim approval, funding, partnership, or endorsement from Kansas State University, child care referral organizations, or California credentialing agencies.
+All instructional case material is fictionalized and deidentified. The project does not claim approval, funding, partnership, or endorsement from child care referral organizations, or California credentialing agencies.
 
 ## Protected historical baseline
 

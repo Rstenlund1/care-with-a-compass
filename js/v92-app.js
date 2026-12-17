@@ -9,7 +9,7 @@ const visitor=!access.active(),guest=!visitor&&!!access.isGuest?.();
 if(!visitor&&!window.CWC_LEARNER?.ready())return;
 const scoped=base=>visitor?null:access.key(base);
 const D=window.CWC_V92_DATA;
-if(D)D.version="11.5.3";
+if(D)D.version="11.6.0";
 const L=window.CWC_V94_LESSONS||{modules:{},glossary:{}};
 const R=window.CWC_V96_REFERENCES||{sources:{},stages:{},lab:{}};
 if(!D){document.body.innerHTML="<p>The scenario data could not be loaded.</p>";return;}
@@ -336,11 +336,11 @@ function overview(){
  const certificate=window.CWC_LEARNER?.certificateAction(state,courseReady(),allCasesDone())||'';
  return `<div class="course-home">
  <section class="welcome" aria-labelledby="welcome-title">
-  <div class="welcome-art" aria-hidden="true">${glyph('compass',160)}</div>
+  <div class="welcome-art" aria-hidden="true">${glyph('compass',160)}<span class="book-ornament"></span></div>
   <div class="welcome-copy">
-   <div class="welcome-kicker">Child care leadership</div>
+   <div class="welcome-kicker">The Director’s Desk</div>
    <h2 id="welcome-title">Care with a Compass</h2>
-   <p>${h.finished?'You’ve completed all 12 chapters and the final assessment. Return to any chapter to try a new path.':h.next?.started?'Continue with “'+h.next.title+'” or choose another chapter below.':'Practice the decisions a child care director makes every day, from coaching a teacher to keeping children safe.'}</p>
+   <p>${h.finished?'You’ve completed all 12 chapters and the final assessment. Return to any chapter to try a new path.':h.next?.started?'Continue with “'+h.next.title+'” or choose another chapter below.':'You called the ambulance. A teacher went with the child. Who’s watching the children still at your center?'}</p>
    <div class="welcome-actions">
     ${hButton('start-training',h.button+glyph('arrow',18),'primary-light')}
     ${hButton('all-chapters','All chapters '+glyph('list',17),'welcome-link')}
@@ -349,8 +349,11 @@ function overview(){
  </section>
  <section class="path-section" id="chapters" tabindex="-1" aria-labelledby="path-title">
   <div class="home-heading"><h2 id="path-title">Chapters</h2><span class="path-progress">${visitor?'12 chapters':h.count+' of 12 complete'}</span></div>
-  <p class="home-caption">${visitor?'Choose any chapter. You can try the full course without an account.':'Start anywhere. Read the lesson, then lead your team through scenarios that change with your decisions.'}</p>
-  <ol class="chapter-grid">${h.rows.map(r=>chapterCard(r,h.next?.n===r.n)).join('')}</ol>
+  <p class="home-caption">${visitor?'Start with any chapter. You can practice as a guest without an account.':'Start anywhere. Read the lesson, then lead your team through scenarios that change with your decisions.'}</p>
+  <h3 class="part-title" id="part-one"><span>Part I</span> Leading a child care program</h3>
+  <ol class="chapter-grid" aria-labelledby="part-one">${h.rows.slice(0,6).map(r=>chapterCard(r,h.next?.n===r.n)).join('')}</ol>
+  <h3 class="part-title" id="part-two"><span>Part II</span> Health, safety and emergencies</h3>
+  <ol class="chapter-grid" start="7" aria-labelledby="part-two">${h.rows.slice(6).map(r=>chapterCard(r,h.next?.n===r.n)).join('')}</ol>
   <button type="button" class="chapter-card final-card" data-action="go-assessment"><span class="topic-icon">${glyph('assessment',24)}</span>
     <span class="chapter-copy"><strong>${state.assessment.submitted?'Final assessment results':'Final assessment'}</strong><span class="chapter-teaser">New cases and a 30-day plan. Only this assessment counts toward your 100-point score.</span></span>
     ${glyph('arrow',19)}</button>
@@ -358,7 +361,7 @@ function overview(){
  </section>
  ${visitor?'':learnerLog(h)}
  <details class="course-about"><summary>About the course and its sources</summary>
- <p>Created by Richard Lawrence Stenlund for EDACE 830 at Kansas State University. Choose any chapter and work at your own pace. The leadership certificate covers Chapters 1–6, including the evidence journal and Leadership Lab, and the final assessment. Chapters 7–12 extend that practice to health and safety. Their results stay on this device. This academic project does not confer California licensure or state continuing education credit.</p>
+ <p>Created by Richard Lawrence Stenlund. Choose any chapter and work at your own pace. The leadership certificate covers Chapters 1–6, including the evidence journal and Leadership Lab, and the final assessment. Chapters 7–12 extend that practice to health and safety. Their results stay on this device. This course does not confer California licensure or state continuing education credit.</p>
  <section class="training-rationale" aria-labelledby="training-rationale-title"><div class="rationale-eyebrow">Why supervisory preparation matters</div><h2 id="training-rationale-title">Experience is not the same as preparation.</h2><p>California's Child Development Permit pathways recognize education and professional experience, and some require administration or adult-supervision coursework. Those qualifications are important, but they do not automatically demonstrate the judgment needed when child safety, staff supervision, family concerns, and licensing obligations collide (California Department of Social Services, n.d.).</p><p>Drawing on Katz's (1974) technical, human, and conceptual leadership skills, and on adult learning through application and reflection (Daffron & Caffarella, 2021; Knowles et al., 2015), <em>Care with a Compass</em> moves beyond knowing what a leader should do. Learners evaluate evidence, make consequential choices, confront unexpected developments, and consider how to transfer those lessons to their own programs.</p><p class="rationale-bottom"><strong>The goal is not simply to find the right answer. It is to make a responsible decision, then know how to lead when the next problem begins.</strong></p></section>
  ${sourceHtml("overview",undefined,true)}</details></div>`;
 }
@@ -504,7 +507,7 @@ function render(){
  <nav id="mainNav" aria-label="Course navigation">${nav()}</nav>
  ${visitor?'':`<div class="sidebar-bottom"><small>${guest?'Learning as':'Signed in as'}</small><strong>${esc(window.CWC_LEARNER.profile().name)}</strong><small id="storageNote">Progress saves in this browser.</small></div>`}
  </aside><div class="workspace">
- <header class="topbar"><div><span class="top-eyebrow">Kansas State University · EDACE 830</span><h1 id="page-title">${esc(screenTitle())}</h1></div>
+ <header class="topbar"><div><span class="top-eyebrow">California child care</span><h1 id="page-title">${esc(screenTitle())}</h1></div>
  <div class="topbar-right"><div class="utility-actions" role="group" aria-label="Training controls">
  ${visitor?`${access.hasGuests?.()?'<button type="button" class="utility-button" data-action="resume-guest">Use guest code</button>':''}
  <button type="button" class="utility-button" data-action="sign-in">Sign in</button>
@@ -513,7 +516,7 @@ function render(){
  ${guestBar()}
  ${showProgress?`<div class="course-progress" aria-label="Course progress"><div class="course-progress-label"><strong>Course progress</strong><span id="cwc-progress-text" aria-live="polite">${progress.chapters} of 12 complete</span></div><div class="course-progress-track" role="progressbar" aria-label="Chapters completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><span style="width:${progress.percent}%"></span></div></div>`:''}
  <main id="main" tabindex="-1">${chapterLinks()}${content}</main>${window.CWC_LEARNER?.notice()||""}
- <footer><span>Care with a Compass · v${D.version} · Richard Lawrence Stenlund</span><span>K-State · EDACE 830 · Independent academic project</span></footer>
+ <footer><span>Care with a Compass · v${D.version} · Richard Lawrence Stenlund</span><span>Independent training · No state credit</span></footer>
  </div></div>`;
  document.title=screenTitle()+' | Care with a Compass v'+D.version;
  if(chapterListOpen)revealCurrentChapter();
@@ -767,8 +770,8 @@ document.addEventListener("click",e=>{
   if(!/^(10|[0-9])$/.test(score||"")){window.alert("Enter a whole-number transfer score between 0 and 10.");return;}
   state.assessment.facilitatorScore=Number(score);state.assessment.facilitatorNote=note;state.assessment.reviewer=reviewer;save();window.CWC_LEARNER?.facilitatorReviewed(report());return render();
  }
- if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.5.3_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
- if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.5.3_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
+ if(action==="export-json"){if(!state.assessment.submitted)return;return download("Care_with_a_Compass_v11.6.0_Assessment_Report.json",JSON.stringify(report(),null,2),"application/json;charset=utf-8");}
+ if(action==="export-csv"){if(!state.assessment.submitted)return;const r=report(),s=r.scores,m=r.mastery;const fields=["version","participant","diagnostic","capstone","transfer","total","objective1","objective4","criticalSafetyErrors","status","reviewer"];const values=[r.version,r.participant,s.diagnostic,s.capstone,s.transfer,s.total,m.objective1,m.objective4,m.criticalSafetyErrors,m.provisionalStatus,r.facilitator.reviewer];return download("Care_with_a_Compass_v11.6.0_Assessment_Summary.csv",fields.map(csv).join(",")+"\n"+values.map(csv).join(",")+"\n","text/csv;charset=utf-8");}
  if(action==="print")return window.print();
 });
 document.addEventListener("keydown",e=>{
